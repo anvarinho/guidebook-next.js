@@ -5,7 +5,8 @@ import ArrowIcon from '@/components/ArrowIcon';
 import styles from '../page.module.css';
 import { Suspense } from 'react';
 import { getPlacesByURLs, getPlacesByRegion } from '@/lib/getAllPlaces';
-import { GoogleMapsEmbed, YouTubeEmbed } from '@next/third-parties/google';
+import { GoogleMapsEmbed } from '@next/third-parties/google';
+import YouTubeFacade from './YouTubeFacade';
 import type { Locale } from '@/lib/i18n.config';
 import { getDictionary } from '@/lib/dictionary';
 import Link from 'next/link';
@@ -70,7 +71,7 @@ export default async function PlaceArticle({ promise, lang }: {
             </Link>
           </p>}
           {place.videoID && <div className={styles.video} data-motion="rise">
-            <YouTubeEmbed videoid={place.videoID} width={800}/>
+            <YouTubeFacade videoId={place.videoID} title={place.name}/>
           </div>}
         </div>
         <aside className={styles.locationSidebar} aria-label={`Google Maps — ${place.name}`} data-section data-section-label="Google Maps">

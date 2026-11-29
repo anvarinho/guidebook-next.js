@@ -7,7 +7,6 @@ import { useState, useEffect } from 'react'
 import getReviews from '@/lib/getReviews'
 import Image from 'next/image'
 import Link from 'next/link'
-import { aboutContent } from '../content'
 import LoadingRing from '../../Components/LoadingRing'
 import { usePresence } from '../../Components/usePresence'
 
@@ -21,8 +20,11 @@ interface Review {
 
 const stars = (rating: number) => Math.max(0, Math.min(5, Math.round(rating || 0)))
 
-export default function Clients({ params: { lang } }: { params: { lang: Locale } }) {
-  const copy = aboutContent[lang]
+// Only these strings are passed in: importing ../content here would ship every language's
+// about-page copy to the browser (and the nav's /about link prefetches this chunk site-wide).
+export type ClientsCopy = { reviews: string; previous: string; next: string; loading: string; empty: string }
+
+export default function Clients({ lang, copy }: { lang: Locale; copy: ClientsCopy }) {
   const [reviews, setReviews] = useState<Review[]>([])
   const [loading, setLoading] = useState(true)
   const [currentIndex, setCurrentIndex] = useState(0)
