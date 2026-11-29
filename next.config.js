@@ -96,8 +96,8 @@ const nextConfig = {
   experimental: {
     // Prerendering every locale must fit the content API's request limit.
     cpus: 2,
-    // Only ~22 KiB of CSS per page: inline it so it stops blocking first render.
-    inlineCss: true,
+    // inlineCss is off: it inlined ~79 KiB of site-wide CSS into every page and Next repeated it
+    // in the RSC payload (~158 KiB of each HTML). One cached same-origin stylesheet is cheaper.
     staticGenerationMaxConcurrency: 1,
   },
 };
