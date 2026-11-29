@@ -1,0 +1,8 @@
+.frame { position: relative; width: 100%; max-width: 800px; aspect-ratio: 16 / 9; background: #000; }
+.frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.poster { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+/* hqdefault is 4:3 with letterbox bars; cover crops them away in the 16:9 frame. */
+.poster img { object-fit: cover; }
+.play { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); opacity: .85; transition: opacity .2s; filter: grayscale(.2); }
+.poster:hover .play, .poster:focus-visible .play { opacity: 1; filter: none; }
+.poster:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }

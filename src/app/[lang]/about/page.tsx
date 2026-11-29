@@ -73,7 +73,7 @@ export default async function Home(
         </section>
       </div>
       <Team params={{lang}}/>
-      <Clients params={{lang}}/>
+      <Clients lang={lang} copy={{ reviews: copy.reviews, previous: copy.previous, next: copy.next, loading: copy.loading, empty: copy.empty }}/>
       <div className={styles.container}>
         <section className={styles.journey} aria-labelledby="journey-heading">
           <div data-motion="rise"><p className={styles.eyebrow}>04 / {page.about.buttons.contact_us}</p><h2 id="journey-heading">{copy.journey}</h2></div>
