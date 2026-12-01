@@ -3,6 +3,7 @@ import styles from './page.module.css'
 import Image from "next/image";
 import React, { useState, useEffect } from "react";
 import ContactButton from '../[lang]/Components/ContactButton'
+import { contactButtonLabels } from '../[lang]/Components/contact-button-labels'
 
 export default function Home() {
     const [showNavbar, setShowNavbar] = useState(false);
@@ -19,7 +20,7 @@ export default function Home() {
       }, [showNavbar]);
     return (
         <body className={styles.body}>
-        <ContactButton lang='ru'/>
+        <ContactButton copy={contactButtonLabels('ru')}/>
 
             <header id="header" className={styles.header}>
                 <div className={styles.container}>

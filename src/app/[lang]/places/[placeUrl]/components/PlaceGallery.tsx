@@ -1,31 +1,16 @@
 'use client';
-import additionalLabels from '@/translations/ui/app-lang-places-placeUrl-components-PlaceGallery-tsx-labels.json';
 import ArrowIcon from '@/components/ArrowIcon';
 import { useCallback, useEffect, useRef, useState, type PointerEvent, type SyntheticEvent } from 'react';
 import Image from 'next/image';
 import { ViewTransition } from 'react';
 import { imagePlaceholder } from '@/lib/imagePlaceholder';
-import type { Locale } from '@/lib/i18n.config';
 import styles from '../page.module.css';
-
-const labels = {
-    ...additionalLabels,
-  en: ['Photo gallery', 'Previous photo', 'Next photo', 'Photo'],
-  ru: ['Фотогалерея', 'Предыдущее фото', 'Следующее фото', 'Фото'],
-  ae: ['معرض الصور', 'الصورة السابقة', 'الصورة التالية', 'صورة'],
-  fr: ['Galerie photo', 'Photo précédente', 'Photo suivante', 'Photo'],
-  de: ['Fotogalerie', 'Vorheriges Foto', 'Nächstes Foto', 'Foto'],
-  it: ['Galleria fotografica', 'Foto precedente', 'Foto successiva', 'Foto'],
-  es: ['Galería de fotos', 'Foto anterior', 'Foto siguiente', 'Foto'],
-  jp: ['フォトギャラリー', '前の写真', '次の写真', '写真'],
-  kr: ['사진 갤러리', '이전 사진', '다음 사진', '사진'],
-  cn: ['照片图库', '上一张照片', '下一张照片', '照片'],
-};
+import type { PlaceGalleryCopy } from './place-gallery-labels';
 
 type PendingPhoto = { index: number; token: number };
 
-export default function PlaceGallery({ images, name, lang, priority = true, blurDataURLs = [], detail = false, transitionName }: {
-  images: string[]; name: string; lang: Locale; priority?: boolean; blurDataURLs?: string[]; detail?: boolean; transitionName?: string;
+export default function PlaceGallery({ images, name, copy: t, priority = true, blurDataURLs = [], detail = false, transitionName }: {
+  images: string[]; name: string; copy: PlaceGalleryCopy; priority?: boolean; blurDataURLs?: string[]; detail?: boolean; transitionName?: string;
 }) {
   const [index, setIndex] = useState(0);
   const [pending, setPending] = useState<PendingPhoto | null>(null);
@@ -35,7 +20,6 @@ export default function PlaceGallery({ images, name, lang, priority = true, blur
   const requestedIndex = useRef<number | null>(null);
   const requestToken = useRef(0);
   const pointerStart = useRef<{ x: number; y: number; pointerId: number } | null>(null);
-  const t = labels[lang];
   const imageUrl = useCallback((path: string) => `${process.env.NEXT_PUBLIC_URL}/${path}`, []);
 
   const selectPhoto = useCallback((target: number) => {

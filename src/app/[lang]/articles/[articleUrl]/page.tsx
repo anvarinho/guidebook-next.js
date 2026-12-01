@@ -8,6 +8,7 @@ import Article from './components/Article'
 import { Suspense } from "react"
 import LoadingSpinner from '../../Components/LoadingSpinner';
 import SectionProgress from '../../Components/SectionProgress';
+import { sectionProgressLabels } from '../../Components/section-progress-labels';
 import Meta from './meta';
 import { getDictionary } from '@/lib/dictionary'
 import { notFound } from 'next/navigation'
@@ -59,7 +60,7 @@ export default async function Home(props: Params) {
         </header>
         <Article article={article} lang={lang}/>
       </Suspense>
-      <SectionProgress lang={lang} dir={isRtlLocale(lang) ? 'rtl' : 'ltr'}/>
+      <SectionProgress copy={sectionProgressLabels(lang)} dir={isRtlLocale(lang) ? 'rtl' : 'ltr'}/>
     </div>
   )
 }

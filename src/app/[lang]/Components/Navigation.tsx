@@ -1,6 +1,4 @@
 'use client'
-import { isRtlLocale } from '@/lib/localeMetadata';
-import additionalLabels from '@/translations/ui/app-lang-Components-Navigation-tsx-labels.json';
 
 import ArrowIcon from '@/components/ArrowIcon';
 
@@ -11,23 +9,10 @@ import Link from 'next/link'
 import type { Locale } from '@/lib/i18n.config'
 import MenuButton from './MenuButton'
 import styles from './navbar.module.css'
+import type { NavigationCopy } from './navigation-labels'
 
-const labels: Record<Locale, { open: string; close: string; navigation: string }> = {
-    ...additionalLabels as Record<Locale, { open: string; close: string; navigation: string }>,
-  en: { open: 'Open menu', close: 'Close menu', navigation: 'Main navigation' },
-  fr: { open: 'Ouvrir le menu', close: 'Fermer le menu', navigation: 'Navigation principale' },
-  de: { open: 'Menü öffnen', close: 'Menü schließen', navigation: 'Hauptnavigation' },
-  es: { open: 'Abrir menú', close: 'Cerrar menú', navigation: 'Navegación principal' },
-  it: { open: 'Apri menu', close: 'Chiudi menu', navigation: 'Navigazione principale' },
-  ru: { open: 'Открыть меню', close: 'Закрыть меню', navigation: 'Основная навигация' },
-  ae: { open: 'فتح القائمة', close: 'إغلاق القائمة', navigation: 'التنقل الرئيسي' },
-  cn: { open: '打开菜单', close: '关闭菜单', navigation: '主导航' },
-  jp: { open: 'メニューを開く', close: 'メニューを閉じる', navigation: 'メインナビゲーション' },
-  kr: { open: '메뉴 열기', close: '메뉴 닫기', navigation: '주 메뉴' },
-}
-
-export default function Navigation({ lang, name, links, contactLabel }: {
-  lang: Locale; name: string; links: { text: string; url: string }[]; contactLabel: string
+export default function Navigation({ lang, name, links, contactLabel, copy, dir }: {
+  lang: Locale; name: string; links: { text: string; url: string }[]; contactLabel: string; copy: NavigationCopy; dir: 'ltr' | 'rtl'
 }) {
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
@@ -38,7 +23,6 @@ export default function Navigation({ lang, name, links, contactLabel }: {
   const headerRef = useRef<HTMLElement>(null)
   const navigationRef = useRef<HTMLElement>(null)
   const buttonRef = useRef<HTMLButtonElement>(null)
-  const copy = labels[lang]
   const currentPath = (pathname.replace(`/${lang}`, '') || '/').replace(/\/$/, '') || '/'
 
   useEffect(() => { setOpen(false) }, [pathname])
@@ -94,7 +78,7 @@ export default function Navigation({ lang, name, links, contactLabel }: {
   }, [open])
 
   const navigation = (
-    <nav ref={navigationRef} id="site-navigation" className={styles.navigation} data-open={open} aria-label={copy.navigation} dir={isRtlLocale(lang) ? 'rtl' : 'ltr'} onBlur={event => {
+    <nav ref={navigationRef} id="site-navigation" className={styles.navigation} data-open={open} aria-label={copy.navigation} dir={dir} onBlur={event => {
       const next = event.relatedTarget as Node | null
       if (!headerRef.current?.contains(next) && !event.currentTarget.contains(next)) setOpen(false)
     }}>
@@ -110,7 +94,7 @@ export default function Navigation({ lang, name, links, contactLabel }: {
 
   return (
     <>
-      <header ref={headerRef} className={styles.header} data-scrolled={scrolled} data-hidden={hidden && !open} data-open={open} dir={isRtlLocale(lang) ? 'rtl' : 'ltr'} onFocus={() => setHidden(false)} onBlur={event => {
+      <header ref={headerRef} className={styles.header} data-scrolled={scrolled} data-hidden={hidden && !open} data-open={open} dir={dir} onFocus={() => setHidden(false)} onBlur={event => {
         const next = event.relatedTarget as Node | null
         if (!event.currentTarget.contains(next) && !navigationRef.current?.contains(next)) setOpen(false)
       }}>

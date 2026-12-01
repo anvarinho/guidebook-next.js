@@ -1,33 +1,16 @@
 "use client";
-import reviewedLabels from '@/translations/ui/reviewed-labels.json';
-
-import additionalContactMe from '@/translations/ui/app-lang-Components-ContactButton-tsx-contactMe.json';
-
 import React, { useState, useEffect } from "react";
 import styles from "./controls.module.css";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import { Locale } from "@/lib/i18n.config";
+import type { ContactButtonCopy } from "./contact-button-labels";
 import Image from "next/image";
 import { onScrollFrame } from "./motion/scroll";
 
-const ContactButton: React.FC<{ lang: Locale }> = ({ lang }) => {
+const ContactButton: React.FC<{ copy: ContactButtonCopy }> = ({ copy }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const pathname = usePathname();
   const isManas = pathname.split("/")[2] === "manas";
-  const contactMe = {
-    ...additionalContactMe,
-    en: "Any Questions?",
-    es: "¿Alguna pregunta?",
-    fr: "Des questions ?",
-    de: "Noch Fragen?",
-    it: "Domande?",
-    ru: "Связаться?",
-    kr: "질문이 있으신가요?",
-    cn: "有问题吗？",
-    jp: "質問はありますか？",
-    ae: "هل لديك أي أسئلة؟",
-  };
 
   useEffect(() => {
     if (isManas) return;
@@ -41,14 +24,14 @@ const ContactButton: React.FC<{ lang: Locale }> = ({ lang }) => {
     <div className={`${styles.contactBtn} ${isScrolled ? "" : styles.active}`}>
       <div className={styles.contactBox}>
         {pathname.includes("/tours/") ? (
-          <h4>{reviewedLabels[lang].book}</h4>
+          <h4>{copy.book}</h4>
         ) : (
-          <h4>{contactMe[lang]}</h4>
+          <h4>{copy.ask}</h4>
         )}
         {pathname.includes("/tours/") ? (
           <Link
-            href={`https://wa.me/${process.env.NEXT_PUBLIC_PHONE_NUMBER}?text=${encodeURIComponent(`https://central-asia.live${pathname} ${reviewedLabels[lang].book}`)}`}
-            title={`WhatsApp · ${reviewedLabels[lang].book}`}
+            href={`https://wa.me/${process.env.NEXT_PUBLIC_PHONE_NUMBER}?text=${encodeURIComponent(`https://central-asia.live${pathname} ${copy.book}`)}`}
+            title={`WhatsApp · ${copy.book}`}
             target="_blank"
           >
             <Image src={"/whatsapp.png"} width={50} height={50} alt="" />
@@ -56,7 +39,7 @@ const ContactButton: React.FC<{ lang: Locale }> = ({ lang }) => {
         ) : (
           <Link
             href={`https://wa.me/${process.env.NEXT_PUBLIC_PHONE_NUMBER}`}
-            title={`WhatsApp · ${contactMe[lang]}`}
+            title={`WhatsApp · ${copy.ask}`}
             target="_blank"
           >
             <Image src={"/whatsapp.png"} width={50} height={50} alt="" />
