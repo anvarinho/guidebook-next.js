@@ -5,17 +5,18 @@ import ArrowIcon from '@/components/ArrowIcon';
 import styles from '../page.module.css';
 import { Suspense } from 'react';
 import { getPlacesByURLs, getPlacesByRegion } from '@/lib/getAllPlaces';
-import { GoogleMapsEmbed } from '@next/third-parties/google';
 import YouTubeFacade from './YouTubeFacade';
 import type { Locale } from '@/lib/i18n.config';
 import { getDictionary } from '@/lib/dictionary';
 import Link from 'next/link';
 import PlaceDescription from './PlaceDescription';
 import PlaceGallery from './PlaceGallery';
+import { placeGalleryLabels } from './place-gallery-labels';
 import PlaceWeather from './PlaceWeather';
 import PlaceCard from '../../components/PlaceCard';
 import ViewportMap from './ViewportMap';
 import SectionProgress from '../../../Components/SectionProgress';
+import { sectionProgressLabels } from '../../../Components/section-progress-labels';
 import { destinationGuides } from '../../../manas-airport-transfers/content';
 import { getTransferMessages } from '../../../manas-airport-transfers/translations/load';
 
@@ -58,7 +59,7 @@ export default async function PlaceArticle({ promise, lang }: {
         </div>
       </header>
       <div data-motion="leave">
-        <PlaceGallery key={`${place.url}:${lang}`} blurDataURLs={getBlurredDataUrls(place.images)} images={place.images} name={place.name} lang={lang} detail transitionName={`place-${place.url}`}/>
+        <PlaceGallery key={`${place.url}:${lang}`} blurDataURLs={getBlurredDataUrls(place.images)} images={place.images} name={place.name} copy={placeGalleryLabels(lang)} detail transitionName={`place-${place.url}`}/>
       </div>
 
       <div className={styles.articleLayout} data-motion="takeover">
@@ -86,9 +87,11 @@ export default async function PlaceArticle({ promise, lang }: {
             </div>
 
             <div className={styles.map}>
-              {mapsApiKey ? <ViewportMap><GoogleMapsEmbed aria-label={`Google Maps ${place.name}`}
-                apiKey={mapsApiKey} height={240} width="100%"
-                mode="place" q={coordinates} zoom="12"/></ViewportMap> : <div className={styles.mapPreview}>
+              {mapsApiKey ? <ViewportMap>
+                {/* A plain iframe: @next/third-parties' GoogleMapsEmbed shipped its Script/GA/GTM client code with every place page. */}
+                <iframe title={`Google Maps ${place.name}`} loading="lazy" allowFullScreen referrerPolicy="no-referrer-when-downgrade"
+                  src={`https://www.google.com/maps/embed/v1/place?${new URLSearchParams({ key: mapsApiKey, q: coordinates, zoom: '12' })}`}/>
+              </ViewportMap> : <div className={styles.mapPreview}>
                 <svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2">
                   <path d="M32 56S13 38 13 24a19 19 0 0 1 38 0c0 14-19 32-19 32Z"/>
                   <circle cx="32" cy="24" r="7"/>
@@ -126,7 +129,7 @@ export default async function PlaceArticle({ promise, lang }: {
           {places.map((sight, index) => <PlaceCard blurDataURL={getBase64(sight.images[0])} key={sight.url} place={sight} lang={lang} detailPage order={index}/>)}
         </div>
       </section>}
-      <SectionProgress lang={lang} dir={isRtlLocale(lang) ? 'rtl' : 'ltr'}/>
+      <SectionProgress copy={sectionProgressLabels(lang)} dir={isRtlLocale(lang) ? 'rtl' : 'ltr'}/>
     </article>
   );
 }

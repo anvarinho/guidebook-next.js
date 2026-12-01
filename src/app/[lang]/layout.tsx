@@ -14,6 +14,7 @@ import RealUserBeacon from './Components/RealUserBeacon'
 
 import Navbar from './Components/Navbar'
 import ContactButton from './Components/ContactButton'
+import { contactButtonLabels } from './Components/contact-button-labels'
 import LanguageShell from './Components/LanguageShell'
 import Flags from './Components/Flags'
 import commonCopy from '@/translations/ui/common.json'
@@ -58,7 +59,7 @@ export default async function RootLayout(
           loadingLabel={page.loading}
           navbar={<Navbar lang={lang}/>}
           footer={<FooterVisibility><Footer lang={lang}/></FooterVisibility>}
-          controls={<><ContactButton lang={lang}/><Flags lang={lang} flag={flagAssets[lang]} label={commonCopy[lang].languageMenu} nativeName={localeMetadata[lang].nativeName}/></>}
+          controls={<><ContactButton copy={contactButtonLabels(lang)}/><Flags lang={lang} flag={flagAssets[lang]} label={commonCopy[lang].languageMenu} nativeName={localeMetadata[lang].nativeName}/></>}
         >
           {children}
         </LanguageShell>

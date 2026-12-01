@@ -1,9 +1,8 @@
 'use client';
 
-import labels from '@/translations/ui/section-navigation.json';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { usePathname } from 'next/navigation';
-import type { Locale } from '@/lib/i18n.config';
+import type { SectionProgressCopy } from './section-progress-labels';
 import { sectionProgress, sectionStops } from './motion/progress';
 import { onScrollFrame, pageTop, requestScrollFrame } from './motion/scroll';
 import styles from './section-progress.module.css';
@@ -28,13 +27,12 @@ function sectionLabel(element: HTMLElement) {
  * Reading position on detail pages: one line per [data-section], as long as its section is tall.
  * Sections are measured in the browser, and again whenever content or the window changes.
  */
-export default function SectionProgress({ lang, dir }: { lang: Locale; dir: 'ltr' | 'rtl' }) {
+export default function SectionProgress({ copy, dir }: { copy: SectionProgressCopy; dir: 'ltr' | 'rtl' }) {
   const pathname = usePathname();
   const [sections, setSections] = useState<Section[]>([]);
   const [active, setActive] = useState(-1);
   const rail = useRef<HTMLElement>(null);
   const stops = useRef<number[]>([]);
-  const copy = labels[lang];
 
   useEffect(() => {
     let frame = 0;

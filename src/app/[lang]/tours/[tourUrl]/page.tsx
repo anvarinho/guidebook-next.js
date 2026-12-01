@@ -16,6 +16,7 @@ import { notFound } from "next/navigation";
 import TourGallery from "./TourGallery";
 import TourDescription from "./TourDescription";
 import SectionProgress from "../../Components/SectionProgress";
+import { sectionProgressLabels } from "../../Components/section-progress-labels";
 import { getTransferMessages } from "../../manas-airport-transfers/translations/load";
 import { absoluteSiteUrl, author, localizedAlternates, metaDescription, siteUrl } from "@/lib/seo";
 
@@ -124,7 +125,7 @@ export default async function Tour(props: Params) {
             </div>
           </section>
         </Suspense>
-        <SectionProgress lang={lang} dir={isRtlLocale(lang) ? 'rtl' : 'ltr'}/>
+        <SectionProgress copy={sectionProgressLabels(lang)} dir={isRtlLocale(lang) ? 'rtl' : 'ltr'}/>
       </article>
     </div>
   );

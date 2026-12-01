@@ -160,7 +160,6 @@
 .locationHeading h2 { font-size: 21px; font-weight: 500; line-height: 1.3; letter-spacing: -.025em; }
 .map { min-height: var(--place-map-height, 240px); margin: 0 12px; overflow: hidden; border: 1px solid rgba(var(--foreground-rgb), .08); border-radius: 16px; background: rgba(var(--foreground-rgb), .04); }
 .map iframe { display: block; border: 0; width: 100%; max-width: 100%; height: var(--place-map-height, 240px); }
-.map :global([data-ntpc="GoogleMapsEmbed"]) { height: var(--place-map-height, 240px) !important; }
 .mapPreview { display: flex; min-height: var(--place-map-height, 240px); flex-direction: column; align-items: center; justify-content: center; gap: 20px; background-image: linear-gradient(rgba(var(--foreground-rgb), .04) 1px, transparent 1px), linear-gradient(90deg, rgba(var(--foreground-rgb), .04) 1px, transparent 1px); background-size: 28px 28px; }
 .mapPreview svg { width: 48px; height: 48px; color: var(--main-active-color); }
 .mapPreview p { padding: 7px 12px; border: 1px solid rgba(var(--foreground-rgb), .08); border-radius: 999px; background: rgb(var(--callout-rgb)); color: rgba(var(--foreground-rgb), .6); font-size: 11px; font-variant-numeric: tabular-nums; }
