@@ -10,6 +10,11 @@ Group=guidebook-web
 WorkingDirectory=/var/www/frontend
 Environment=NODE_ENV=production
 Environment=HOME=/var/lib/guidebook-web
+# Next 16.5 experimental Switchyard front server: a Go process owns 127.0.0.1:%i and forwards to
+# Node on a private loopback port; route.go requests (/rum) go straight to the Go worker.
+# Build the binary with scripts/build-switchyard.sh. Roll back by deleting these two lines.
+Environment=__NEXT_EXPERIMENTAL_SWITCHYARD=1
+Environment=__NEXT_EXPERIMENTAL_SWITCHYARD_BINARY=/usr/local/lib/guidebook-switchyard/switchyard-linux-amd64
 # Builds run as root; hand the output back to the runtime user (otherwise a manual step after every build).
 ExecStartPre=+/bin/chown -R guidebook-web:guidebook-web /var/www/frontend/.next-build
 ExecStart=/usr/local/lib/guidebook-node/bin/node --max-old-space-size=256 node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port %i

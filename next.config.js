@@ -127,6 +127,9 @@ const nextConfig = {
     // <script> tags, so the CSP can drop 'unsafe-inline' for scripts without per-response nonces
     // (which static pages can't have). Opts the app directory into react@experimental.
     externalBrowserRuntime: true,
+    // Next 16.5: Go Route Handlers (src/app/rum/route.go). next build needs Go 1.24+ on PATH
+    // (or TURBOPACK_GO); next start runs the compiled executable without Go.
+    goRoutes: true,
   },
 };
 
