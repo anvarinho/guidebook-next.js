@@ -1,5 +1,6 @@
 /** @type {import('next').NextConfig} */
 const { PHASE_DEVELOPMENT_SERVER } = require("next/constants");
+const path = require("node:path");
 const legacyRedirects = require("./legacy-redirects.json");
 
 const contentSecurityPolicy = [
@@ -26,10 +27,12 @@ const nextConfig = {
       '../build/polyfills/polyfill-module': './src/lib/polyfill-module-lite.js',
     },
   },
-  // Cache Components keeps every 'use cache' entry (the content API JSON for all 51 locales) in
-  // this in-memory LRU, besides hot pages. At 16 MiB entries were evicted constantly and the
-  // refetches hit the API's 300/min limit (429s). Needs a Node heap of ~1 GiB (systemd drop-in).
-  cacheMaxMemorySize: 256 * 1024 * 1024,
+  // 'use cache' entries live on disk (cache-handlers/disk.cjs) and are served stale while they
+  // refresh, instead of the built-in in-memory LRU that drops them at `revalidate` and refetched
+  // the content API in the foreground every minute (429s at the API's 300/min limit).
+  cacheHandlers: { default: require.resolve("./cache-handlers/disk.cjs") },
+  // Still bounds Next's in-memory page (ISR) cache; 'use cache' no longer counts against it.
+  cacheMaxMemorySize: 64 * 1024 * 1024,
   // A build page may wait out the content API's 60 s rate-limit window (see contentApi.ts).
   staticPageGenerationTimeout: 300,
   // Cache Components: data is cached with 'use cache' + cacheLife instead of route-level
@@ -140,7 +143,9 @@ const nextConfig = {
 
 // Export the combined config
 // Keep production builds from overwriting chunks used by a running dev server.
-module.exports = (phase) => ({
-  ...nextConfig,
-  distDir: phase === PHASE_DEVELOPMENT_SERVER ? '.next' : (process.env.NEXT_DIST_DIR || '.next-build'),
-});
+module.exports = (phase) => {
+  const distDir = phase === PHASE_DEVELOPMENT_SERVER ? '.next' : (process.env.NEXT_DIST_DIR || '.next-build');
+  // Per build, so a deploy starts from the entries its own prerender wrote.
+  process.env.GUIDEBOOK_USE_CACHE_DIR ||= path.join(__dirname, distDir, 'cache', 'use-cache');
+  return { ...nextConfig, distDir };
+};
