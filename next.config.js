@@ -4,8 +4,10 @@ const legacyRedirects = require("./legacy-redirects.json");
 
 const contentSecurityPolicy = [
   "default-src 'self'",
-  // Next inlines its bootstrap scripts in prerendered pages.
-  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com",
+  // No 'unsafe-inline': with experimental.externalBrowserRuntime (Next 16.5) Next no longer
+  // inlines bootstrap or Flight scripts; the only inline <script>s left are JSON-LD data blocks,
+  // which browsers never execute. Re-enabling Analytics.tsx needs its inline init moved to a file.
+  "script-src 'self' https://www.googletagmanager.com",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' data: https://fonts.gstatic.com",
   "img-src 'self' data: blob: https:",
@@ -120,6 +122,11 @@ const nextConfig = {
     imgOptSafeMode: { nextImage: true },
     // Next 16.5: router.experimental_prepare(), used by PrepareNavigation for content cards.
     prepareNavigation: true,
+    // Next 16.5 [no-unsafe-inline]: React instructions, the Flight payload and the Turbopack
+    // bootstrap are streamed as data and applied by one static runtime script, instead of inline
+    // <script> tags, so the CSP can drop 'unsafe-inline' for scripts without per-response nonces
+    // (which static pages can't have). Opts the app directory into react@experimental.
+    externalBrowserRuntime: true,
   },
 };
 
