@@ -1,6 +1,6 @@
 "use server";
 
-import { revalidatePath } from 'next/cache';
+import { revalidatePath, updateTag } from 'next/cache';
 import bcrypt from 'bcrypt';
 import { z } from 'zod';
 import { requireAdmin } from '@/lib/auth';
@@ -96,6 +96,9 @@ export async function saveContent(_state: ActionResult, formData: FormData): Pro
     const result = await collection.updateOne({ _id:record._id }, { $set:updates }, { writeConcern:{ w:'majority',j:true,wtimeoutMS:5000 } });
     if (!result.acknowledged || !result.matchedCount) throw new Error('Unavailable');
   } catch { return { ok:false,message:'Unable to save. Reload and try again. Nonlocalized fields can only be edited in English.' }; }
+  // Expire the cached API responses ('use cache' entries tagged in contentApi.ts) so the
+  // next request reads the saved content; then the rendered pages, as before.
+  updateTag(`content:${kind}`);
   revalidatePath(`/admin/${kind}/${url}`);
   revalidatePath(`/admin/${kind}`);
   for (const language of i18n.locales) {

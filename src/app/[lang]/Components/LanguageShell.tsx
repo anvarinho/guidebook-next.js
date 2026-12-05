@@ -7,6 +7,7 @@ import FlagSun from "./FlagSun";
 import sunStyles from "./FlagSun.module.css";
 import PlaceScrollReset from "./PlaceScrollReset";
 import RouteLoader from "./RouteLoader";
+import PrepareNavigation from "./PrepareNavigation";
 import CardTilt from "./motion/CardTilt";
 import ScrollMotion from "./motion/ScrollMotion";
 
@@ -27,5 +28,6 @@ export default function LanguageShell({ children, navbar, footer, controls, load
     {footer}
     {controls}
     {showSun && <RouteLoader label={loadingLabel} />}
+    <PrepareNavigation />
   </main>;
 }

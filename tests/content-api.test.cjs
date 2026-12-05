@@ -5,7 +5,11 @@ const path = require('node:path');
 const vm = require('node:vm');
 const ts = require('typescript');
 
-function loadContentModules(fetch) {
+function loadContentModules(rawFetch) {
+  // Cache Components: record the 'use cache' profile set before each fetch.
+  let profile;
+  const nextCache = { cacheLife: value => { profile = value; }, cacheTag() {} };
+  const fetch = (url, options) => rawFetch(url, { ...options, cacheProfile: profile });
   const modules = new Map();
   function load(file) {
     file = path.resolve(file);
@@ -21,6 +25,7 @@ function loadContentModules(fetch) {
       require: name => {
         if (name === 'server-only') return {};
         if (name === 'react') return { cache: fn => fn };
+        if (name === 'next/cache') return nextCache;
         if (!name.startsWith('.')) return require(name);
         const base = path.resolve(path.dirname(file), name);
         return load(fs.existsSync(`${base}.ts`) ? `${base}.ts` : `${base}.tsx`);
@@ -64,7 +69,7 @@ test('public loaders consistently cache content and encode query parameters', as
   assert.equal(new URL(requests[1].url).searchParams.get('region'), 'Chuy & Talas');
   assert.equal(new URL(requests[1].url).searchParams.get('url'), 'a/b');
   assert.equal(new URL(requests[2].url).searchParams.get('urls'), 'ala archa,bishkek');
-  for (const { options } of requests) assert.equal(options.next.revalidate, 60);
+  for (const { options } of requests) assert.equal(options.cacheProfile, 'content');
 });
 
 test('empty related-place lists skip the API instead of fetching all home places', async () => {

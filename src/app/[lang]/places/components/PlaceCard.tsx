@@ -16,7 +16,9 @@ export default function PlaceCard({ place, lang, blurDataURL, priority = false, 
   detailPage?: boolean;
 }) {
   return (
-    <Link data-tilt data-place-detail-card={detailPage || undefined} data-motion={priority ? undefined : 'rise'} data-motion-frame
+    // Partial Prefetching: a default Link prefetches only the App Shell, which for a slug not
+    // rendered yet holds no content. "navigation" prefetches the whole page (Next 16.5).
+    <Link prefetch="navigation" data-tilt data-place-detail-card={detailPage || undefined} data-motion={priority ? undefined : 'rise'} data-motion-frame
       href={`/${lang}/places/${place.url}`} className={`${styles.placeBox} ${featured ? styles.featuredCard : ''}`}>
       <div className={styles.placeMedia}>
         {/* Related cards on a detail page may repeat a place, and names must be unique, so only list cards morph. */}

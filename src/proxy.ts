@@ -25,6 +25,15 @@ export function proxy(request: NextRequest) {
     return NextResponse.redirect(destination, 308)
   }
 
+  // Cache Components streams /admin, so a redirect thrown by the layout's session check
+  // arrives after the 200 status (the browser still follows it client-side). Visitors without
+  // any session cookie get a real 307 here; the layout keeps checking the session itself.
+  if (firstSegment === 'admin' && !request.cookies.getAll().some(({ name }) => /^(__Secure-)?next-auth\.session-token(\.\d+)?$/.test(name))) {
+    const response = NextResponse.redirect(new URL('/login', request.url), 307)
+    response.headers.set('Cache-Control', 'private, no-store, max-age=0')
+    return response
+  }
+
   if (
     !firstSegment ||
     i18n.locales.some(locale => locale === firstSegment) ||

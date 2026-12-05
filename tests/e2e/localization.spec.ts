@@ -52,9 +52,12 @@ for (const [locale, label, title] of [['uk', 'Українська Ukrainian', '
     await popup.getByRole('link', { name: label, exact: true }).click();
     await expect(page).toHaveURL(`/${locale}/places/fixture-lake?source=language`);
     await expect(page.locator('html')).toHaveAttribute('lang', locale);
-    await expect(page.locator('[data-place-page]')).toBeVisible();
+    // Cache Components keeps the previous page mounted but hidden (React <Activity>), so the
+    // English page is still in the DOM; only the new one is visible.
+    await expect(page.locator('[data-place-page]:visible')).toHaveCount(1);
+    await expect(page.locator('[data-place-page]:visible')).toContainText(title);
     await expect(page.getByRole('heading', { name: title, exact: true })).toBeVisible();
-    await expect(page.locator('footer')).toContainText(json(`src/dictionaries/${locale}.json`).page.about.buttons.contact_us);
+    await expect(page.locator('footer:visible')).toContainText(json(`src/dictionaries/${locale}.json`).page.about.buttons.contact_us);
     expect((await context.cookies()).find(cookie => cookie.name === 'lang')?.value).toBe(locale);
     const root = await page.request.get('/', { maxRedirects: 0 });
     expect(root.headers().location).toBe(`/${locale}`);

@@ -1,3 +1,4 @@
+import getAllArticles from '@/lib/getAllArticles'
 import { isRtlLocale } from '@/lib/localeMetadata';
 import ArrowIcon from '@/components/ArrowIcon';
 import styles from './page.module.css'
@@ -15,8 +16,14 @@ import { notFound } from 'next/navigation'
 import shared from '../../places/page.module.css';
 import { absoluteSiteUrl, author, localizedAlternates, metaDescription, siteUrl } from '@/lib/seo';
 
-export const revalidate = 60;
-export async function generateStaticParams() { return []; }
+// Cache Components needs at least one prerendered param per dynamic route, so it can
+// validate the static shell, and it must do so for every locale. The newest English slug is
+// prerendered in each locale (slugs are shared across languages); all other slugs render on
+// first visit and are then kept as ISR output (data cached via cacheLife('content')).
+export async function generateStaticParams() {
+    const [first] = await getAllArticles('en');
+    return first ? [{ articleUrl: first.url }] : [];
+}
 
 type Params = {
   params: Promise<{

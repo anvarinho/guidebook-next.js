@@ -16,7 +16,8 @@ export default function TourCard({ tour, lang, blurDataURL, duration, fromLabel,
   order?: number;
 }) {
   return (
-    <Link href={`/${lang}/tours/${tour.url}`} data-motion={featured && order === 0 ? undefined : 'rise'} data-motion-frame data-tilt
+    // See PlaceCard: prefetch the whole page, not only the App Shell.
+    <Link prefetch="navigation" href={`/${lang}/tours/${tour.url}`} data-motion={featured && order === 0 ? undefined : 'rise'} data-motion-frame data-tilt
       className={`${shared.placeBox} ${styles.tourCard} ${featured ? shared.featuredCard : ''}`}>
       <div className={shared.placeMedia}>
         <ViewTransition name={`tour-${tour.url}`} share="morph" default="none">

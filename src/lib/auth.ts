@@ -2,11 +2,15 @@ import 'server-only';
 import { getServerSession } from 'next-auth';
 import { getToken } from 'next-auth/jwt';
 import { cookies } from 'next/headers';
+import { connection } from 'next/server';
 import { redirect } from 'next/navigation';
 import { authOptions, requireAuthConfiguration, sessionCookieName } from '@/app/admin/lib/auth';
 import { revokeAdminSession } from '@/app/admin/lib/sessions';
 
 export async function requireAdmin() {
+  // Admin checks are per request. Under Cache Components this defers the work to request
+  // time instead of running the session check (and its config guard) during prerendering.
+  await connection();
   requireAuthConfiguration();
   const session = await getServerSession(authOptions);
   if (!session?.user || session.user.isAdmin !== true || session.user.isActive !== true) {

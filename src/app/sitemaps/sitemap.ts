@@ -3,8 +3,6 @@ import { notFound } from 'next/navigation';
 import { getSitemapPaths } from '@/lib/sitemapContent';
 import { parseSitemapId, sitemapEntries, sitemapIds, SITEMAP_ENTRIES_PER_SHARD } from '@/lib/sitemap';
 
-export const revalidate = 3600;
-
 export async function generateSitemaps() {
   return sitemapIds((await getSitemapPaths()).length);
 }

@@ -1,11 +1,11 @@
 import 'server-only';
 import { cache } from 'react';
+import { cacheLife, cacheTag } from 'next/cache';
 import { randomUUID } from 'node:crypto';
 import type { z } from 'zod';
 import { contentLocale } from './i18n.config';
 import { ContentQueueError, contentRequestPool } from './contentRequestPool';
 
-const CONTENT_REVALIDATE_SECONDS = 60;
 
 function recordContext(value: unknown, issuePath: PropertyKey[]) {
   const issueIndex = issuePath.find((part): part is number => typeof part === 'number');
@@ -53,64 +53,93 @@ export class ContentApiError extends Error {
   }
 }
 
-// An AbortSignal opts out of Next's render memoization. React cache restores it
-// using stable primitive request keys, including calls made by metadata.
-const requestContent = cache(async (path: string, query: string, schema: z.ZodType, allowMissing: boolean, revalidate: number, suppliedRequestId?: string) => {
-  const requestId = suppliedRequestId ?? randomUUID();
-  const context = contentRequestContext(path, query, requestId);
-  const configured = process.env.CONTENT_API_URL;
-  if (!configured) {
-    console.error(JSON.stringify({ event: 'content_api_failure', ...context, status: 503, errorCode: 'content_api_url_missing' }));
-    throw new ContentApiError('CONTENT_API_URL must be configured', requestId, 'content_api_url_missing');
-  }
-  let base: URL;
-  try { base = new URL(configured); } catch {
-    console.error(JSON.stringify({ event: 'content_api_failure', ...context, status: 503, errorCode: 'content_api_url_invalid' }));
-    throw new ContentApiError('Invalid CONTENT_API_URL configuration', requestId, 'content_api_url_invalid');
-  }
-  if (!['http:', 'https:'].includes(base.protocol) || base.username || base.password || base.search || base.hash) {
-    console.error(JSON.stringify({ event: 'content_api_failure', ...context, status: 503, errorCode: 'content_api_url_invalid' }));
-    throw new ContentApiError('Invalid CONTENT_API_URL configuration', requestId, 'content_api_url_invalid');
-  }
+type ContentProfile = 'content' | 'sitemap';
+type CachedContent = { missing: true } | { missing: false; value: unknown };
+
+// Cache tags let admin saves expire exactly the content they changed:
+// "content", "content:places" and "content:places:bishkek-city" for /api/places/bishkek-city.
+function contentTags(path: string): string[] {
+  const [kind, slug] = path.replace(/\/$/, '').split('/');
+  const tags = ['content', `content:${kind}`];
+  if (slug && !['home', 'more', 'region'].includes(slug)) tags.push(`content:${kind}:${decodeURIComponent(slug)}`);
+  return tags;
+}
+
+// Cache Components: the response JSON lives in the 'use cache' store. Only primitives are
+// cache-key arguments; schema validation and request-scoped logging stay outside the cache.
+// Failures throw and are never cached. The thrown message carries the error code, because
+// errors crossing a cache boundary are not guaranteed to keep their class.
+async function fetchContentJson(url: string, allowMissing: boolean, profile: ContentProfile, tags: string[]): Promise<CachedContent> {
+  'use cache';
+  if (profile === 'sitemap') cacheLife('sitemap');
+  else cacheLife('content');
+  cacheTag(...tags);
   const configuredTimeout = Number(process.env.CONTENT_API_TIMEOUT_MS || 10000);
   const timeout = Number.isInteger(configuredTimeout) && configuredTimeout > 0 && configuredTimeout <= 60000
     ? configuredTimeout : 10000;
   const signal = AbortSignal.timeout(timeout);
-  let value: unknown;
   try {
-    const url = `${base.href.replace(/\/$/, '')}/api/${path}${query ? `?${query}` : ''}`;
-    // Coalesce public reads across renders; retain Next's existing cache policy.
-    value = await contentRequestPool.run(JSON.stringify([url, revalidate, allowMissing]), async () => {
-      const response = await fetch(url, { next: { revalidate }, signal });
-      if (allowMissing && response.status === 404) return undefined;
-      if (!response.ok) {
-        console.error(JSON.stringify({
-          event: 'content_api_failure', ...context, status: response.status,
-          errorCode: `upstream_http_${response.status}`,
-        }));
-        throw new ContentApiError(`Content API returned HTTP ${response.status}`, requestId, `upstream_http_${response.status}`);
-      }
-      return response.json();
+    // Coalesce concurrent cache misses for the same URL.
+    return await contentRequestPool.run(JSON.stringify([url, allowMissing]), async (): Promise<CachedContent> => {
+      const response = await fetch(url, { signal });
+      if (allowMissing && response.status === 404) return { missing: true };
+      if (!response.ok) throw new Error(`content_api:upstream_http_${response.status}:${response.status}`);
+      return { missing: false, value: await response.json() };
     });
-    if (allowMissing && value === undefined) return undefined;
   } catch (error) {
-    if (error instanceof ContentApiError) throw error;
-    if (error instanceof ContentQueueError) {
-      console.error(JSON.stringify({ event: 'content_api_failure', ...context, status: 503, errorCode: 'content_queue_busy' }));
-      throw new ContentApiError('Content API is busy; retry shortly', requestId, 'content_queue_busy');
-    }
-    const errorCode = signal.aborted ? 'upstream_timeout' : 'upstream_network_or_json_error';
-    console.error(JSON.stringify({ event: 'content_api_failure', ...context, status: 503, errorCode }));
-    // Never include backend URLs, response bodies, or credentials in errors.
-    throw new ContentApiError(signal.aborted ? 'Content API request timed out' : 'Content API request failed', requestId, errorCode);
+    if (error instanceof Error && error.message.startsWith('content_api:')) throw error;
+    if (error instanceof ContentQueueError) throw new Error('content_api:content_queue_busy:503');
+    throw new Error(`content_api:${signal.aborted ? 'upstream_timeout' : 'upstream_network_or_json_error'}:503`);
   }
+}
+
+const failureMessages: Record<string, string> = {
+  content_queue_busy: 'Content API is busy; retry shortly',
+  upstream_timeout: 'Content API request timed out',
+  upstream_network_or_json_error: 'Content API request failed',
+};
+
+// React cache dedupes calls within one render, including calls made by metadata.
+const requestContent = cache(async (path: string, query: string, schema: z.ZodType, allowMissing: boolean, profile: ContentProfile, suppliedRequestId?: string) => {
+  // Ids are only needed when something is logged; generating one during a prerender would
+  // be uncached crypto IO, which Cache Components rejects.
+  let requestId = suppliedRequestId;
+  const context = () => contentRequestContext(path, query, requestId ??= randomUUID());
+  const configured = process.env.CONTENT_API_URL;
+  if (!configured) {
+    console.error(JSON.stringify({ event: 'content_api_failure', ...context(), status: 503, errorCode: 'content_api_url_missing' }));
+    throw new ContentApiError('CONTENT_API_URL must be configured', requestId!, 'content_api_url_missing');
+  }
+  let base: URL;
+  try { base = new URL(configured); } catch {
+    console.error(JSON.stringify({ event: 'content_api_failure', ...context(), status: 503, errorCode: 'content_api_url_invalid' }));
+    throw new ContentApiError('Invalid CONTENT_API_URL configuration', requestId!, 'content_api_url_invalid');
+  }
+  if (!['http:', 'https:'].includes(base.protocol) || base.username || base.password || base.search || base.hash) {
+    console.error(JSON.stringify({ event: 'content_api_failure', ...context(), status: 503, errorCode: 'content_api_url_invalid' }));
+    throw new ContentApiError('Invalid CONTENT_API_URL configuration', requestId!, 'content_api_url_invalid');
+  }
+  const url = `${base.href.replace(/\/$/, '')}/api/${path}${query ? `?${query}` : ''}`;
+  let cached: CachedContent;
+  try {
+    cached = await fetchContentJson(url, allowMissing, profile, contentTags(path));
+  } catch (error) {
+    const match = error instanceof Error ? /^content_api:([a-z0-9_]+):(\d{3})$/.exec(error.message) : null;
+    if (!match) throw error; // Framework control flow (prerender aborts) must pass through untouched.
+    const [, errorCode, status] = match;
+    // Never include backend URLs, response bodies, or credentials in errors.
+    console.error(JSON.stringify({ event: 'content_api_failure', ...context(), status: Number(status), errorCode }));
+    throw new ContentApiError(failureMessages[errorCode] ?? `Content API returned HTTP ${status}`, requestId!, errorCode);
+  }
+  if (cached.missing) return undefined;
+  const value = cached.value;
   const result = schema.safeParse(value);
   if (!result.success) {
     const issues = result.error.issues;
     // Log schema paths and safe record identifiers only, never response values.
     console.error(JSON.stringify({
       event: 'content_api_schema_mismatch',
-      ...context,
+      ...context(),
       status: 503,
       errorCode: 'invalid_content_response',
       issues: issues.slice(0, 20).map(issue => ({
@@ -121,7 +150,7 @@ const requestContent = cache(async (path: string, query: string, schema: z.ZodTy
       })),
       omittedIssueCount: Math.max(0, issues.length - 20),
     }));
-    throw new ContentApiError('Invalid content response from API', requestId, 'invalid_content_response');
+    throw new ContentApiError('Invalid content response from API', requestId!, 'invalid_content_response');
   }
   return result.data;
 });
@@ -139,12 +168,12 @@ export async function getContent<T>(
   context?: ContentRequestContext,
 ): Promise<T | undefined> {
   const query = new URLSearchParams(params.lang ? { ...params, lang: contentLocale(params.lang) } : params).toString();
-  return requestContent(path, query, schema, allowMissing, CONTENT_REVALIDATE_SECONDS, context?.requestId) as Promise<T | undefined>;
+  return requestContent(path, query, schema, allowMissing, 'content', context?.requestId) as Promise<T | undefined>;
 }
 
 // Sitemap fetches must not lower the whole sitemap's hourly revalidation to
 // the 60-second policy used for visible content pages.
 export function getSitemapContent<T>(path: string, schema: z.ZodType<T>, params: Record<string, string> = {}): Promise<T> {
   const query = new URLSearchParams(params.lang ? { ...params, lang: contentLocale(params.lang) } : params).toString();
-  return requestContent(path, query, schema, false, 3600) as Promise<T>;
+  return requestContent(path, query, schema, false, 'sitemap') as Promise<T>;
 }

@@ -15,7 +15,8 @@ type Props = {
 
 export default function ArticleCard({ title, subtitle, href, imageUrl, blurDataURL, dateLabel, dateTime, views, viewsLabel, featured = false, order = 0, transitionName }: Props) {
   return (
-    <Link href={href} data-motion={featured && order === 0 ? undefined : 'rise'} data-motion-frame data-tilt className={`${shared.placeBox} ${styles.articleCard} ${featured ? shared.featuredCard : ''}`}>
+    // See PlaceCard: prefetch the whole page, not only the App Shell.
+    <Link prefetch="navigation" href={href} data-motion={featured && order === 0 ? undefined : 'rise'} data-motion-frame data-tilt className={`${shared.placeBox} ${styles.articleCard} ${featured ? shared.featuredCard : ''}`}>
       <div className={shared.placeMedia}>
         <ViewTransition name={imageUrl ? transitionName : undefined} share="morph" default="none">
         <div className={`${shared.imageFrame} ${!imageUrl ? styles.noImage : ''}`} data-motion={featured && order === 0 ? undefined : 'settle'}>

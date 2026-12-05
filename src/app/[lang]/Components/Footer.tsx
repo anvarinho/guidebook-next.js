@@ -8,6 +8,16 @@ import { Locale } from '@/lib/i18n.config'
 import { getDictionary } from '@/lib/dictionary'
 import DownloadApps from './DownloadApps'
 import Link from 'next/link'
+import { cacheLife } from 'next/cache'
+
+// Cache Components rejects uncached clock reads during prerendering. The year is shared by
+// every visitor, so refresh it daily. The long expire keeps it from shortening every page's
+// stale-while-revalidate window (a page expires with its shortest-lived cache entry).
+async function getCurrentYear() {
+  'use cache'
+  cacheLife({ stale: 3600, revalidate: 86400, expire: 31536000 })
+  return new Date().getFullYear()
+}
 
 type FooterSection = {
   title: string
@@ -32,7 +42,7 @@ const appHeadings: Record<Locale, string> = {
 export default async function Footer({ lang }: { lang: Locale }) {
   const { page } = await getDictionary(lang)
   const sections: FooterSection[] = page.footer.sections
-  const currentYear = new Date().getFullYear()
+  const currentYear = await getCurrentYear()
 
   return (
     <footer className={styles.footer} dir={isRtlLocale(lang) ? 'rtl' : 'ltr'}>

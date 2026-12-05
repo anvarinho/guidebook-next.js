@@ -105,6 +105,7 @@ test('privileged guards await the verified session and fail closed', async () =>
     'next-auth': { getServerSession: async () => session },
     'next-auth/jwt': { getToken: async () => null },
     'next/headers': { cookies: async () => ({ getAll: () => [], get: () => undefined }) },
+    'next/server': { connection: async () => {} },
     'next/navigation': { redirect() {} },
     '@/app/admin/lib/data': {},
     '@/app/admin/lib/auth': { authOptions: {}, requireAuthConfiguration() {}, sessionCookieName: 'next-auth.session-token' },
@@ -151,7 +152,7 @@ test('admin user creation validates fields and assigns roles only after authoriz
     '@/lib/auth': { requireAdmin: async () => { authorized = true; return { id: 'actor', isAdmin: true, isActive: true }; } },
     './mongodb': { ensureIndex: async () => {}, connectToDatabase: async () => { assert.equal(authorized, true); connected = true; return { collection: () => ({ createIndex: async () => {}, insertOne: async (doc, options) => { inserted = doc; assert.equal(options?.writeConcern?.w, 'majority'); return { acknowledged }; } }) }; } },
     bcrypt: { hash: async () => 'hashed-password' },
-    'next/cache': { revalidatePath() {} }, 'next/navigation': { redirect() {} },
+    'next/cache': { revalidatePath() {}, updateTag() {} }, 'next/navigation': { redirect() {} },
   });
   const form = () => { const data = new FormData(); for (const [k, v] of Object.entries({ username: 'tester', email: 'USER@example.test', password: 'a-good-password', isAdmin: 'false', isActive: 'true' })) data.set(k, v); return data; };
   const bad = form(); bad.set('isAdmin', 'yes');

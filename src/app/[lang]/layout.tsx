@@ -29,6 +29,12 @@ export async function generateStaticParams() {
   return i18n.locales.map(locale => ({ lang: locale }))
 }
 
+// Next 16.5: every public page must be produced as complete static output (ISR). The build fails
+// if request-time rendering creeps in, and the first visit to a slug that was not prerendered
+// waits for the full page instead of streaming a fallback shell, so missing slugs return a real
+// 404 status, not a 200 that shows the not-found UI.
+export const ensureStatic = 'navigation'
+
 export default async function RootLayout(
   props: {
     children: React.ReactNode,

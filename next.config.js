@@ -26,6 +26,17 @@ const nextConfig = {
   },
   // Keep hot public pages in RAM without consuming the default 50 MiB cache.
   cacheMaxMemorySize: 16 * 1024 * 1024,
+  // Cache Components: data is cached with 'use cache' + cacheLife instead of route-level
+  // `revalidate`. Partial Prefetching makes <Link> prefetch each route's static App Shell.
+  cacheComponents: true,
+  partialPrefetching: true,
+  cacheLife: {
+    // Public content pages: same 60 s ISR window as the old `revalidate = 60`. `expire` keeps
+    // serving stale pages (and refreshing in the background) instead of blocking on the API.
+    content: { stale: 60, revalidate: 60, expire: 31536000 },
+    // Sitemaps and OG cards: hourly, as before.
+    sitemap: { stale: 300, revalidate: 3600, expire: 31536000 },
+  },
   compress: true,
   poweredByHeader: false,
   async headers() {
@@ -107,6 +118,8 @@ const nextConfig = {
     // Next 16.5: optimize /_next/image with @next/safe-image-optimization instead of sharp.
     // It supports WebP/JPEG/PNG/GIF output; images.formats is WebP only, so nothing is lost.
     imgOptSafeMode: { nextImage: true },
+    // Next 16.5: router.experimental_prepare(), used by PrepareNavigation for content cards.
+    prepareNavigation: true,
   },
 };
 

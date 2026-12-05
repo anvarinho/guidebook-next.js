@@ -3,7 +3,6 @@ import { authOptions, requireAuthConfiguration } from '@/app/admin/lib/auth';
 import { getApiRequestId, logApiError, requestIdHeaders } from '@/lib/apiDiagnostics';
 
 const nextAuth = NextAuth(authOptions);
-export const dynamic = 'force-dynamic';
 
 async function handler(request: Request, context: { params: Promise<{ nextauth: string[] }> }) {
   const requestId = getApiRequestId(request);

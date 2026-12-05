@@ -6,6 +6,7 @@ import type { SectionProgressCopy } from './section-progress-labels';
 import { sectionProgress, sectionStops } from './motion/progress';
 import { onScrollFrame, pageTop, requestScrollFrame } from './motion/scroll';
 import styles from './section-progress.module.css';
+import { visibleElementById } from '@/lib/visibleElementById';
 
 // A section is current once its top is this far below the top of the viewport (under the navbar).
 const ANCHOR = 96;
@@ -18,7 +19,7 @@ function sectionLabel(element: HTMLElement) {
   const labelledBy = element.getAttribute('aria-labelledby');
   return element.dataset.sectionLabel
     || element.getAttribute('aria-label')
-    || (labelledBy && document.getElementById(labelledBy)?.textContent)
+    || (labelledBy && visibleElementById(labelledBy)?.textContent)
     || element.querySelector('h2, h3')?.textContent
     || '';
 }

@@ -1,4 +1,4 @@
-// Public, read-only content only. Results live in Next's existing data cache;
+// Public, read-only content only. Results live in the 'use cache' store (contentApi.ts);
 // this pool retains promises only while their requests are waiting/running.
 export class ContentQueueError extends Error {
   constructor() {

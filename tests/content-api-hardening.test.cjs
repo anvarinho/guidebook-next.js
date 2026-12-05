@@ -5,7 +5,20 @@ const path = require('node:path');
 const vm = require('node:vm');
 const ts = require('typescript');
 
-function loadApi(fetch, env = {}) {
+// Cache Components: record the 'use cache' profile and tags set before each fetch, so tests
+// can check them the way they used to check fetch's `next.revalidate`.
+function cacheRecorder(fetch) {
+  const state = { profile: undefined, tags: [] };
+  const nextCache = {
+    cacheLife: profile => { state.profile = profile; },
+    cacheTag: (...tags) => { state.tags = tags; },
+  };
+  const recordingFetch = (url, options) => fetch(url, { ...options, cache: { profile: state.profile, tags: state.tags } });
+  return { nextCache, recordingFetch };
+}
+
+function loadApi(rawFetch, env = {}) {
+  const { nextCache, recordingFetch: fetch } = cacheRecorder(rawFetch);
   const modules = new Map();
   function load(file) {
     file = path.resolve(file);
@@ -21,6 +34,7 @@ function loadApi(fetch, env = {}) {
       require: name => {
         if (name === 'server-only') return {};
         if (name === 'react') return { cache: fn => fn };
+        if (name === 'next/cache') return nextCache;
         if (!name.startsWith('.')) return require(name);
         const base = path.resolve(path.dirname(file), name);
         return load(fs.existsSync(`${base}.ts`) ? `${base}.ts` : `${base}.tsx`);
@@ -30,10 +44,10 @@ function loadApi(fetch, env = {}) {
   }
   return load;
 }
-module.exports = { loadApi };
+module.exports = { loadApi, cacheRecorder };
 
 // These exercise the real public loaders rather than a schema or fetch mock alone.
-test('content API uses only the configured server origin and retains revalidation', async () => {
+test('content API uses only the configured server origin and caches with the content profile', async () => {
   let request;
   const load = loadApi(async (url, options) => {
     request = { url, options };
@@ -41,11 +55,12 @@ test('content API uses only the configured server origin and retains revalidatio
   });
   await load('src/lib/getAllPlaces.tsx').default('ru');
   assert.equal(request.url, 'https://api.example.test/api/places?lang=ru');
-  assert.equal(request.options.next.revalidate, 60);
+  assert.equal(request.options.cache.profile, 'content');
+  assert.deepEqual(request.options.cache.tags, ['content', 'content:places']);
   assert.ok(request.options.signal);
 });
 
-test('sitemap fetches retain hourly revalidation independently of visible content', async () => {
+test('sitemap fetches use the hourly sitemap profile independently of visible content', async () => {
   const requests = [];
   const load = loadApi(async (url, options) => {
     requests.push({ url, options });
@@ -53,7 +68,7 @@ test('sitemap fetches retain hourly revalidation independently of visible conten
   });
   await load('src/lib/getAllTours.tsx').sitemapTours();
   await load('src/lib/getAllTours.tsx').default('en');
-  assert.deepEqual(requests.map(request => request.options.next.revalidate), [3600, 60]);
+  assert.deepEqual(requests.map(request => request.options.cache.profile), ['sitemap', 'content']);
 });
 
 test('invalid content is rejected at the API boundary without echoing its values', async () => {
@@ -135,4 +150,16 @@ test('invalid backend configuration produces a safe configuration error', async 
     assert.equal(error.input, undefined);
     return true;
   });
+});
+
+test('cached responses are tagged by collection and item so admin saves can expire them', async () => {
+  const requests = [];
+  const load = loadApi(async (url, options) => {
+    requests.push(options.cache);
+    return { ok: true, json: async () => [] };
+  });
+  await load('src/lib/getPlace.tsx').default('ala-archa', 'en').catch(() => {});
+  await load('src/lib/getAllPlaces.tsx').getHomePlaces('en');
+  assert.deepEqual(requests[0].tags, ['content', 'content:places', 'content:places:ala-archa']);
+  assert.deepEqual(requests[1].tags, ['content', 'content:places']);
 });

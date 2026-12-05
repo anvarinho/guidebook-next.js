@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type FormEvent, type MouseEvent, type Focu
 import { destinations, vehicleNames, sortedIds, fareFor, tripMessage, contactHref, type Destination, type Vehicle, type Sort, type ProviderId, type TripDetails } from "./transfer-data";
 
 import type { Translate } from "./translations";
+import { visibleElementById } from "@/lib/visibleElementById";
 
 type Route = { destination: Destination; vehicle: Vehicle; sort: Sort };
 const defaultRoute: Route = { destination: "bishkek", vehicle: "all", sort: "featured" };
@@ -147,9 +148,9 @@ export function useTransferDirectory(t: Translate) {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     changeRoute({ destination, vehicle: "all" });
-    const target = booking ? formRef.current : document.getElementById("providers");
+    const target = booking ? formRef.current : visibleElementById("providers");
     target?.scrollIntoView();
-    const focus = document.getElementById(booking ? "trip-name" : "providers-title");
+    const focus = visibleElementById(booking ? "trip-name" : "providers-title");
     if (focus) { if (!booking) focus.tabIndex = -1; focus.focus({ preventScroll: true }); }
   }
   return { ...route, ids, startingFare, published, message, shortlist, comparing, setComparing, toggleProvider, status, comparisonOpen, openComparison, closeComparison, formRef, submitTrip, updateTrip, changeRoute, today, handoff, copyTrip, shareRoute, copyFallback, copyRef, compareButtonRef, comparisonRef, menuOpen, setMenuOpen, menuButtonRef, navRef, headerRef, handleNavBlur, navigateRoute, year };
