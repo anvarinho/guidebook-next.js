@@ -116,19 +116,27 @@ test('re-running replaces a day, keeps other days, and only complete days are st
   const dir = mkdtempSync(`${tmpdir()}/stats-`);
   try {
     const a = `${dir}/a.log`;
-    writeFileSync(a, [json('2026-11-10', 1), json('2026-11-10', 2), json('2026-11-11', 1), json('2026-11-12', 1)].join('\n'));
+    // The log starts at midnight UTC, so the 10th is complete (a later first line means a partial day).
+    writeFileSync(a, [json('2026-11-10', 0), json('2026-11-10', 2), json('2026-11-11', 1), json('2026-11-12', 1)].join('\n'));
     const db = openDatabase(':memory:');
     let result = await buildStats({ db, files: [a], today: '2026-11-12' });
     assert.equal(result.stored, 2);                                                    // the 12th is still "today"
     assert.equal(db.prepare('SELECT requests FROM days WHERE date = ?').get('2026-11-10').requests, 2);
     // The log now only contains the 11th (the 10th aged out of rotation): the 10th must survive.
     const b = `${dir}/b.log`;
-    writeFileSync(b, [json('2026-11-11', 1), json('2026-11-11', 2), json('2026-11-11', 3)].join('\n'));
+    writeFileSync(b, [json('2026-11-11', 0), json('2026-11-11', 2), json('2026-11-11', 3)].join('\n'));
     result = await buildStats({ db, files: [b], today: '2026-11-12' });
     assert.equal(db.prepare('SELECT requests FROM days WHERE date = ?').get('2026-11-10').requests, 2);
     assert.equal(db.prepare('SELECT requests FROM days WHERE date = ?').get('2026-11-11').requests, 3);
     assert.equal(result.total, 2);
     assert.equal(db.prepare("SELECT value FROM meta WHERE key = 'schema_version'").get().value, '3');
+    // A log that starts mid-day (rotation at the server's local midnight) must not overwrite
+    // that stored day with a fragment.
+    const c = `${dir}/c.log`;
+    writeFileSync(c, [json('2026-11-11', 5), json('2026-11-12', 0)].join('\n'));
+    result = await buildStats({ db, files: [c], today: '2026-11-13' });
+    assert.deepEqual(result.skipped, ['2026-11-11']);
+    assert.equal(db.prepare('SELECT requests FROM days WHERE date = ?').get('2026-11-11').requests, 3);
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 

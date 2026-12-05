@@ -11,7 +11,9 @@
  * Requests come from the log itself; real-user numbers come from the browser beacons in the
  * same log, through the same code as `rum-report.mjs`, so the two never disagree.
  * Re-running replaces the rows of the days it reads, so history that has aged out of the
- * log rotation stays in the database untouched.
+ * log rotation stays in the database untouched. Timestamps are converted to UTC whatever the
+ * server's timezone, and a day the logs only partly cover (the oldest one, when rotation
+ * follows local midnight) is skipped rather than overwritten with a fragment.
  *
  * Tables (keyed by UTC `date`): days, hourly, breakdown, pages, events, vitals, vitals_segments,
  * funnel, bots; also meta and deploys. Views for reading: v_overview, v_weekly, v_top_pages_7d, v_deploys. See docs/operations.md.
@@ -30,7 +32,16 @@ const BOT_MIN_REQUESTS = 300;   // only heavy clients are stored (never ordinary
 const BOT_KEEP_DAYS = 180;
 const MONTHS = { Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5, Jun: 6, Jul: 7, Aug: 8, Sep: 9, Oct: 10, Nov: 11, Dec: 12 };
 // The request text is kept loose on purpose: scanners send garbage that must still be counted.
-const LEGACY = /^(\S+) \S+ \S+ \[(\d\d)\/(\w{3})\/(\d{4}):(\d\d)[^\]]*\] "([^"]*)" (\d{3}) (\d+|-)(?: "[^"]*" "([^"]*)")?/;
+const LEGACY = /^(\S+) \S+ \S+ \[(\d\d)\/(\w{3})\/(\d{4}):(\d\d):(\d\d):(\d\d)(?: ([+-])(\d\d)(\d\d))?[^\]]*\] "([^"]*)" (\d{3}) (\d+|-)(?: "[^"]*" "([^"]*)")?/;
+// Logs can start part-way through a UTC day (rotation follows the server's local midnight):
+// a day whose first line is later than this after its start is incomplete and is not stored.
+const PARTIAL_DAY_SLACK_MS = 10 * 60_000;
+
+/** UTC day and hour of an instant. The server's clock may be local time (e.g. +01:00); days are always UTC. */
+function utcDay(ms) {
+  const iso = new Date(ms).toISOString();
+  return { date: iso.slice(0, 10), hour: Number(iso.slice(11, 13)) };
+}
 
 const TABLES_SQL = `
 CREATE TABLE IF NOT EXISTS meta(key TEXT PRIMARY KEY, value TEXT);
@@ -192,19 +203,24 @@ export function parseLine(line) {
   if (line.startsWith('{')) {
     try {
       const r = JSON.parse(line);
-      return { date: r.timestamp.slice(0, 10), hour: Number(r.timestamp.slice(11, 13)), json: r, method: r.method, uri: r.uri ?? '', status: Number(r.status), bytes: Number(r.bytes) || 0, time: Number(r.request_time), cls: r.traffic_class, country: r.country, ip: r.client_ip, ua: r.user_agent };
+      const ms = Date.parse(r.timestamp);
+      if (Number.isNaN(ms)) return null;
+      return { ...utcDay(ms), ms, json: r, method: r.method, uri: r.uri ?? '', status: Number(r.status), bytes: Number(r.bytes) || 0, time: Number(r.request_time), cls: r.traffic_class, country: r.country, ip: r.client_ip, ua: r.user_agent };
     } catch { return null; }
   }
   const m = LEGACY.exec(line);
   if (!m || !MONTHS[m[3]]) return null;
-  const [method = '', target = ''] = m[6].split(' ');
-  return { date: `${m[4]}-${String(MONTHS[m[3]]).padStart(2, '0')}-${m[2]}`, hour: Number(m[5]), json: null, method, uri: target.split('?')[0], status: Number(m[7]), bytes: m[8] === '-' ? 0 : Number(m[8]), time: NaN, cls: undefined, country: undefined, ip: m[1], ua: m[9] ?? '' };
+  const offsetMin = m[8] ? (m[8] === '-' ? -1 : 1) * (Number(m[9]) * 60 + Number(m[10])) : 0;
+  const ms = Date.UTC(Number(m[4]), MONTHS[m[3]] - 1, Number(m[2]), Number(m[5]), Number(m[6]), Number(m[7])) - offsetMin * 60_000;
+  const [method = '', target = ''] = m[11].split(' ');
+  return { ...utcDay(ms), ms, json: null, method, uri: target.split('?')[0], status: Number(m[12]), bytes: m[13] === '-' ? 0 : Number(m[13]), time: NaN, cls: undefined, country: undefined, ip: m[1], ua: m[14] ?? '' };
 }
 
 export function addLine(days, line) {
   const r = parseLine(line);
   if (!r) return;
   const day = days.get(r.date) ?? days.set(r.date, newDay(r.date)).get(r.date);
+  if (!(day.firstMs <= r.ms)) day.firstMs = r.ms;
   day[r.json ? 'jsonLines' : 'legacyLines']++;
   day.requests++;
   day.bytes += r.bytes;
@@ -374,8 +390,12 @@ export async function buildStats({ db, files, date = null, today = new Date().to
   const days = new Map();
   await readLines(files, line => addLine(days, line));
   let stored = 0;
+  const skipped = [];
+  // The input begins at its earliest line: a day that starts before it is only partly in the logs.
+  const logStart = Math.min(...[...days.values()].map(day => day.firstMs));
   for (const [name, day] of [...days].sort()) {
     if (name >= today || (date && name !== date)) continue;   // complete days only
+    if (Date.parse(`${name}T00:00:00Z`) + PARTIAL_DAY_SLACK_MS < logStart) { skipped.push(name); continue; }
     storeDay(db, dayRows(day));
     stored++;
   }
@@ -383,7 +403,7 @@ export async function buildStats({ db, files, date = null, today = new Date().to
   db.prepare("INSERT OR REPLACE INTO meta VALUES('built_at', ?)").run(new Date().toISOString());
   db.prepare("INSERT OR REPLACE INTO meta VALUES('last_day', ?)").run(last.d ?? '');
   db.prepare('DELETE FROM bots WHERE date < date(?, ?)').run(today, `-${BOT_KEEP_DAYS} days`);
-  return { stored, total: last.n, last: last.d };
+  return { stored, skipped, total: last.n, last: last.d };
 }
 
 export function showOverview(db, limit) {
@@ -431,6 +451,7 @@ async function main() {
     return;
   }
   const result = await buildStats({ db, files: args.logs.length ? args.logs : logFiles(), date: args.date });
+  if (result.skipped.length) console.log(`skipped ${result.skipped.join(', ')}: the logs start part-way through (kept as stored)`);
   console.log(`stored ${result.stored} day(s); database has ${result.total} day(s) up to ${result.last}`);
 }
 
