@@ -99,6 +99,14 @@ const nextConfig = {
     // inlineCss is off: it inlined ~79 KiB of site-wide CSS into every page and Next repeated it
     // in the RSC payload (~158 KiB of each HTML). One cached same-origin stylesheet is cheaper.
     staticGenerationMaxConcurrency: 1,
+    // Next 16.5: size chunks by minified code (default in 16.5, explicit so a canary/stable
+    // flip can't silently change chunking), and emit per-component chunks inside merged ones
+    // so the browser runtime can fetch only the components a navigation needs.
+    turbopackMinifyBeforeChunking: true,
+    turbopackChunking: { generateComponentChunks: true },
+    // Next 16.5: optimize /_next/image with @next/safe-image-optimization instead of sharp.
+    // It supports WebP/JPEG/PNG/GIF output; images.formats is WebP only, so nothing is lost.
+    imgOptSafeMode: { nextImage: true },
   },
 };
 
