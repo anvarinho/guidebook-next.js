@@ -28,6 +28,8 @@ const nextConfig = {
   },
   // Keep hot public pages in RAM without consuming the default 50 MiB cache.
   cacheMaxMemorySize: 16 * 1024 * 1024,
+  // A build page may wait out the content API's 60 s rate-limit window (see contentApi.ts).
+  staticPageGenerationTimeout: 300,
   // Cache Components: data is cached with 'use cache' + cacheLife instead of route-level
   // `revalidate`. Partial Prefetching makes <Link> prefetch each route's static App Shell.
   cacheComponents: true,

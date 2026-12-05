@@ -29,7 +29,7 @@ function loadApi(rawFetch, env = {}) {
       compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020, esModuleInterop: true },
     });
     vm.runInNewContext(outputText, {
-      module, exports: module.exports, fetch, URL, URLSearchParams, AbortSignal,
+      module, exports: module.exports, fetch, URL, URLSearchParams, AbortSignal, setTimeout,
       process: { env: { CONTENT_API_URL: 'https://api.example.test', SITE_URL: 'https://site.example.test', ...env } },
       require: name => {
         if (name === 'server-only') return {};
@@ -162,4 +162,19 @@ test('cached responses are tagged by collection and item so admin saves can expi
   await load('src/lib/getAllPlaces.tsx').getHomePlaces('en');
   assert.deepEqual(requests[0].tags, ['content', 'content:places', 'content:places:ala-archa']);
   assert.deepEqual(requests[1].tags, ['content', 'content:places']);
+});
+
+test('rate-limited requests are retried: once at runtime, honoring Retry-After during builds', async () => {
+  const run = async (env, statuses) => {
+    let calls = 0;
+    const load = loadApi(async () => {
+      const status = statuses[Math.min(calls++, statuses.length - 1)];
+      return { ok: status === 200, status, headers: new Headers({ 'retry-after': '1' }), json: async () => [] };
+    }, env);
+    const result = await load('src/lib/getAllPlaces.tsx').default('en').then(() => 'ok', error => error.message);
+    return { result, calls };
+  };
+  assert.deepEqual(await run({}, [429, 200]), { result: 'ok', calls: 2 });
+  assert.deepEqual(await run({}, [429, 429, 200]), { result: 'Content API returned HTTP 429', calls: 2 });
+  assert.deepEqual(await run({ NEXT_PHASE: 'phase-production-build' }, [429, 429, 200]), { result: 'ok', calls: 3 });
 });

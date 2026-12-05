@@ -1,7 +1,6 @@
 import 'server-only';
 import { cache } from 'react';
 import { cacheLife, cacheTag } from 'next/cache';
-import { randomUUID } from 'node:crypto';
 import type { z } from 'zod';
 import { contentLocale } from './i18n.config';
 import { ContentQueueError, contentRequestPool } from './contentRequestPool';
@@ -53,6 +52,11 @@ export class ContentApiError extends Error {
   }
 }
 
+// Process-local ids for correlating log lines; no crypto or clock reads.
+let logSequence = 0;
+const logInstance = (typeof process.pid === 'number' ? process.pid : 0).toString(36);
+function nextLogId() { return `content-${logInstance}-${(++logSequence).toString(36)}`; }
+
 type ContentProfile = 'content' | 'sitemap';
 type CachedContent = { missing: true } | { missing: false; value: unknown };
 
@@ -77,19 +81,36 @@ async function fetchContentJson(url: string, allowMissing: boolean, profile: Con
   const configuredTimeout = Number(process.env.CONTENT_API_TIMEOUT_MS || 10000);
   const timeout = Number.isInteger(configuredTimeout) && configuredTimeout > 0 && configuredTimeout <= 60000
     ? configuredTimeout : 10000;
-  const signal = AbortSignal.timeout(timeout);
-  try {
-    // Coalesce concurrent cache misses for the same URL.
-    return await contentRequestPool.run(JSON.stringify([url, allowMissing]), async (): Promise<CachedContent> => {
-      const response = await fetch(url, { signal });
-      if (allowMissing && response.status === 404) return { missing: true };
-      if (!response.ok) throw new Error(`content_api:upstream_http_${response.status}:${response.status}`);
-      return { missing: false, value: await response.json() };
-    });
-  } catch (error) {
-    if (error instanceof Error && error.message.startsWith('content_api:')) throw error;
-    if (error instanceof ContentQueueError) throw new Error('content_api:content_queue_busy:503');
-    throw new Error(`content_api:${signal.aborted ? 'upstream_timeout' : 'upstream_network_or_json_error'}:503`);
+  // The API allows 300 requests a minute per client IP and answers 429 with Retry-After. A
+  // build sends every request from this host, so it waits out the window; at runtime a
+  // visitor's render retries once, briefly, and otherwise fails as before.
+  const building = process.env.NEXT_PHASE === 'phase-production-build';
+  for (let attempt = 0; ; attempt++) {
+    const signal = AbortSignal.timeout(timeout);
+    let retryAfterMs = 0;
+    try {
+      // Coalesce concurrent cache misses for the same URL.
+      return await contentRequestPool.run(JSON.stringify([url, allowMissing]), async (): Promise<CachedContent> => {
+        const response = await fetch(url, { signal });
+        if (allowMissing && response.status === 404) return { missing: true };
+        if (response.status === 429) {
+          const seconds = Number(response.headers.get('retry-after'));
+          retryAfterMs = Math.min(Number.isFinite(seconds) && seconds > 0 ? seconds : 1, 60) * 1000;
+        }
+        if (!response.ok) throw new Error(`content_api:upstream_http_${response.status}:${response.status}`);
+        return { missing: false, value: await response.json() };
+      });
+    } catch (error) {
+      const retry = retryAfterMs > 0 && (building ? attempt < 5 : attempt < 1);
+      if (retry) {
+        // Wait outside the request pool, so queued requests are not starved meanwhile.
+        await new Promise(resolve => setTimeout(resolve, building ? retryAfterMs : 1000));
+        continue;
+      }
+      if (error instanceof Error && error.message.startsWith('content_api:')) throw error;
+      if (error instanceof ContentQueueError) throw new Error('content_api:content_queue_busy:503');
+      throw new Error(`content_api:${signal.aborted ? 'upstream_timeout' : 'upstream_network_or_json_error'}:503`);
+    }
   }
 }
 
@@ -101,10 +122,10 @@ const failureMessages: Record<string, string> = {
 
 // React cache dedupes calls within one render, including calls made by metadata.
 const requestContent = cache(async (path: string, query: string, schema: z.ZodType, allowMissing: boolean, profile: ContentProfile, suppliedRequestId?: string) => {
-  // Ids are only needed when something is logged; generating one during a prerender would
-  // be uncached crypto IO, which Cache Components rejects.
+  // Ids are only needed when something is logged. Not randomUUID(): Cache Components rejects
+  // crypto during prerendering, which would hide the real error behind a prerender error.
   let requestId = suppliedRequestId;
-  const context = () => contentRequestContext(path, query, requestId ??= randomUUID());
+  const context = () => contentRequestContext(path, query, requestId ??= nextLogId());
   const configured = process.env.CONTENT_API_URL;
   if (!configured) {
     console.error(JSON.stringify({ event: 'content_api_failure', ...context(), status: 503, errorCode: 'content_api_url_missing' }));
