@@ -26,8 +26,10 @@ const nextConfig = {
       '../build/polyfills/polyfill-module': './src/lib/polyfill-module-lite.js',
     },
   },
-  // Keep hot public pages in RAM without consuming the default 50 MiB cache.
-  cacheMaxMemorySize: 16 * 1024 * 1024,
+  // Cache Components keeps every 'use cache' entry (the content API JSON for all 51 locales) in
+  // this in-memory LRU, besides hot pages. At 16 MiB entries were evicted constantly and the
+  // refetches hit the API's 300/min limit (429s). Needs a Node heap of ~1 GiB (systemd drop-in).
+  cacheMaxMemorySize: 256 * 1024 * 1024,
   // A build page may wait out the content API's 60 s rate-limit window (see contentApi.ts).
   staticPageGenerationTimeout: 300,
   // Cache Components: data is cached with 'use cache' + cacheLife instead of route-level
