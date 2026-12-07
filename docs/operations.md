@@ -193,8 +193,10 @@ log format, the extra beacon fields are logged as empty and deduplication has no
 `scripts/traffic-stats.mjs` turns the nginx access logs into one SQLite file,
 `/var/lib/guidebook-stats/stats.sqlite`, with a set of rows per UTC day. It uses Node's built-in
 `node:sqlite`, so it needs no packages. `deploy/guidebook-traffic-stats.cron` runs it nightly at
-02:10 UTC. Re-running replaces the days it reads and leaves older days alone, so history survives
-the log rotation (90 files, about 90 days) indefinitely. Only complete days are stored.
+02:10 server time (Europe/Berlin). Re-running replaces the days it reads and leaves older days alone,
+so history survives the log rotation (14 files) indefinitely. Log timestamps are converted to UTC
+whatever the server's timezone. Only complete days are stored: the oldest day in the logs is skipped
+when rotation (at local midnight) cut it short.
 Requests come from the log; real-user numbers use the same code as `rum-report.mjs`.
 
 | Table | One row per | Holds |

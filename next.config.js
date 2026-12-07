@@ -101,6 +101,7 @@ const nextConfig = {
     maximumDiskCacheSize: 256 * 1024 * 1024,
     // WebP costs less CPU to encode on a cold image cache than AVIF.
     formats: ["image/webp"],
+    qualities: [60, 75],
     // /uploads files are replaced by new names, not edited in place, so optimized copies can be
     // cached for a year. Rename a public/ image when changing it, or browsers keep the old one.
     minimumCacheTTL: 31536000,

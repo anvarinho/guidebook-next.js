@@ -114,13 +114,15 @@ export default function PlaceGallery({ images, name, copy: t, priority = true, b
         <div className={styles.galleryPhotoViewport} data-motion={priority ? undefined : 'settle'}>
           <div className={styles.galleryPhoto} key={`photo-${index}`}>
             <Image src={imageUrl(images[index])} alt={`${name} — ${t[3]} ${index + 1}`}
-              fill sizes={sizes} fetchPriority={priority && index === 0 ? 'high' : undefined}
+              fill sizes={sizes} preload={detail && priority && index === 0}
+              quality={detail && index === 0 ? 60 : undefined}
+              fetchPriority={priority && index === 0 ? 'high' : undefined}
               loading={detail || (priority && index === 0) ? 'eager' : 'lazy'}
               {...(detail && priority && index === 0 ? { placeholder: 'empty' as const } : imagePlaceholder(blurDataURLs[index]))} />
           </div>
           {pending && <div className={`${styles.galleryPhoto} ${styles.galleryPhotoPreload}`} key={`photo-${pending.index}`}>
             <Image src={imageUrl(images[pending.index])} alt="" aria-hidden
-              fill sizes={sizes} loading="eager" {...imagePlaceholder(blurDataURLs[pending.index])}
+              fill sizes={sizes} quality={detail && pending.index === 0 ? 60 : undefined} loading="eager" {...imagePlaceholder(blurDataURLs[pending.index])}
               onLoad={event => { void commitLoadedPhoto(event, pending); }}
               onError={() => failPendingPhoto(pending)} />
           </div>}
