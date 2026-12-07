@@ -75,6 +75,23 @@ export async function readOverview() {
   return queryOverview(db);
 }
 
+export async function readTraffic() {
+  await requireAdmin();
+  const { readTrafficHistory, readLiveTraffic } = await import('./traffic');
+  const [history, live] = await Promise.all([readTrafficHistory(), readLiveTraffic()]);
+  return { history, live };
+}
+
+/** Yesterday's headline numbers for the overview; never blocks the overview on a missing file. */
+export async function readTrafficSummary() {
+  await requireAdmin();
+  const { readTrafficHistory } = await import('./traffic');
+  const history = await readTrafficHistory(8);
+  if (!history.available) return null;
+  const [latest, previous] = [history.days.at(-1)!, history.days.at(-2)];
+  return { latest, previous: previous ?? null };
+}
+
 async function readContent(collectionName: ContentKind, url: unknown) {
   validateSlug(url);
   const db = await connectToDatabase();

@@ -1,19 +1,27 @@
 import Link from 'next/link';
 import type { CSSProperties, ReactNode } from 'react';
 import { LOCALES } from '../lib/metrics';
-import type { readOverview } from '../lib/data';
+import type { readOverview, readTrafficSummary } from '../lib/data';
+import { localeMetadata } from '@/lib/localeMetadata';
 import Icon from './Icon';
 
 type Overview = Awaited<ReturnType<typeof readOverview>>;
 
 const number = (value: unknown) => Number(value).toLocaleString('en');
 const labels: Record<string, string> = {places:'Places',tours:'Tours',articles:'Articles',users:'Users'};
-const languages: Record<string, string> = {en:'English',it:'Italian',fr:'French',de:'German',es:'Spanish',jp:'Japanese',kr:'Korean',ae:'Arabic',cn:'Chinese',ru:'Russian'};
+const languages: Record<string, string> = Object.fromEntries(Object.entries(localeMetadata).map(([code, info]) => [code, info.name]));
+type TrafficSummary = Awaited<ReturnType<typeof readTrafficSummary>>;
+function TrafficStrip({traffic}: { traffic: TrafficSummary }) {
+  if (!traffic) return <section className="team-strip traffic-strip"><div className="team-symbol"><Icon name="traffic"/></div><div><p className="eyebrow">Site traffic</p><h2>Statistics are not readable here</h2><p className="muted small">The traffic page explains what is missing.</p></div><Link className="button" href="/admin/traffic">Open traffic <Icon name="arrow"/></Link></section>;
+  const {latest,previous}=traffic;
+  const change=previous && previous.views?Math.round((latest.views-previous.views)/previous.views*100):null;
+  return <section className="team-strip traffic-strip"><div className="team-symbol"><Icon name="traffic"/></div><div><p className="eyebrow">Site traffic · {date(latest.date+'T00:00:00Z')} (UTC)</p><h2>{number(latest.views)} real page views · {number(latest.visitors)} visitors · {number(latest.reads)} reads</h2><p className="muted small">{change===null?'':`${change>=0?'+':''}${change}% views vs the day before · `}{number(latest.requests)} requests, {latest.requests?Math.round(latest.crawler_requests/latest.requests*100):0}% crawlers · {number(latest.server_errors)} server errors</p></div><Link className="button" href="/admin/traffic">Open traffic <Icon name="arrow"/></Link></section>;
+}
 const date = (value: Date | string) => new Date(value).toLocaleDateString('en-GB',{day:'2-digit',month:'short',timeZone:'UTC'});
 function PanelTitle({eyebrow,title,children}: { eyebrow: string; title: string; children?: ReactNode }) {
   return <div className="panel-title"><div><p className="eyebrow">{eyebrow}</p><h2>{title}</h2></div>{children}</div>;
 }
-export default function OverviewDashboard({data}: { data: Overview }) {
+export default function OverviewDashboard({data, traffic}: { data: Overview; traffic: TrafficSummary }) {
   const readyPercent=data.total?Math.round(data.ready/data.total*100):null;
   const cards=[...data.collections.map(row=>({key:row.kind,count:row.total,sub:row.ready===null?'Field checks unavailable':`${row.ready} pass the English checklist`})),{key:'users',count:data.users.total,sub:`${data.users.admins} active administrators`}];
   return <div className="overview">
@@ -22,6 +30,7 @@ export default function OverviewDashboard({data}: { data: Overview }) {
       <div className="hero-story"><span className="hero-kicker">A world worth sharing</span><h2>Better stories.<br/>More remarkable journeys.</h2><p>Your destinations, itineraries, and travel stories — all in one place.</p><Link className="hero-link" href="/admin/places">Open the content library <Icon name="arrow"/></Link><svg className="hero-contours" viewBox="0 0 300 230" fill="none" aria-hidden="true">{[0,1,2,3,4,5,6,7].map(i=><ellipse key={i} cx="230" cy="105" rx={35+i*19} ry={23+i*16} transform="rotate(-28 230 105)"/>)}</svg><span className="hero-compass" aria-hidden="true">N<br/>✧</span></div>
       <div className="hero-checklist"><p className="eyebrow">The next chapter</p><strong>{data.qualityAvailable?number(data.total-data.ready):'—'}</strong><h3>guides need a closer look</h3><p>English text and image checks help you find the next useful edit.</p><div className="attention-links">{data.collections.map(row=><Link key={row.kind} href={`/admin/${row.kind}?state=attention`}>{labels[row.kind]}<span>{row.ready===null?'—':row.total-row.ready} <span aria-hidden="true">↗</span></span></Link>)}</div></div>
     </section>
+    <TrafficStrip traffic={traffic}/>
     <div className="stats-grid collection-stats">{cards.map(card=><Link prefetch={false} key={card.key} href={'/admin/'+card.key} className="stat-card"><div className="stat-top"><span>{labels[card.key]}</span><Icon name={card.key}/></div><strong>{number(card.count)}</strong><div className="stat-bottom"><span>{card.sub}</span><Icon name="arrow"/></div></Link>)}</div>
     <div className="dashboard-grid">
       <section className="panel readiness-panel"><PanelTitle eyebrow="Editorial health" title="A strong foundation"/><div className="readiness-summary"><div className="readiness-ring" style={{'--coverage':`${data.qualityAvailable && readyPercent!==null?readyPercent:0}%`} as CSSProperties} role="img" aria-label={data.qualityAvailable?`${data.ready} of ${data.total} guides pass the English field checklist`:'Field checklist unavailable'}><span><strong>{data.qualityAvailable && readyPercent!==null?readyPercent+'%':'—'}</strong><small>English checklist</small></span></div><div><strong className="serif-number">{data.qualityAvailable?number(data.ready):'—'}</strong><p className="muted">of {number(data.total)} guides have<br/>English text and an image path.</p></div></div><div className="quality-bars">{data.collections.map(row=><div key={row.kind}><div><Link href={`/admin/${row.kind}?state=ready`}>{labels[row.kind]}</Link><span>{row.ready===null?'Unavailable':`${row.ready} / ${row.total}`}</span></div><div className="quality-track"><span style={{width:`${row.total && row.ready!==null?row.ready/row.total*100:0}%`}}/></div></div>)}</div><details className="data-details"><summary>What does this check?</summary><p className="muted small">Places: English name, title, description. Tours: English title and description. Articles: English title and text in every paragraph, with at least one paragraph. Every guide also needs an image path. These are field-presence checks, not publication approval.</p></details></section>

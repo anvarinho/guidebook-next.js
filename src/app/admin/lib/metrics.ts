@@ -1,6 +1,9 @@
 import type { Document } from 'mongodb';
 
-export const LOCALES = ['en','it','fr','de','es','jp','kr','ae','cn','ru'] as const;
+import { i18n } from '../../../lib/i18n.config';
+
+// Every site language, from the same registry as the public routes.
+export const LOCALES = i18n.locales;
 export const CONTENT_KINDS = ['places','tours','articles'] as const;
 export type ContentKind = typeof CONTENT_KINDS[number];
 // Raw search params, or the already-parsed filters from collectionQuery (numeric page).

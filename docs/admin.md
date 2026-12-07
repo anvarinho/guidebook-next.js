@@ -100,6 +100,31 @@ See [admin.md#overview-metrics](admin.md#overview-metrics) for metric definition
 server filters, editor previews, index review and verification of the editorial
 workspace redesign. It requires no new environment variables or permissions.
 
+## Traffic page
+
+`/admin/traffic` (and a one-line summary on the overview) reads two files on the server, both
+read-only, on every page load. Nothing is written and no request goes to MongoDB.
+
+| Source | Default path | Override | What it shows |
+| --- | --- | --- | --- |
+| Statistics database | `/var/lib/guidebook-stats/stats.sqlite` | `GUIDEBOOK_STATS_DB` | Last 30 complete UTC days from the `days` table; top pages, countries and referrers of the last 7 days (`pages`, `breakdown`). Built nightly by `scripts/traffic-stats.mjs` (see operations.md). |
+| nginx access log | `/var/log/nginx/access.log` | `GUIDEBOOK_ACCESS_LOG` | The last 60 minutes, from the final 12 MB of the current log: requests per minute, status groups, traffic class, p95 time, real-user page views (browser `/rum` view beacons, internal visits excluded), most requested pages and countries. |
+
+The frontend runs as `guidebook-web`, which cannot read either file by default. Grant read access
+once (the unit's `ProtectSystem=strict` still allows reading):
+
+```sh
+# Statistics: the directory and database are root-owned and 0750/0644.
+chgrp guidebook-web /var/lib/guidebook-stats && chmod 0750 /var/lib/guidebook-stats
+# nginx logs are www-data:adm 0640 and logrotate recreates them that way, so use the adm group.
+usermod -aG adm guidebook-web && systemctl restart guidebook-frontend@3000
+```
+
+If a file is missing or unreadable the page says which path and why, and the overview shows a
+short notice instead of the summary. The bot table of the statistics database (client IPs and user
+agents) is not read. For local development, copy the database and a log tail and point the two
+variables at them.
+
 ## Verification
 
 `npm test` covers guards, forged/expired tokens, revocation, changed roles/passwords,
