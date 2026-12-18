@@ -10,6 +10,7 @@ import { onScrollFrame } from "./motion/scroll";
 const ContactButton: React.FC<{ copy: ContactButtonCopy }> = ({ copy }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const pathname = usePathname();
+  const phone = (process.env.NEXT_PUBLIC_PHONE_NUMBER ?? '').replace(/\D/g, '');
   const isManas = pathname.split("/")[2] === "manas";
 
   useEffect(() => {
@@ -18,7 +19,7 @@ const ContactButton: React.FC<{ copy: ContactButtonCopy }> = ({ copy }) => {
     return onScrollFrame(scrollY => setIsScrolled(scrollY > 100));
   }, [isManas]);
 
-  if (isManas) return null;
+  if (isManas || !phone) return null;
 
   return (
     <div className={`${styles.contactBtn} ${isScrolled ? "" : styles.active}`}>
@@ -30,7 +31,7 @@ const ContactButton: React.FC<{ copy: ContactButtonCopy }> = ({ copy }) => {
         )}
         {pathname.includes("/tours/") ? (
           <Link
-            href={`https://wa.me/${process.env.NEXT_PUBLIC_PHONE_NUMBER}?text=${encodeURIComponent(`https://central-asia.live${pathname} ${copy.book}`)}`}
+            href={`https://wa.me/${phone}?text=${encodeURIComponent(`https://central-asia.live${pathname} ${copy.book}`)}`}
             title={`WhatsApp · ${copy.book}`}
             target="_blank"
           >
@@ -38,7 +39,7 @@ const ContactButton: React.FC<{ copy: ContactButtonCopy }> = ({ copy }) => {
           </Link>
         ) : (
           <Link
-            href={`https://wa.me/${process.env.NEXT_PUBLIC_PHONE_NUMBER}`}
+            href={`https://wa.me/${phone}`}
             title={`WhatsApp · ${copy.ask}`}
             target="_blank"
           >

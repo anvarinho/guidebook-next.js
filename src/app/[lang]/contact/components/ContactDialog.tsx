@@ -5,14 +5,19 @@ import ArrowIcon from '@/components/ArrowIcon';
 import { useEffect, useRef, useState, useCallback } from 'react'
 import { usePathname, useRouter } from 'next/navigation'
 import type { Locale } from '@/lib/i18n.config'
-import ContactForm from './ContactForm'
+import dynamic from 'next/dynamic'
 import type { ContactText } from '../content'
 import styles from './contact-dialog.module.css'
+
+const ContactForm = dynamic(() => import('./ContactForm'), { ssr: false })
 
 export default function ContactDialog({ lang, title, phone, email, address, copy }: { lang: Locale; title: string; phone: string; email: string; address: string; copy: ContactText }) {
   const pathname = usePathname()
   const router = useRouter()
   const [open, setOpen] = useState(false)
+  // Keep drafts mounted after first use.
+  const [formReady, setFormReady] = useState(false)
+  useEffect(() => { if (open) setFormReady(true) }, [open])
   const dialogRef = useRef<HTMLDialogElement>(null)
   const triggerRef = useRef<HTMLElement | null>(null)
   const direct = pathname.replace(/\/$/, '') === `/${lang}/contact`
@@ -80,7 +85,7 @@ export default function ContactDialog({ lang, title, phone, email, address, copy
           </div>
           <p className={styles.address}>{address}</p>
         </div>
-        <ContactForm lang={lang} copy={copy}/>
+        {(open || formReady) && <ContactForm lang={lang} copy={copy}/>}
       </div>
     </dialog>
   )

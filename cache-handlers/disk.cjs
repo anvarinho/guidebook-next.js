@@ -22,7 +22,10 @@
 const fs = require('node:fs');
 const fsp = require('node:fs/promises');
 const path = require('node:path');
-const { createHash, randomBytes } = require('node:crypto');
+const { createHash } = require('node:crypto');
+const { threadId } = require('node:worker_threads');
+// Cache writes can run during static rendering, where crypto randomness is forbidden.
+let writeSequence = 0;
 
 const MEMORY_BYTES = 32 * 1024 * 1024;
 const SWEEP_INTERVAL_MS = 60 * 60 * 1000;
@@ -104,7 +107,7 @@ function createDiskCacheHandler({
 
   async function writeAtomic(file, data) {
     await fsp.mkdir(path.dirname(file), { recursive: true });
-    const temp = `${file}.${process.pid}.${randomBytes(4).toString('hex')}.tmp`;
+    const temp = `${file}.${process.pid}.${threadId}.${++writeSequence}.tmp`;
     try {
       await fsp.writeFile(temp, data);
       await fsp.rename(temp, file);

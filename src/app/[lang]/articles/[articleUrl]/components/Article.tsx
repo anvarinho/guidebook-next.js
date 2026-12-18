@@ -33,7 +33,7 @@ export default async function Article({ article, lang }: Props) {
                 sizes={article.url === 'what-is-kyrgyzstan-known-for' ? "(max-width: 700px) calc(100vw - 32px), (max-width: 991px) calc(100vw - 48px), (max-width: 1280px) calc(100vw - 80px), 1200px" : "(min-width: 800px) 546px, (min-width: 760px) calc(-795vw + 6752px), (min-width: 620px) 526px, calc(92vw - 26px)"}
                 // sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                 fill 
-                priority
+                preload
                 />
               </picture>
               </ViewTransition>

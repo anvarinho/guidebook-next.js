@@ -295,7 +295,7 @@ def snapshot() -> None:
     stamp = dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds')
     targets = [Path('/'), Path('/var'), Path('/var/lib'), Path('/var/lib/mongodb'),
                Path('/var/lib/apport'), Path('/var/log'), Path('/var/www'),
-               Path('/root'), Path('/root/.pm2')]
+               Path('/root')]
     rows: list[dict] = []
     for target in targets:
         if not target.exists():

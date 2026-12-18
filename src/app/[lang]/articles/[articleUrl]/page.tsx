@@ -41,9 +41,7 @@ export default async function Home(props: Params) {
     lang
   } = params;
 
-  const { page } = await getDictionary(lang)
-  const data = getArticle(articleUrl, lang)
-  const article = await data
+  const [article, { page }] = await Promise.all([getArticle(articleUrl, lang), getDictionary(lang)])
   if (!article) notFound()
   return (
     <div className={styles.main} dir={isRtlLocale(lang) ? 'rtl' : 'ltr'}>
@@ -80,9 +78,8 @@ export async function generateMetadata(props: Params): Promise<Metadata> {
     lang
   } = params;
 
-  const article = await getArticle(articleUrl, lang)
+  const [article, { page }] = await Promise.all([getArticle(articleUrl, lang), getDictionary(lang)])
   if (!article) notFound()
-  const { page } = await getDictionary(lang)
   const description = metaDescription(article.subtitle.trim() || article.paragraphs[0]?.text)
   const pageUrl = absoluteSiteUrl(`${lang}/articles/${encodeURIComponent(article.url)}`)
   // Share images come from ./opengraph-image.tsx.

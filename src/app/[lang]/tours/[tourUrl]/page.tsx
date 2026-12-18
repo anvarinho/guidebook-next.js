@@ -42,8 +42,7 @@ export default async function Tour(props: Params) {
     lang
   } = params;
 
-  const { page } = await getDictionary(lang);
-  const data = await getTour(tourUrl, lang);
+  const [data, { page }] = await Promise.all([getTour(tourUrl, lang), getDictionary(lang)]);
   if (!data) notFound();
   const t = page.tours.tourPage;
   const preparation = page.tours.TourPreparation;
@@ -146,10 +145,8 @@ export async function generateMetadata(props: Params): Promise<Metadata> {
     lang
   } = params;
 
-  const tourData = getTour(tourUrl, lang);
-  const tour = await tourData;
+  const [tour, { page }] = await Promise.all([getTour(tourUrl, lang), getDictionary(lang)]);
   if (!tour) notFound();
-  const { page } = await getDictionary(lang);
   const tourPage = page.tours.tourPage;
   const duration = formatTourDuration(tour.days.length, lang);
   const availablePrices = tour.price.filter(price => Number.isFinite(price) && price > 0);

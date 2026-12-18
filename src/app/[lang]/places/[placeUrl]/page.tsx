@@ -33,9 +33,7 @@ export default async function PlacePage(props: Params) {
         lang
     } = params;
 
-    const placeData = getPlace(placeUrl, lang)
-    const data = await placeData
-    const { page } = await getDictionary(lang)
+    const [data, { page }] = await Promise.all([getPlace(placeUrl, lang), getDictionary(lang)])
 
     if (!data) notFound()
     return (
@@ -58,9 +56,7 @@ export async function generateMetadata(
         placeUrl
     } = params;
 
-    const { page } = await getDictionary(lang)
-    const placeData = getPlace(placeUrl, lang)
-    const place = await placeData
+    const [place, { page }] = await Promise.all([getPlace(placeUrl, lang), getDictionary(lang)])
     if (!place) notFound()
     const pageUrl = absoluteSiteUrl(`${lang}/places/${encodeURIComponent(place.url)}`)
     const description = metaDescription(place.description)

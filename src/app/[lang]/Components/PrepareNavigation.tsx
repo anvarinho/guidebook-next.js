@@ -8,8 +8,7 @@ type Prepared = { href: string; commit: { push(): void } };
 /**
  * Next 16.5 `router.experimental_prepare()`: on a mouse press over a content card, start the
  * card's navigation, then commit it on the click that follows (~100 ms later), so the request
- * runs during the press. Touch is skipped: a touch press usually starts a scroll, not a tap, and
- * card links already prefetch the whole page when they scroll into view.
+ * runs during the press. Touch is skipped: a touch press usually starts a scroll, not a tap, so a touch alone should not fetch a route.
  */
 export default function PrepareNavigation() {
   const router = useRouter();

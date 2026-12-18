@@ -40,9 +40,9 @@ const nextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   cacheLife: {
-    // Public content pages: same 60 s ISR window as the old `revalidate = 60`. `expire` keeps
+    // Public content pages: refresh after two minutes to reduce background API bursts. `expire` keeps
     // serving stale pages (and refreshing in the background) instead of blocking on the API.
-    content: { stale: 60, revalidate: 60, expire: 31536000 },
+    content: { stale: 60, revalidate: 120, expire: 31536000 },
     // Sitemaps and OG cards: hourly, as before.
     sitemap: { stale: 300, revalidate: 3600, expire: 31536000 },
   },
