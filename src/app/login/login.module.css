@@ -1,1 +1,9 @@
 .container{min-height:100dvh;display:grid;place-items:center;padding:32px 16px;background:radial-gradient(ellipse at 10% 0%,#dcebe5,transparent 55%),#f2f6f5}.wrap{width:100%;max-width:440px}.brand{display:block;text-align:center;font-size:1.6rem;letter-spacing:-.05em;font-weight:750;text-decoration:none;color:#173f38;margin-bottom:28px}.footer{text-align:center;font-size:.85rem;color:#51696e;margin-top:22px}
+
+.card, .card form { display: grid; gap: 16px; }
+.card { background: white; border-radius: 24px; padding: 28px; box-shadow: 0 12px 50px #173f3812; }
+.card h1 { font-size: 24px; margin: 0 0 6px; letter-spacing: -.04em; }
+.card input, .card button { width: 100%; border: 1px solid #ccd9d7; padding: 11px 14px; border-radius: 12px; background: white; color: inherit; }
+.card input { margin-top: 5px; }
+.card .primary { background: #173f38; color: white; font-weight: 600; }
+.card [role=alert] { color: #9c3200; }

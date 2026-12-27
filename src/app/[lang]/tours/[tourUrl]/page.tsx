@@ -15,6 +15,7 @@ import Link from "next/link";
 import Meta from "./meta";
 import { notFound } from "next/navigation";
 import TourGallery from "./TourGallery";
+import TourReviews from "./TourReviews";
 import TourDescription from "./TourDescription";
 import SectionProgress from "../../Components/SectionProgress";
 import { sectionProgressLabels } from "../../Components/section-progress-labels";
@@ -93,6 +94,7 @@ export default async function Tour(props: Params) {
               {data.days.map((day, index) => <DayView key={index} params={{ day, index, lang }}/>) }
             </div>
           </section>
+          <TourReviews key={data._id} id={data._id} path={`/${lang}/tours/${tourUrl}`} />
           <section className={styles.extra} id="note" aria-labelledby="info-title" data-section>
             <div className={styles.sectionHeading} data-motion="rise">
               <h2 id="info-title">{t.addInfo}</h2><span aria-hidden="true"/>

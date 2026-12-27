@@ -24,7 +24,7 @@ export function requireAuthConfiguration() {
 export const authOptions: AuthOptions = {
   secret: process.env.NEXTAUTH_SECRET,
   useSecureCookies: secureCookies,
-  pages: { signIn: '/login', error: '/login' },
+  pages: { signIn: '/admin/login', error: '/admin/login' },
   session: { strategy: 'jwt', maxAge: SESSION_MAX_AGE },
   jwt: { maxAge: SESSION_MAX_AGE },
   cookies: {

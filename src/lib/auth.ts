@@ -38,5 +38,5 @@ export async function signOut() {
   for (const { name } of store.getAll()) {
     if (name === sessionCookieName || name.startsWith(`${sessionCookieName}.`) || ['token', 'userID', 'isAdmin'].includes(name)) store.delete(name);
   }
-  redirect('/login');
+  redirect('/admin/login');
 }

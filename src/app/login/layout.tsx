@@ -2,8 +2,8 @@ import './globals.css'
 
 export const metadata = {
   robots: { index: false, follow: false },
-  title: 'Admin login | GuideBook',
-  description: 'Sign in to GuideBook administration.',
+  title: 'Traveler account | GuideBook',
+  description: 'Sign in or register to review tours.',
 }
 
 export default function RootLayout({

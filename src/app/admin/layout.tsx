@@ -8,6 +8,6 @@ export const metadata = { robots: { index:false, follow:false }, title:'Administ
 export const instant = false;
 export default async function AdminLayout({ children }: { children:React.ReactNode }) {
   let user;
-  try { user = await requireAdmin(); } catch { redirect('/login'); }
+  try { user = await requireAdmin(); } catch { redirect('/admin/login'); }
   return <html lang="en"><body className="admin-body"><AdminShell user={user} logoutAction={signOut}>{children}</AdminShell></body></html>;
 }
