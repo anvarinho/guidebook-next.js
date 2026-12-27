@@ -1,0 +1,1938 @@
+{
+  "/uploads/12fireplaces.jpg": {
+    "caption": "Domki nad rzeką",
+    "alt": "Drewniane domki nad turkusową rzeką u podnóża zalesionego wzgórza."
+  },
+  "/uploads/2023-07-22T09:05:46.537Zblurred.jpg": {
+    "caption": "",
+    "alt": ""
+  },
+  "/uploads/Kara-Suu.jpg": {
+    "caption": "Kara-Suu",
+    "alt": "Turkusowe wody jeziora Kara Suu opływają zalesione zbocze wzgórza."
+  },
+  "/uploads/Lenin-peak.jpg": {
+    "caption": "Szczyt Lenina",
+    "alt": "Śnieg i lód pokrywają rozległe zbocza Szczytu Lenina ponad skalistą granią."
+  },
+  "/uploads/Pyramidalniy-Peak.jpeg": {
+    "caption": "Szczyt Piramidalny",
+    "alt": "Ostry, ośnieżony wierzchołek szczytu Pyramidalniy odcina się od bezchmurnego błękitnego nieba."
+  },
+  "/uploads/Radiation.jpg": {
+    "caption": "Promieniowanie",
+    "alt": "Trójkątny znak ostrzegający przed promieniowaniem stoi w otwartej dolinie."
+  },
+  "/uploads/Rutsek-Hut-at-Ala-Archa.jpg": {
+    "caption": "Schronisko Raceka w Ała-Arczy",
+    "alt": "Wokół drewnianej chaty u stóp szczytów leży cienka warstwa śniegu."
+  },
+  "/uploads/Salkyn-Tor-national-park.png": {
+    "caption": "Park Narodowy Sałkyn-Tor",
+    "alt": "Potok wije się przez bujnie zazielenioną dolinę w Parku Narodowym Salkyn Tor."
+  },
+  "/uploads/abshyr-ata-waterfall.jpg": {
+    "caption": "Wodospad Abszyr-Ata",
+    "alt": "Wodospad Abshyr-Ata spada z urwiska do wąwozu porośniętego mchem."
+  },
+  "/uploads/abshyr-say-valley.jpg": {
+    "caption": "Dolina Abszyr-Saj",
+    "alt": "Potok wije się w zielonej dolinie między stromymi zboczami gór."
+  },
+  "/uploads/ai-kol-lake.jpeg": {
+    "caption": "Jezioro Aj-Köl",
+    "alt": "Jezioro Ai Kol ma turkusową wodę. Na górujących nad nim szczytach widać płaty śniegu."
+  },
+  "/uploads/ak-say-canyons.jpg": {
+    "caption": "Kaniony Ak-Saj",
+    "alt": "Głębokie żleby przecinają suche, jasnobrązowe grzbiety."
+  },
+  "/uploads/ak-say-glacier.jpg": {
+    "caption": "Lodowiec Ak-Saj",
+    "alt": "Śnieg wypełnia wąską kotlinę między ciemnymi, poszarpanymi skałami."
+  },
+  "/uploads/ak-say-valley.jpg": {
+    "caption": "Dolina Ak-Saj",
+    "alt": "Plamy światła słonecznego i cienia na trawie pod ośnieżoną granią."
+  },
+  "/uploads/ak-say-waterfall.jpg": {
+    "caption": "Wodospad Ak-Saj",
+    "alt": "Wąska struga wodospadu spada przez szczelinę w stromej skale."
+  },
+  "/uploads/ak-say-waterfall1.jpg": {
+    "caption": "Wodospad Ak-Saj",
+    "alt": "Wodospad spada ze skalnego urwiska nad zielonymi krzewami."
+  },
+  "/uploads/ak-suu-hot-spring.jpg": {
+    "caption": "Gorące źródło Ak-Suu",
+    "alt": "Obłożony kamieniem basen znajduje się obok budynku i kwietnika."
+  },
+  "/uploads/ala-archa.jpg": {
+    "caption": "Góry Ała-Arczy",
+    "alt": "Śnieg układa się w pasma na stromych zboczach nad ciemną linią lasu iglastego."
+  },
+  "/uploads/ala-bel-pass.jpg": {
+    "caption": "Przełęcz Ała-Bel",
+    "alt": "Śnieg pokrywa poszarpaną grań, nad którą ciągną się smugi chmur."
+  },
+  "/uploads/alabai.jpg": {
+    "caption": "Ałabaj na śniegu",
+    "alt": "Duży biały pies idzie po śniegu z uniesionym ogonem."
+  },
+  "/uploads/alakul.jpg": {
+    "caption": "Jezioro Ała-Köl",
+    "alt": "Jaskrawo turkusowe jezioro o kamienistym brzegu leży pod szczytami poprzecinanymi smugami śniegu."
+  },
+  "/uploads/alamedin-gorge.jpg": {
+    "caption": "Wąwóz Ałamiedin",
+    "alt": "Zalesione zbocza otaczają soczystą łąkę i jasną wstęgę rzeki."
+  },
+  "/uploads/alamedin_waterfall.jpg": {
+    "caption": "Wodospad Ałamedin",
+    "alt": "Woda spływa po nierównej, szarej skale do płytkiego strumienia."
+  },
+  "/uploads/alamudun-waterfall.jpg": {
+    "caption": "Wodospad w Ałamudunie",
+    "alt": "Wąski wodospad spada do sadzawki pomiędzy skałami porośniętymi mchem."
+  },
+  "/uploads/alay-valley.jpg": {
+    "caption": "Dolina Ałajska",
+    "alt": "Kręta rzeka przecina szeroką dolinę u stóp stromych gór."
+  },
+  "/uploads/altyn-arashan-valley.jpg": {
+    "caption": "Dolina Ałtyn Araszan",
+    "alt": "Strumień płynie zieloną doliną między zalesionym a skalistym zboczem."
+  },
+  "/uploads/arpa-valley.jpg": {
+    "caption": "Dolina Arpa",
+    "alt": "Rozległą równinę pokrywają zielone i rudawe łąki."
+  },
+  "/uploads/arslanbap-village.jpg": {
+    "caption": "Wieś Arslanbob",
+    "alt": "U podnóża gór spomiędzy koron drzew prześwitują dachy wiejskich domów."
+  },
+  "/uploads/arslanbap-waterfall.jpg": {
+    "caption": "Wodospad Arslanbob",
+    "alt": "Woda spływa po brunatnej ścianie skalnej szeroką, wachlarzowato rozchodzącą się strugą."
+  },
+  "/uploads/articles/ak-suu-traverse-ten-day-trek/ala-kul-pass.webp": {
+    "caption": "Przełęcz Ała-Kul",
+    "alt": "Wędrowcy spoglądają na podłużne turkusowe jezioro otoczone nagimi grzbietami ze smugami śniegu."
+  },
+  "/uploads/articles/ak-suu-traverse-ten-day-trek/altyn-arashan.webp": {
+    "caption": "Ałtyn Araszan",
+    "alt": "Strumień wije się między trawiastymi brzegami i drzewami iglastymi u stóp ośnieżonych szczytów."
+  },
+  "/uploads/articles/ak-suu-traverse-ten-day-trek/boz-uchuk.webp": {
+    "caption": "Boz Uczuk",
+    "alt": "W niewielkim jeziorze odbijają się chmury i górskie zbocza. Na kamienistym brzegu rosną fioletowe kwiaty."
+  },
+  "/uploads/articles/ak-suu-traverse-ten-day-trek/jyrgalan.webp": {
+    "caption": "Dżyrgałan",
+    "alt": "Dwoje turystów idzie trawiastą ścieżką wzdłuż strumienia w szerokiej dolinie."
+  },
+  "/uploads/articles/ak-suu-traverse-ten-day-trek/kok-jaiyk.webp": {
+    "caption": "Kök Dżajyk",
+    "alt": "Na łące nad krętym strumieniem stoi jurta i pasą się zwierzęta."
+  },
+  "/uploads/articles/getting-around-kyrgyzstan/bishkek-marshrutka-shared-taxi.webp": {
+    "caption": "Marszrutki w Biszkeku",
+    "alt": "Białe minibusy stoją w rzędzie na utwardzonym placu. Za przydrożnymi drzewami w oddali widać góry."
+  },
+  "/uploads/articles/getting-around-kyrgyzstan/kyrgyzstan-mountain-road.webp": {
+    "caption": "Górska droga w Kirgistanie",
+    "alt": "Samochody pokonują zakręt górskiej drogi pod szczytami ze smugami śniegu."
+  },
+  "/uploads/articles/getting-around-kyrgyzstan/toktogul-reservoir-road.webp": {
+    "caption": "Droga nad zbiornikiem Toktoguł",
+    "alt": "Asfaltowa droga wije się wokół turkusowego zbiornika u podnóża suchych, skalistych zboczy."
+  },
+  "/uploads/articles/how-many-days-in-kyrgyzstan/ala-kul-lake.webp": {
+    "caption": "Jezioro Ała-Kul",
+    "alt": "Turkusowe jezioro rozciąga się pod stromym skalistym grzbietem i poszarpanymi górami."
+  },
+  "/uploads/articles/how-many-days-in-kyrgyzstan/altyn-arashan-valley.webp": {
+    "caption": "Dolina Ałtyn Araszan",
+    "alt": "Dwoje wędrowców idzie ścieżką na zboczu nad kamienistym strumieniem i zalesioną doliną."
+  },
+  "/uploads/articles/how-many-days-in-kyrgyzstan/kilemche-yurt-camp.webp": {
+    "caption": "Obozowisko jurt w Kilemcze",
+    "alt": "Filcowa jurta stoi nad strumieniem w górskiej dolinie pod pomarańczowym niebem."
+  },
+  "/uploads/articles/how-many-days-in-kyrgyzstan/song-kul-horse-trek.webp": {
+    "caption": "Konno nad Song-Köl",
+    "alt": "Dwoje jeźdźców zjeżdża trawiastą ścieżką w stronę jeziora."
+  },
+  "/uploads/articles/is-kyrgyzstan-safe-for-tourists/bishkek-bazaar.webp": {
+    "caption": "Bazar w Biszkeku",
+    "alt": "Klient rozmawia ze sprzedawcą przez stoiska, na których piętrzą się suszone owoce i orzechy."
+  },
+  "/uploads/articles/is-kyrgyzstan-safe-for-tourists/issyk-kul-shore.webp": {
+    "caption": "Brzeg jeziora Issyk-kul",
+    "alt": "Osoba z plecakiem siedzi na brzegu pokrytym otoczakami i patrzy na drugi brzeg jeziora."
+  },
+  "/uploads/articles/kyrgyz-ak-kalpak/ak-kalpak-portrait.webp": {
+    "caption": "Portret w ak kałpaku",
+    "alt": "Mężczyzna w wysokiej białej filcowej czapce z czarnym haftem stoi przy ulicy obsadzonej drzewami."
+  },
+  "/uploads/articles/kyrgyz-ak-kalpak/ak-kalpak-stitching.webp": {
+    "caption": "Szycie ak kałpaka",
+    "alt": "Rzemieślniczka zajmująca się wyrobem jurt zszywa biały filc obok gotowej haftowanej czapki."
+  },
+  "/uploads/articles/sary-chelek-hiking-from-arkyt/arkyt-road.webp": {
+    "caption": "Droga do Arkytu",
+    "alt": "Szutrowa droga wije się zieloną doliną pod zwisającymi gałęziami drzew."
+  },
+  "/uploads/articles/sary-chelek-hiking-from-arkyt/iri-kol-shore.webp": {
+    "caption": "Brzeg jeziora Iri-Köl",
+    "alt": "Trzciny i przybrzeżne kamienie otaczają spokojne jezioro pod zalesionymi zboczami."
+  },
+  "/uploads/articles/sary-chelek-hiking-from-arkyt/sary-chelek-cover.webp": {
+    "caption": "Jezioro Sary-Czelek",
+    "alt": "Błękitne jezioro ciągnie się między zalesionymi górami w stronę odległych, ośnieżonych szczytów."
+  },
+  "/uploads/articles/sary-chelek-hiking-from-arkyt/southern-lakes-trail.webp": {
+    "caption": "Szlak nad południowymi jeziorami",
+    "alt": "Wędrowcy idą wąską ścieżką po zboczu. Między drzewami widać jezioro."
+  },
+  "/uploads/articles/sary-chelek-hiking-from-arkyt/walnut-forest.webp": {
+    "caption": "Las orzechowy",
+    "alt": "Kiść zielonych orzechów włoskich zwisa wśród błyszczących liści."
+  },
+  "/uploads/articles/shyrdak-kyrgyz-felt-rugs/shyrdak-atbashy.webp": {
+    "caption": "Szyrdak z At-Baszy",
+    "alt": "W jurcie leży czerwony dywan z ciemnym wzorem geometrycznym."
+  },
+  "/uploads/articles/shyrdak-kyrgyz-felt-rugs/shyrdak-oimo.webp": {
+    "caption": "Ornament na szyrdaku",
+    "alt": "W jurcie leży czerwony filcowy dywan z rzędami kremowych zawijasów."
+  },
+  "/uploads/articles/shyrdak-kyrgyz-felt-rugs/stitching.webp": {
+    "caption": "Szycie szyrdaka",
+    "alt": "Dłonie przyszywają do czerwonego dywanu kremowy filcowy zawijas, prowadząc ścieg wzdłuż jego brzegu."
+  },
+  "/uploads/articles/shyrdak-kyrgyz-felt-rugs/yurt-interior.webp": {
+    "caption": "Wnętrze jurty",
+    "alt": "Podłogę urządzonej jurty przykrywa kremowy dywan z dużymi czerwonymi zawijasami."
+  },
+  "/uploads/articles/shyrdak-kyrgyz-felt-rugs/yurt.webp": {
+    "caption": "Filcowy dywan w jurcie",
+    "alt": "Czerwono-kremowy filcowy dywan przykrywa podłogę jurty o ścianach z drewnianej kratownicy."
+  },
+  "/uploads/articles/tash-rabat-panda-pass-hike/caravanserai-interior.webp": {
+    "caption": "Wnętrze karawanseraju",
+    "alt": "Światło dzienne wpada do kamiennej komnaty przez okrągły otwór w kopule."
+  },
+  "/uploads/articles/tash-rabat-panda-pass-hike/panda-pass-view.webp": {
+    "caption": "Widok z przełęczy Panda",
+    "alt": "Wędrowcy zatrzymują się na skalistym zboczu nad szeroką doliną. W oddali widać jezioro."
+  },
+  "/uploads/articles/tash-rabat-panda-pass-hike/tash-rabat-cover.webp": {
+    "caption": "Karawanseraj Tasz Rabat",
+    "alt": "Niski kamienny karawanseraj z łukowatym wejściem stoi u stóp trawiastych wzgórz."
+  },
+  "/uploads/articles/tash-rabat-panda-pass-hike/valley-approach.webp": {
+    "caption": "Szlak przez dolinę",
+    "alt": "Dwoje wędrowców idzie wąską ścieżką nad strumieniem przez otwarte górskie pastwisko."
+  },
+  "/uploads/articles/what-is-a-komuz/komuz-cover.webp": {
+    "caption": "Komuz",
+    "alt": "Drewniany, trzystrunowy komuz leży ukośnie na tkaninie."
+  },
+  "/uploads/articles/what-is-a-komuz/komuz-playing.webp": {
+    "caption": "Gra na komuzie",
+    "alt": "Muzyk szarpie struny drewnianego komuzu."
+  },
+  "/uploads/articles/what-is-a-tunduk/crown.webp": {
+    "caption": "Tündük w jurcie",
+    "alt": "Drewniane żerdzie dachu otaczają okrągły tündük. Przez skrzyżowane szczeble widać błękitne niebo."
+  },
+  "/uploads/articles/what-is-a-tunduk/sunlight.webp": {
+    "caption": "Światło we wnętrzu jurty",
+    "alt": "Promień słońca wpada przez otwór w dachu i pada na wzorzysty, czerwono-zielony filcowy dywan."
+  },
+  "/uploads/articles/what-is-kyrgyzstan-known-for/kyrgyz-felt-carpet-komuz.webp": {
+    "caption": "Komuz i kirgiski dywan filcowy",
+    "alt": "Ilustracja przedstawiająca trójstrunowy komuz obok wzorzystego filcowego dywanika i materiałów do szycia."
+  },
+  "/uploads/articles/what-is-kyrgyzstan-known-for/kyrgyz-yurt-cutaway.webp": {
+    "caption": "Budowa kirgiskiej jurty",
+    "alt": "Ilustracja przedstawia przekrój filcowej jurty z drewnianą kratownicą, żerdziami dachowymi i koroną dachu."
+  },
+  "/uploads/articles/what-is-kyrgyzstan-known-for/kyrgyzstan-tian-shan-pasture.webp": {
+    "caption": "Pastwisko w Tienszanie",
+    "alt": "Ilustracja przedstawia konie pasące się nad strumieniem, a w tle jurty i ośnieżone góry."
+  },
+  "/uploads/ata-beyit-memorial-complex.jpeg": {
+    "caption": "Kompleks pamięci Ata-Bejit",
+    "alt": "Pośrodku placu pamięci z zagospodarowaną zielenią stoi niski pomnik."
+  },
+  "/uploads/aygul-tash.jpg": {
+    "caption": "Kwiaty ajgul",
+    "alt": "Jasnopomarańczowe kwiaty zwisają w pierścieniu pod koroną z zielonych liści."
+  },
+  "/uploads/barskoon-gorge.jpg": {
+    "caption": "Wąwóz Barskoon",
+    "alt": "Twarz wyrzeźbiona w czerwonym kamieniu spogląda na górską dolinę porośniętą drzewami iglastymi."
+  },
+  "/uploads/barskoon-waterfall.jpg": {
+    "caption": "Wodospad Barskoon",
+    "alt": "Woda z wysokiego wodospadu spada w głąb stromego, zalesionego wąwozu."
+  },
+  "/uploads/batken-town.jpg": {
+    "caption": "Wjazd do Batkenu",
+    "alt": "Wysoki czerwono-biały znak oznacza wjazd do Batkenu."
+  },
+  "/uploads/besh-aral.jpg": {
+    "caption": "Besz-Arał",
+    "alt": "Jasna rzeka wije się głęboką doliną między zaokrąglonymi zielonymi zboczami."
+  },
+  "/uploads/besh-tash-lake.jpg": {
+    "caption": "Jezioro Besz-Tasz",
+    "alt": "U stóp skalistych gór błękitnozielone jezioro obmywa brzeg z czerwonawych kamieni."
+  },
+  "/uploads/besh-tash-park.jpg": {
+    "caption": "Park Besz-Tasz",
+    "alt": "Skaliste, zielone zbocza otaczają dolinę u stóp ośnieżonych szczytów."
+  },
+  "/uploads/big-ala-archa-glacier.jpg": {
+    "caption": "Wielki Lodowiec Ała Arcza",
+    "alt": "Pod błękitnym niebem rozległe pole śnieżne dochodzi do szeregu ostrych skalnych iglic."
+  },
+  "/uploads/bishkek-nightlife.jpg": {
+    "caption": "Biszkek nocą",
+    "alt": "Kolorowe wiązki laserów przecinają przestrzeń nad tłumem zgromadzonym przed sceną w Biszkeku."
+  },
+  "/uploads/bishkek.jpg": {
+    "caption": "Biszkek",
+    "alt": "Pomnik konny stoi przed oświetlonym budynkiem na tle różowego zachodu słońca."
+  },
+  "/uploads/bokonbay-village.jpeg": {
+    "caption": "Wjazd do Bokonbajewa",
+    "alt": "Przy drodze obok pomnika z kanciastymi niebieskimi szczytami widnieje napis „Bokonbaevo” z dużych liter."
+  },
+  "/uploads/boom-2.jpg": {
+    "caption": "Droga przez wąwóz Boom",
+    "alt": "Asfaltowa droga zakręca w szerokiej dolinie pod oświetlonymi słońcem górami."
+  },
+  "/uploads/botanical-garden.jpg": {
+    "caption": "Ogród botaniczny",
+    "alt": "Utwardzone ścieżki wiją się między rabatami i drzewami w ogrodzie botanicznym."
+  },
+  "/uploads/bozteri-village.jpg": {
+    "caption": "Wieś Bosteri",
+    "alt": "Nad jeziorem stoją zabudowania, a w wodzie odbijają się skaliste wzgórza."
+  },
+  "/uploads/bozteri.jpg": {
+    "caption": "Brzeg jeziora Issyk-kul przy Bosteri",
+    "alt": "Wąski, zadrzewiony brzeg łukiem wcina się w błękitne wody jeziora Issyk-kul."
+  },
+  "/uploads/bozuy.jpg": {
+    "caption": "Jurty po zmroku",
+    "alt": "Białe jurty z czerwonymi drzwiami stoją na trawie pod ciemnym niebem."
+  },
+  "/uploads/burana-tower.jpg": {
+    "caption": "Wieża Burana",
+    "alt": "Wieża Burana wznosi się za polem z kamiennymi figurami. W tle widać ośnieżone góry."
+  },
+  "/uploads/burkut.jpg": {
+    "caption": "Orzeł przedni",
+    "alt": "Orzeł przedni ukazany z profilu ma mocno zakrzywiony dziób i brązowe pióra."
+  },
+  "/uploads/central-mosque.jpg": {
+    "caption": "Meczet Centralny",
+    "alt": "Duży meczet z kopułą wznosi się między wysokimi minaretami pod zachmurzonym niebem."
+  },
+  "/uploads/central-mosque1.jpg": {
+    "caption": "Meczet Centralny z lotu ptaka",
+    "alt": "Z góry widać dziedziniec meczetu i minarety pośród miejskich ulic."
+  },
+  "/uploads/chatkal-river.png": {
+    "caption": "Rzeka Czatkał",
+    "alt": "Błękitna woda opływa szerokie żwirowe łachy w suchej, otwartej dolinie."
+  },
+  "/uploads/chatyr-kol.jpg": {
+    "caption": "Jezioro Czatyr-kul",
+    "alt": "Jaskrawobłękitne jezioro leży u stóp zielonych gór. Po niebie płyną pojedyncze chmury."
+  },
+  "/uploads/chil-ustun-cave.jpg": {
+    "caption": "Jaskinia Czil-Ustun",
+    "alt": "W słabo oświetlonej jaskini z dna wyrastają wysokie stalagmity."
+  },
+  "/uploads/cholpon-ata-petroglyphs.jpg": {
+    "caption": "Petroglify w Czołpon-Acie",
+    "alt": "Na powierzchni dużego, zaokrąglonego głazu widać jasne petroglify."
+  },
+  "/uploads/cholpon-ata.jpg": {
+    "caption": "Czołpon-Ata",
+    "alt": "Wzdłuż brzegu stoją budynki. Na ciemne góry w tle miejscami pada światło słoneczne."
+  },
+  "/uploads/chon-ak-suu-gorge.jpg": {
+    "caption": "Wąwóz Czong-Ak-Suu",
+    "alt": "Jasne skaliste zbocze opada w stronę zalesionej doliny."
+  },
+  "/uploads/chon-kemin.jpg": {
+    "caption": "Dolina Czong-Kemin",
+    "alt": "Zielone zbocza wznoszą się ku grzbietom ze smugami śniegu w górnej części doliny."
+  },
+  "/uploads/chon-kemin1.jpg": {
+    "caption": "Konie w Czong-Keminie",
+    "alt": "Konie pasą się na zielonym zboczu pod chmurami i odległymi szczytami."
+  },
+  "/uploads/chong-kyzyl-suu-gorge.jpg": {
+    "caption": "Wąwóz Czong-Kyzył-Suu",
+    "alt": "U stóp skalistego zbocza, ponad otwartą łąką, rosną drzewa iglaste."
+  },
+  "/uploads/chu-river.jpg": {
+    "caption": "Rzeka Czu",
+    "alt": "Szeroka rzeka zakręca między niskimi brzegami porośniętymi krzewami i trawą."
+  },
+  "/uploads/chunkurchak-gorge.jpg": {
+    "caption": "Stok narciarski w Czunkurczaku",
+    "alt": "Na ośnieżonym stoku pod rzędem podpór wyciągu krzesełkowego widać rozproszonych narciarzy."
+  },
+  "/uploads/chunkurchak.jpg": {
+    "caption": "Kolej krzesełkowa w Czunkurczaku",
+    "alt": "Kolej krzesełkowa wspina się po zaśnieżonym zboczu ponad szeroką górską doliną."
+  },
+  "/uploads/chuy-valley.jpg": {
+    "caption": "Dolina Czu",
+    "alt": "Dwa konie pasą się na nasłonecznionej łące u stóp ośnieżonych szczytów."
+  },
+  "/uploads/chychkan-gorge.jpg": {
+    "caption": "Wąwóz Czyczkan",
+    "alt": "W spokojnej tafli jeziora odbijają się drzewa rosnące wzdłuż brzegów i góry w tle."
+  },
+  "/uploads/cuisine.jpg": {
+    "caption": "Kuchnia kirgiska",
+    "alt": "Na wzorzystym obrusie podano chleb, manty, owoce i herbatę."
+  },
+  "/uploads/drama-theater.jpg": {
+    "caption": "Teatr dramatyczny",
+    "alt": "Niski budynek teatru z przeszklonym frontem stoi przy otwartym brukowanym placu."
+  },
+  "/uploads/eagle-extended-tour.jpg": {
+    "caption": "Orzeł w locie",
+    "alt": "Orzeł z rozpostartymi skrzydłami leci nisko nad otwartą łąką."
+  },
+  "/uploads/eki-naryn-valley.jpg": {
+    "caption": "Dolina Eki-Naryn",
+    "alt": "Strumień wije się przez zielone pastwisko i mija samotną jurtę."
+  },
+  "/uploads/elm-grove.jpeg": {
+    "caption": "Gaj wiązowy",
+    "alt": "Światło słoneczne pada na ziemną ścieżkę między wysokimi drzewami i gęstym podszytem."
+  },
+  "/uploads/elm-grove.jpg": {
+    "caption": "Ścieżka w gaju wiązowym",
+    "alt": "Zacieniona ścieżka biegnie między drzewami. Wzdłuż niej stoją ławki."
+  },
+  "/uploads/enilchek-town.jpg": {
+    "caption": "Osada Enilczek",
+    "alt": "U stóp nagiego górskiego zbocza stoją naprzeciw siebie dwa rzędy pustych betonowych budynków."
+  },
+  "/uploads/enilchek.jpg": {
+    "caption": "Góry nad Enilczekiem",
+    "alt": "Dwa spiczaste, ośnieżone szczyty odcinają się na tle błękitnego nieba."
+  },
+  "/uploads/erkindik.jpg": {
+    "caption": "Bulwar Erkindik",
+    "alt": "Utwardzona alejka przebiega pomiędzy wysokimi drzewami o złotych jesiennych liściach."
+  },
+  "/uploads/ertash.jpg": {
+    "caption": "Ertasz",
+    "alt": "Nad pogrążoną w cieniu, wypełnioną śniegiem kotliną słońce oświetla górskie szczyty."
+  },
+  "/uploads/fergana-valley.jpg": {
+    "caption": "Dolina Fergańska",
+    "alt": "Zielone i złociste pola leżą pod czerwonawymi wzgórzami i ciemniejszymi grzbietami gór."
+  },
+  "/uploads/fine-arts-museum.jpg": {
+    "caption": "Muzeum Sztuk Pięknych",
+    "alt": "Oprawione obrazy wiszą na ścianach galerii oświetlonej przez szeroki świetlik."
+  },
+  "/uploads/flag-panorama.jpg": {
+    "caption": "Flaga Kirgistanu nad miastem",
+    "alt": "Na wzgórzu z widokiem na miasto powiewa kirgiska flaga."
+  },
+  "/uploads/history-museum.jpeg": {
+    "caption": "Muzeum Historyczne",
+    "alt": "Czerwona flaga Kirgistanu powiewa nad placem przed muzeum na tle pomarańczowego zachodu słońca."
+  },
+  "/uploads/holy-trinity-cathedral.jpg": {
+    "caption": "Sobór Świętej Trójcy",
+    "alt": "Zielone dachy i złote krzyże wieńczą drewniane wieże soboru."
+  },
+  "/uploads/izolit.jpg": {
+    "caption": "Izolit",
+    "alt": "Zwietrzałe kamienne mury stoją wśród rumowiska w wąskiej górskiej dolinie."
+  },
+  "/uploads/jalal-abad-arc.jpg": {
+    "caption": "Brama wjazdowa do Dżalalabadu",
+    "alt": "Nad dwujezdniową drogą wjazdową do Dżalal-Abadu wznoszą się ozdobne wieże i łuki."
+  },
+  "/uploads/jalgyz-karagay.jpg": {
+    "caption": "Dżałgyz-Karagaj",
+    "alt": "Światło słoneczne przenika przez chmury do głębokiej doliny między kolejnymi pasmami górskimi."
+  },
+  "/uploads/jashyl-kol.jpeg": {
+    "caption": "Jezioro Dżaszył-Köl",
+    "alt": "Jaskrawoturkusowe jezioro wypełnia dno kotliny o stromych trawiastych zboczach."
+  },
+  "/uploads/jeti-oguz-canyon.jpg": {
+    "caption": "Kanion Dżeti-Ögüz",
+    "alt": "Czerwone ściany z piaskowca wznoszą się nad zielonym zboczem i krętą drogą."
+  },
+  "/uploads/jeti-oguz-waterfall.jpg": {
+    "caption": "Wodospad Dżeti-Ögüz",
+    "alt": "Wąska kaskada spływa po ciemnych skałach otoczonych zielenią."
+  },
+  "/uploads/jeti-oguz.jpg": {
+    "caption": "Skały Dżeti-Ögüz",
+    "alt": "Oświetlone słońcem czerwone skały wznoszą się nad zielonymi stokami pod pasmami chmur."
+  },
+  "/uploads/juuku-gorge.jpeg": {
+    "caption": "Wąwóz Dżuuku",
+    "alt": "Chmury wiszą nad szeroką, otwartą doliną między stromymi górami."
+  },
+  "/uploads/jyrgalan-valley.jpg": {
+    "caption": "Dolina Dżyrgałan jesienią",
+    "alt": "Nad zalesioną doliną zbocze pokrywają drzewa o złotych jesiennych liściach."
+  },
+  "/uploads/jyrgalanwinter1.jpg": {
+    "caption": "Zimowy Dżyrgałan",
+    "alt": "Czerwony samochód stoi przy drewnianych domach w zaśnieżonej wsi."
+  },
+  "/uploads/jyrgalanwinter2.jpg": {
+    "caption": "Dżyrgałan pod śniegiem",
+    "alt": "Śnieg przykrywa rozrzucone domy u podnóża zbocza, na którym tu i ówdzie rosną drzewa iglaste."
+  },
+  "/uploads/jyrgalanwinter3.jpg": {
+    "caption": "Drewniane domki w zimowym Dżyrgałanie",
+    "alt": "Drewniane domki stoją przy zaśnieżonym zboczu otoczonym ciemnymi drzewami iglastymi."
+  },
+  "/uploads/jyrgalanwinter4.jpg": {
+    "caption": "Jurta w zimowym Dżyrgałanie",
+    "alt": "Biała jurta stoi w głębokim śniegu u podnóża zaokrąglonych wzgórz."
+  },
+  "/uploads/jyrgalanwinter5.jpg": {
+    "caption": "Trasa narciarska w Dżyrgałanie",
+    "alt": "Równoległe ślady biegną wzdłuż przygotowanej trasy śnieżnej w stronę zalesionego zbocza."
+  },
+  "/uploads/kadji_say.jpg": {
+    "caption": "Kadży-Saj",
+    "alt": "U stóp suchych, skalistych gór stoi przydrożny znak."
+  },
+  "/uploads/kajy-say-.jpg": {
+    "caption": "Droga w pobliżu Kadży-Saju",
+    "alt": "Gruntowa droga zakręca ku jezioru pod czerwonymi i błękitnymi grzbietami górskimi."
+  },
+  "/uploads/kalmak-ashuu.jpg": {
+    "caption": "Przełęcz Kałmak-Aszuu",
+    "alt": "Wąska droga przecina odsłonięte zielone zbocza na przełęczy górskiej."
+  },
+  "/uploads/kan-i-gut-cave.jpg": {
+    "caption": "Jaskinia Kan-i-Gut",
+    "alt": "Nad kępami trawy w skalnym urwisku widać ciemne otwory."
+  },
+  "/uploads/kara-bulak-gorge.jpeg": {
+    "caption": "Wąwóz Kara-Bułak",
+    "alt": "Zaokrąglone zielone wzgórza otaczają dolinę pod jasnymi chmurami."
+  },
+  "/uploads/kara-shoro-naitional-park.jpg": {
+    "caption": "Park Narodowy Kara-Szoro",
+    "alt": "Góra ze smugami śniegu wznosi się nad stromą łąką i ciemnym lasem iglastym."
+  },
+  "/uploads/kara-suu-bazar.jpg": {
+    "caption": "Bazar Kara-Suu",
+    "alt": "Półki na stoisku targowym są zastawione wzorzystymi naczyniami i artykułami gospodarstwa domowego."
+  },
+  "/uploads/karakol-dungan-mosque_1.jpg": {
+    "caption": "Meczet dungański w Karakole",
+    "alt": "Jaskrawo pomalowane kolumny podtrzymują ozdobny zielony dach meczetu."
+  },
+  "/uploads/karakol-gorge.jpg": {
+    "caption": "Wąwóz Karakoł",
+    "alt": "W spokojnej wodzie odbijają się las iglasty i góra o ostrym szczycie."
+  },
+  "/uploads/karakol-gorge1.jpg": {
+    "caption": "Las iglasty w wąwozie Karakoł",
+    "alt": "Pod błękitnym niebem i linami kolejki zieloną dolinę wypełnia las iglasty."
+  },
+  "/uploads/karakol-ski-base.jpg": {
+    "caption": "Ośrodek narciarski Karakoł latem",
+    "alt": "Z trawiastego stoku porośniętego gęstym lasem iglastym widać dolinę."
+  },
+  "/uploads/karakol-ski-base1.jpg": {
+    "caption": "Kolej linowa w ośrodku Karakoł",
+    "alt": "Wyciąg narciarski przecina zielone zbocze góry ponad szeroką doliną."
+  },
+  "/uploads/karakol-ski-base2.jpg": {
+    "caption": "Punkt widokowy w ośrodku Karakoł",
+    "alt": "Drewniana tablica ośrodka narciarskiego stoi obok ławki z widokiem na wzgórza."
+  },
+  "/uploads/karakol-ski-base3.jpg": {
+    "caption": "Góry nad ośrodkiem Karakoł",
+    "alt": "Rzeka wije się przez głęboką dolinę między zalesionymi zboczami gór."
+  },
+  "/uploads/karakol-ski-base4.jpg": {
+    "caption": "Kopczyk nad doliną",
+    "alt": "Kopczyk z płaskich kamieni stoi nad rozległą doliną górską."
+  },
+  "/uploads/karakol-winter.jpg": {
+    "caption": "Karakoł zimą",
+    "alt": "Na drzewach iglastych przy wyciągu narciarskim nad doliną zalega śnieg."
+  },
+  "/uploads/karakol-winter2.jpg": {
+    "caption": "Narciarze w Karakole",
+    "alt": "Narciarze gromadzą się na zaśnieżonym stoku poniżej drzew i budynku z czerwonym dachem."
+  },
+  "/uploads/karatal-japyryk-2.jpg": {
+    "caption": "Łąka w rezerwacie Karatał-Dżapyryk",
+    "alt": "Za łąką pełną polnych kwiatów niskie chmury suną nad zalesionymi wzgórzami."
+  },
+  "/uploads/karatal-japyryk.jpg": {
+    "caption": "Woda w rezerwacie Karatał-Dżapyryk",
+    "alt": "Chmury i niewysokie góry odbijają się w spokojnej wodzie."
+  },
+  "/uploads/karavshin-gorge.jpg": {
+    "caption": "Wąwóz Karawszyn",
+    "alt": "Ostra skalna iglica wznosi się nad zieloną doliną między stromymi ścianami górskimi."
+  },
+  "/uploads/karkyra-river.jpg": {
+    "caption": "Rzeka Karkyra",
+    "alt": "Płytki strumień płynie przez rozległą łąkę obok głazów i drzew iglastych."
+  },
+  "/uploads/kazarman-village.jpg": {
+    "caption": "Droga do Kazarmanu",
+    "alt": "Droga zygzakiem schodzi po stromych trawiastych zboczach do zacienionej doliny."
+  },
+  "/uploads/kazy.jpg": {
+    "caption": "Kazy",
+    "alt": "Na talerzu leżą plastry ciemnej kiełbasy i jasne krążki cebuli."
+  },
+  "/uploads/kegety-gorge.jpg": {
+    "caption": "Wąwóz Kegety",
+    "alt": "Przejrzysta woda przelewa się przez niski skalny próg między oświetlonymi słońcem drzewami."
+  },
+  "/uploads/kegety-waterfall-1.jpg": {
+    "caption": "Wodospad Kegety",
+    "alt": "Cienka struga wodospadu spływa po stromej skale pokrytej mchem."
+  },
+  "/uploads/kegety-waterfall.jpg": {
+    "caption": "Kaskada w wąwozie Kegety",
+    "alt": "Wysoki biały wodospad spada przez ciemną szczelinę między zielonymi zboczami."
+  },
+  "/uploads/kel-suu.jpg": {
+    "caption": "Jezioro Kel-Suu",
+    "alt": "Trzciny otaczają turkusowe jezioro zamknięte między stromymi urwiskami."
+  },
+  "/uploads/kel-suu1.jpg": {
+    "caption": "Ściany skalne nad Kel-Suu",
+    "alt": "Wokół zielonej wody wznoszą się pionowe ściany skalne, które odbijają się w jej tafli."
+  },
+  "/uploads/kel-suu2.jpg": {
+    "caption": "Brzeg Kel-Suu",
+    "alt": "Jasny głaz leży nad turkusowym jeziorem między wysokimi szarymi urwiskami."
+  },
+  "/uploads/khan-tengri.jpg": {
+    "caption": "Chan Tengri",
+    "alt": "Ostry, ośnieżony szczyt odcina się pod pomarańczowymi smugami wieczornych chmur."
+  },
+  "/uploads/kichi-alay.jpg": {
+    "caption": "Kiczi-Ałaj",
+    "alt": "Zielona dolina leży u podnóża wysokiej skalistej góry."
+  },
+  "/uploads/kilemche-jailoo.jpg": {
+    "caption": "Pastwisko Kilemcze",
+    "alt": "Szerokie zielone pastwisko ciągnie się ku odległym górom pod ciężkimi chmurami."
+  },
+  "/uploads/kilemche-jailoo1.jpg": {
+    "caption": "Góry nad Kilemcze",
+    "alt": "Ze skalistego zbocza widać suche, pofałdowane góry i wąskie zielone doliny."
+  },
+  "/uploads/kilemche-jailoo2.jpg": {
+    "caption": "Wzgórza Kilemcze",
+    "alt": "Zaokrąglone zielone wzgórza ciągną się w stronę szczytów ze smugami śniegu, nad którymi unoszą się białe chmury."
+  },
+  "/uploads/kirov-reservoir.jpg": {
+    "caption": "Zbiornik Kirowski",
+    "alt": "Turkusowa woda opływa niskie półwyspy porośnięte trawą, z której wystają jasne skały."
+  },
+  "/uploads/kochkor-village.jpg": {
+    "caption": "Wieś Koczkor",
+    "alt": "U stóp ciemnych wzgórz dnem doliny płynie rzeka, a na całym dnie doliny rosną niskie krzewy."
+  },
+  "/uploads/kok-boru.jpg": {
+    "caption": "Kök-börü",
+    "alt": "Dwóch jeźdźców w czerwonych i niebieskich strojach sięga w kierunku podwyższonej bramki na oczach widzów."
+  },
+  "/uploads/kok-jaiyk-valley.jpg": {
+    "caption": "Dolina Kök Dżajyk",
+    "alt": "Promienie słońca wpadają do zielonej doliny między zalesionymi zboczami."
+  },
+  "/uploads/kok-moinok-1.jpg": {
+    "caption": "Czerwone skały Kök-Mojnoku",
+    "alt": "Dwoje turystów patrzy na przeciwległą stronę kanionu, którego ściany tworzą warstwy czerwonej skały."
+  },
+  "/uploads/kok-moinok.jpg": {
+    "caption": "Kanion Kök-Mojnok",
+    "alt": "Zerodowane skalne tarasy tworzą wąski kanion, za którym widać góry."
+  },
+  "/uploads/kokomeren-river.jpg": {
+    "caption": "Rzeka Kökömeren",
+    "alt": "Spieniona woda pędzi między pomarańczowymi ścianami skalnymi i zielonymi krzewami."
+  },
+  "/uploads/kol-kogur.jpg": {
+    "caption": "Jezioro Köl-Kogur",
+    "alt": "Spokojne górskie jezioro leży między drzewami iglastymi a trawiastym stokiem."
+  },
+  "/uploads/kol-tor.jpg": {
+    "caption": "Jezioro Köl-Tör",
+    "alt": "Turkusowe jezioro leży u stóp ośnieżonych stoków i stromego brunatnego zbocza."
+  },
+  "/uploads/kol-ukok-lake.jpg": {
+    "caption": "Jezioro Köl-Ükök",
+    "alt": "Nad błękitnozielonym jeziorem w górnej części doliny wiszą ciemne chmury."
+  },
+  "/uploads/konorchok.jpg": {
+    "caption": "Kanion Konorczok",
+    "alt": "Z suchego, zerodowanego kanionu wznoszą się grzbiety z czerwonej i jasnobrązowej skały."
+  },
+  "/uploads/konorchok1.jpg": {
+    "caption": "Piaskowiec w kanionie Konorczok",
+    "alt": "Kanciasta formacja z piaskowca wznosi się nad czerwonawymi żwirowymi stokami."
+  },
+  "/uploads/konorchok2.jpg": {
+    "caption": "Czerwone ściany Konorczoku",
+    "alt": "Warstwowe czerwone urwiska górują nad szerokim kanionem o skąpej roślinności."
+  },
+  "/uploads/konorchok3.jpg": {
+    "caption": "Zbocze w Konorczoku",
+    "alt": "Luźne kamienie i rzadkie zarośla pokrywają zbocze pod smugami białych chmur."
+  },
+  "/uploads/korona-peak.jpeg": {
+    "caption": "Szczyt Korona",
+    "alt": "Pomarańczowe światło pada na ośnieżoną ścianę poszarpanego szczytu."
+  },
+  "/uploads/kozhokelen-valley.jpg": {
+    "caption": "Dolina Kożokelen",
+    "alt": "W wąskiej dolinie nad drzewami wznoszą się czerwone ściany skalne."
+  },
+  "/uploads/kudayar-kan-fortress.jpg": {
+    "caption": "Twierdza Chudojara Chana",
+    "alt": "Wśród skał u podnóża stromych górskich zboczy widać niskie ruiny z ubitej ziemi."
+  },
+  "/uploads/kulan-koruk-ancient-settlement.jpg": {
+    "caption": "Dawna osada Kułan-Koruk",
+    "alt": "Na zielonej równinie u stóp oświetlonych słońcem wzgórz widać słabe zarysy ziemnych umocnień."
+  },
+  "/uploads/kurgak-tor.jpeg": {
+    "caption": "Kurgak-Tör",
+    "alt": "Kamienisty strumień płynie między płatami śniegu u stóp stromych gór."
+  },
+  "/uploads/kuturma.jpg": {
+    "caption": "Kuturma",
+    "alt": "Pofałdowane grzbiety zbiegają się przy wąskiej dolinie o zielonych stokach."
+  },
+  "/uploads/kyrchyn-1.jpg": {
+    "caption": "Jurty w Kyrczynie",
+    "alt": "Rzędy białych jurt zajmują łąkę u podnóża zalesionych wzgórz."
+  },
+  "/uploads/kyrchyn-2.jpg": {
+    "caption": "Pastwisko w Kyrczynie",
+    "alt": "Ciemne stado gromadzi się na otwartym pastwisku u stóp zaokrąglonych gór."
+  },
+  "/uploads/kyrgyz-hospitality.jpg": {
+    "caption": "Kirgiska gościnność",
+    "alt": "Uśmiechnięta osoba w czerwonym tradycyjnym stroju trzyma miseczkę oburącz."
+  },
+  "/uploads/kyrgyz_ata_national_park.jpg": {
+    "caption": "Park Narodowy Kyrgyz-Ata",
+    "alt": "Gęsty las wypełnia dolinę pod poszarpanym grzbietem, nad którym unoszą się śnieżnobiałe chmury."
+  },
+  "/uploads/kyz-kuyoo.jpg": {
+    "caption": "Kyz-Kujoo",
+    "alt": "Tory kolejowe i utwardzona droga biegną doliną pod czerwonawymi urwiskami."
+  },
+  "/uploads/kyz_kuumay.jpg": {
+    "caption": "Kyz kuumaj",
+    "alt": "Dwoje jeźdźców ściga się ramię w ramię na siwym i brązowym koniu."
+  },
+  "/uploads/kyzyl-beyit.png": {
+    "caption": "Kyzył-Bejit",
+    "alt": "W spokojnej turkusowej wodzie odbijają się strome góry oświetlone przez nisko stojące słońce."
+  },
+  "/uploads/kyzyl-korgon.jpg": {
+    "caption": "Kyzył-Korgon",
+    "alt": "Rzeka wije się między rdzawymi urwiskami a zielonymi górskimi stokami."
+  },
+  "/uploads/kyzyl-kyia-valley.jpg": {
+    "caption": "Dolina Kyzył-Kyja",
+    "alt": "Szeroka rzeka wije się przez dolinę między trawiastymi zboczami."
+  },
+  "/uploads/manas-kumbozu.jpg": {
+    "caption": "Mauzoleum Manasa",
+    "alt": "Wśród drzew stoi ozdobne ceglane mauzoleum z wysokim, cofniętym łukiem."
+  },
+  "/uploads/manas-ordo-complex.jpg": {
+    "caption": "Kompleks Manas Ordo",
+    "alt": "Widok z lotu ptaka na okrągły plac otoczony ścieżkami i rzędami drzew."
+  },
+  "/uploads/manas-peak.png": {
+    "caption": "Szczyt Manasa",
+    "alt": "Rozległe pole szarych skał ciągnie się ku ośnieżonym górom pod chmurami."
+  },
+  "/uploads/manas_legacy.jpg": {
+    "caption": "Dziedzictwo Manasa",
+    "alt": "Monochromatyczna ilustracja przedstawia wojownika w zbroi z profilu."
+  },
+  "/uploads/manjili_ata.jpg": {
+    "caption": "Mandżyły-Ata",
+    "alt": "Suche grzbiety i żleby ciągną się pod chmurami, a w oddali widać ośnieżone szczyty."
+  },
+  "/uploads/manty.jpg": {
+    "caption": "Manty",
+    "alt": "Na stole jadalnym stoi niebiesko-biały talerz z kopczykiem małych pierożków gotowanych na parze."
+  },
+  "/uploads/mars-canyon.jpg": {
+    "caption": "Kanion Mars",
+    "alt": "Głęboko zerodowane czerwono-pomarańczowe ściany wznoszą się nad suchym kanionem."
+  },
+  "/uploads/mayluu-suu.jpg": {
+    "caption": "Majłuu-Suu z lotu ptaka",
+    "alt": "Z góry widać zabudowania i drogę obsadzoną drzewami w Majłuu-Suu."
+  },
+  "/uploads/mayluu-suu2.jpg": {
+    "caption": "Zbocze nad Majłuu-Suu",
+    "alt": "Osoba przechodzi przez trawiaste zbocze pod długą skalną ścianą."
+  },
+  "/uploads/mels-ashuu.jpg": {
+    "caption": "Przełęcz MELS",
+    "alt": "Przy drodze przez wysokogórski płaskowyż stoi kanciasty pomnik."
+  },
+  "/uploads/merzbacher-lake.jpg": {
+    "caption": "Jezioro Merzbachera",
+    "alt": "Lód i ośnieżone szczyty odbijają się w spokojnej wodzie obok lodowca."
+  },
+  "/uploads/moldo-ashuu.jpg": {
+    "caption": "Przełęcz Mołdo-Aszuu",
+    "alt": "Jasne serpentyny przecinają strome złociste zbocze nad doliną."
+  },
+  "/uploads/mural.jpg": {
+    "caption": "Mozaika",
+    "alt": "Błękitno-złota mozaika zdobi wolno stojącą ścianę obok nagich drzew."
+  },
+  "/uploads/museum-uranium.jpg": {
+    "caption": "Muzeum uranu",
+    "alt": "Na ścianie muzeum nad podświetloną ekspozycją umieszczono zielony schemat."
+  },
+  "/uploads/nansen-peak.jpg": {
+    "caption": "Szczyt Nansena",
+    "alt": "Śnieg podkreśla nierówne grzbiety rozległej górskiej ściany nad ciemną skałą."
+  },
+  "/uploads/naryn-reserve.jpeg": {
+    "caption": "Rezerwat Naryn",
+    "alt": "Błękitne jezioro ciągnie się między stromymi zielonymi zboczami a zalesionym brzegiem."
+  },
+  "/uploads/naryn-reserve2.jpeg": {
+    "caption": "Zbiornik w rezerwacie Naryn",
+    "alt": "Jaskrawoturkusowa woda wypełnia wąską kotlinę pod skalnym urwiskiem."
+  },
+  "/uploads/naryn-river.jpg": {
+    "caption": "Rzeka Naryn",
+    "alt": "Błękitna woda rozciąga się wzdłuż podnóża zbocza porośniętego zieloną roślinnością."
+  },
+  "/uploads/naryn-town.jpg": {
+    "caption": "Miasto Naryn",
+    "alt": "Naryn rozciąga się w dolinie otoczonej suchymi górskimi stokami."
+  },
+  "/uploads/oak-park.jpg": {
+    "caption": "Park Dębowy",
+    "alt": "W zielonym parku pod łukowatą kolumnadą stoi posąg."
+  },
+  "/uploads/oil-pump.jpg": {
+    "caption": "Pompa naftowa",
+    "alt": "Niebieski kiwon naftowy stoi na tle suchych wzgórz i linii energetycznych."
+  },
+  "/uploads/opera-and-balet.jpg": {
+    "caption": "Teatr Opery i Baletu",
+    "alt": "Wysokie kolumny podtrzymują trójkątny fronton teatru opery i baletu."
+  },
+  "/uploads/ordo_game.jpg": {
+    "caption": "Gra ordo",
+    "alt": "Zawodnicy w niebieskich strojach zbierają się na piaszczystym boisku. Widzowie obserwują grę z boku."
+  },
+  "/uploads/ornok-village.jpg": {
+    "caption": "Wieś Ornok",
+    "alt": "Duży głaz góruje nad trawiastą równiną. W oddali pod nisko wiszącymi chmurami widać góry."
+  },
+  "/uploads/orthodox-church.jpg": {
+    "caption": "Cerkiew prawosławna",
+    "alt": "Nad białą fasadą cerkwi wznoszą się błękitne cebulaste kopuły z krzyżami."
+  },
+  "/uploads/orto-tokoy.jpg": {
+    "caption": "Zbiornik Orto-Tokoj",
+    "alt": "Błękitny zbiornik wodny wcina się w suche, czerwonobrązowe wzgórza, za którymi w oddali widać góry."
+  },
+  "/uploads/orukzar-village.jpg": {
+    "caption": "Wieś Orukzar",
+    "alt": "Rzędy kwitnących drzew w sadzie rozdziela pas jaskrawej zieleni."
+  },
+  "/uploads/osh-bazaar.jpg": {
+    "caption": "Bazar Osz",
+    "alt": "Otwarte pojemniki z suszonymi owocami, orzechami i przyprawami wypełniają stoisko na bazarze."
+  },
+  "/uploads/osh-city-morning.jpg": {
+    "caption": "Poranek w Oszu",
+    "alt": "Nisko stojące słońce oświetla nad Oszem skaliste zbocza góry Sulejmana."
+  },
+  "/uploads/osh-museum-750-v1.avif": {
+    "caption": "Muzeum na górze Sulejmana",
+    "alt": "Muzeum z przeszklonym frontem mieści się w zaokrąglonym otworze w skalistym zboczu góry Sulejmana."
+  },
+  "/uploads/osh-museum.jpg": {
+    "caption": "Wejście do muzeum na górze Sulejmana",
+    "alt": "Gałęzie drzew otaczają łukowate, szklane wejście do muzeum na górze Sulejmana."
+  },
+  "/uploads/oshMuseum.jpg": {
+    "caption": "Ścieżka do muzeum na górze Sulejmana",
+    "alt": "Kamienista ścieżka prowadzi w górę do muzeum wbudowanego w zbocze góry."
+  },
+  "/uploads/otmok-pass.jpg": {
+    "caption": "Przełęcz Otmok",
+    "alt": "Utwardzona droga wspina się po brunatnym zboczu obok nisko wiszących chmur."
+  },
+  "/uploads/ozgon-doors.jpg": {
+    "caption": "Łuk w kompleksie w Uzgenie",
+    "alt": "Misterna mozaika z płytek o geometrycznych wzorach i rzeźbione cegły otaczają cofnięty łuk."
+  },
+  "/uploads/ozgon-munara.jpg": {
+    "caption": "Ceglane detale kompleksu w Uzgenie",
+    "alt": "Dekoracyjna płaskorzeźba z cegieł pokrywa mur przy kompleksie w Uzgenie."
+  },
+  "/uploads/ozgon-tower.jpg": {
+    "caption": "Minaret w Uzgenie",
+    "alt": "Wysoki ceglany minaret wznosi się za rabatą pełną kolorowych kwiatów."
+  },
+  "/uploads/padysha-ata.png": {
+    "caption": "Padysza-Ata",
+    "alt": "Wąska droga wije się przez otwarte pastwisko u podnóża długiego grzbietu górskiego."
+  },
+  "/uploads/panorama.jpg": {
+    "caption": "Panorama miasta nocą",
+    "alt": "Nocą światła miasta rozciągają się po całej dolinie, a w oddali widać jasno oświetlony diabelski młyn."
+  },
+  "/uploads/passport.jpg": {
+    "caption": "Paszport i dokumenty",
+    "alt": "Otwarte dokumenty tożsamości i niebieski paszport stoją na czerwonym tle."
+  },
+  "/uploads/philarmony.jpg": {
+    "caption": "Filharmonia",
+    "alt": "Z góry widać budynek filharmonii, geometrycznie rozplanowane ogrody i brukowany plac."
+  },
+  "/uploads/places/achik-tash-base-camp/achik-tash-base-camp-1.webp": {
+    "caption": "Obóz bazowy Aczik-Tasz",
+    "alt": "Ilustracja jurt i namiotów na żwirowej równinie u stóp ośnieżonych szczytów."
+  },
+  "/uploads/places/achik-tash-base-camp/achik-tash-base-camp-2.webp": {
+    "caption": "Szlak przez obóz Aczik-Tasz",
+    "alt": "Ilustracja przedstawia wędrowców mijających namioty przy strumieniu pod ośnieżonymi górami."
+  },
+  "/uploads/places/aflatun-valley/aflatun-valley-1.webp": {
+    "caption": "Dolina Afłatun",
+    "alt": "Ilustracja przedstawia rwącą rzekę wijącą się między zalesionymi stokami i skalistymi szczytami."
+  },
+  "/uploads/places/aflatun-valley/aflatun-valley-2.webp": {
+    "caption": "Ścieżka wzdłuż Afłatunu",
+    "alt": "Ilustracja wąskiej ścieżki przy rwącej rzece pod zwisającymi gałęziami drzew."
+  },
+  "/uploads/places/aitmatov-house-museum/aitmatov-house-museum-1.webp": {
+    "caption": "Dom-muzeum Ajtmatowa",
+    "alt": "Ilustracja skromnego domu z niebieskimi okiennicami i kwiatami wzdłuż ścieżki prowadzącej do wejścia."
+  },
+  "/uploads/places/aitmatov-house-museum/aitmatov-house-museum-2.webp": {
+    "caption": "Biurko w domu-muzeum Ajtmatowa",
+    "alt": "Ilustracja przedstawia książki, kartkę papieru i przybory do pisania na biurku przy oknie."
+  },
+  "/uploads/places/ak-beshim-suyab/ak-beshim-earthworks.webp": {
+    "caption": "Wały ziemne w Ak-Beszimie",
+    "alt": "Niskie wały ziemne przecinają trawiastą równinę w Ak-Beszimie. Na horyzoncie widać góry."
+  },
+  "/uploads/places/ak-beshim-suyab/li-bai-portrait.webp": {
+    "caption": "Portret Li Baia",
+    "alt": "Ilustracja przedstawia Li Baia w jasnej szacie na tle gór i bladego księżyca."
+  },
+  "/uploads/places/ak-beshim-suyab/medieval-suyab-caravan.webp": {
+    "caption": "Karawana w średniowiecznym Sujabie",
+    "alt": "Na ilustracji karawana zwierząt jucznych przechodzi przez bramę w murach średniowiecznego Sujabu."
+  },
+  "/uploads/places/arkyt-village/arkyt-village.webp": {
+    "caption": "Wieś Arkyt",
+    "alt": "Ilustracja gruntowej drogi między wiejskimi domami i drzewami u stóp stromych gór."
+  },
+  "/uploads/places/arslanbob-waterfalls/arslanbob-waterfalls-1.webp": {
+    "caption": "Ścieżka do wodospadu w Arslanbobie",
+    "alt": "Ilustracja przedstawia turystę na zacienionej ścieżce przy wodospadzie w zalesionym wąwozie."
+  },
+  "/uploads/places/arslanbob-waterfalls/arslanbob-waterfalls-2.webp": {
+    "caption": "Odległy wodospad w Arslanbobie",
+    "alt": "Ilustracja odległego wodospadu po drugiej stronie zielonej doliny, widzianego z zalesionego zbocza."
+  },
+  "/uploads/places/at-bashy-village/at-bashy-village-1.webp": {
+    "caption": "Wieś At-Baszy",
+    "alt": "Na ilustracji widać wiejskie ogrody i pasące się zwierzęta na tle ośnieżonego pasma górskiego."
+  },
+  "/uploads/places/at-bashy-village/at-bashy-village-2.webp": {
+    "caption": "Ulica w At-Baszy",
+    "alt": "Ilustracja przedstawia ludzi na nieutwardzonej wiejskiej ulicy obok bielonych domów."
+  },
+  "/uploads/places/balykchy/balykchy.webp": {
+    "caption": "Bałykczy",
+    "alt": "Ilustracja pociągu pasażerskiego przejeżdżającego w pobliżu błękitnego jeziora Issyk-kul na tle odległych zaśnieżonych gór."
+  },
+  "/uploads/places/besh-kol-lakes/besh-kol-lakes-1.webp": {
+    "caption": "Jeziora Besz-Köl",
+    "alt": "Ilustracja turkusowego jeziora w skalistej kotlinie u stóp szczytów ze smugami śniegu."
+  },
+  "/uploads/places/besh-kol-lakes/besh-kol-lakes-2.webp": {
+    "caption": "Skalisty brzeg jeziora Besz-Köl",
+    "alt": "Ilustracja przejrzystej błękitnozielonej wody przy kamienistym brzegu pod stromymi zboczami."
+  },
+  "/uploads/places/bugu-bazaar/bugu-bazaar-1.webp": {
+    "caption": "Bazar Bugu",
+    "alt": "Ilustracja przedstawia kupujących mijających stoiska z pieczywem i warzywami pod dachem bazaru."
+  },
+  "/uploads/places/bugu-bazaar/bugu-bazaar-2.webp": {
+    "caption": "Makaron na bazarze Bugu",
+    "alt": "Ilustracja miski makaronu z warzywami i ziołami na bazarowym stole."
+  },
+  "/uploads/places/cholpon-ata-hippodrome/cholpon-ata-hippodrome-1.webp": {
+    "caption": "Hipodrom w Czołpon-Acie",
+    "alt": "Jeździec przejeżdża po owalnym torze. Za trybuną widać jezioro Issyk-kul i górskie szczyty."
+  },
+  "/uploads/places/cholpon-ata-hippodrome/cholpon-ata-hippodrome-2.webp": {
+    "caption": "Wyścigi konne w Czołpon-Acie",
+    "alt": "Jeźdźcy ścigają się na piaszczystym torze i wzbijają kurz, mijając trybuny."
+  },
+  "/uploads/places/cholpon-ata-history-museum/cholpon-ata-history-museum-1.webp": {
+    "caption": "Muzeum Historyczne w Czołpon-Acie",
+    "alt": "W szklanych gablotach wystawiono ceramikę i drobne przedmioty obok wzorzystych wyrobów z filcu."
+  },
+  "/uploads/places/cholpon-ata-history-museum/cholpon-ata-history-museum-2.webp": {
+    "caption": "Eksponaty muzeum w Czołpon-Acie",
+    "alt": "Gliniane naczynie, fragmenty z wykopalisk i złożony filcowy dywan wystawiono obok siebie."
+  },
+  "/uploads/places/chon-tuz-salt-mine/chon-tuz-salt-mine-1.webp": {
+    "caption": "Kopalnia soli Czong-Tuz",
+    "alt": "Wózek górniczy stoi w wykutym w jasnej skale tunelu podpartym drewnem."
+  },
+  "/uploads/places/chon-tuz-salt-mine/chon-tuz-salt-mine-2.webp": {
+    "caption": "Droga do kopalni Czong-Tuz",
+    "alt": "Gruntowa droga wije się przez suchą dolinę przecinaną przez pasma jasnej skały."
+  },
+  "/uploads/places/chong-oruktu-hot-springs/chong-oruktu-hot-springs-1.webp": {
+    "caption": "Gorące źródła Czong-Örüktü",
+    "alt": "Z basenu wyłożonego kamieniem unosi się para. Obok stoi niewielki budynek z widokiem na jezioro Issyk-kul."
+  },
+  "/uploads/places/chong-oruktu-hot-springs/chong-oruktu-hot-springs-2.webp": {
+    "caption": "Droga do źródeł Czong-Örüktü",
+    "alt": "Asfaltowa droga opada między topolami ku błękitnemu jezioru."
+  },
+  "/uploads/places/daroot-korgon/daroot-korgon-1.webp": {
+    "caption": "Wieś Daroot-Korgon",
+    "alt": "Na pierwszym planie widać ogrody i wiejskie domy, a za nimi górskie grzbiety ze smugami śniegu."
+  },
+  "/uploads/places/daroot-korgon/daroot-korgon-2.webp": {
+    "caption": "Ulica w Daroot-Korgonie",
+    "alt": "Gruntowa droga biegnie obok niskich domów i wysokich topoli. W tle widać góry."
+  },
+  "/uploads/places/dolon-pass/dolon-pass-1.webp": {
+    "caption": "Przełęcz Dolon",
+    "alt": "Asfaltowa droga szerokim łukiem omija trawiaste zbocze."
+  },
+  "/uploads/places/dolon-pass/dolon-pass-2.webp": {
+    "caption": "Droga przez przełęcz Dolon",
+    "alt": "Promienie nisko stojącego słońca przebijają się przez chmury nad krętą drogą biegnącą przez rozległe wyżyny."
+  },
+  "/uploads/places/dordoi-bazaar/dordoi-bazaar-1.webp": {
+    "caption": "Bazar Dordoj",
+    "alt": "Kupujący tłoczą się w przejściu pod gołym niebem między rzędami stoisk z kontenerów transportowych."
+  },
+  "/uploads/places/dordoi-bazaar/dordoi-bazaar-2.webp": {
+    "caption": "Kryte rzędy bazaru Dordoj",
+    "alt": "Pod łukowatym dachem bazaru ludzie mijają rozwieszone ubrania i stosy towarów."
+  },
+  "/uploads/places/frunze-house-museum/frunze-house-museum-1.webp": {
+    "caption": "Dom-muzeum Frunzego",
+    "alt": "Niewielki bielony dom ze strzechą zachowano wewnątrz większego budynku."
+  },
+  "/uploads/places/frunze-house-museum/frunze-house-museum-2.webp": {
+    "caption": "Pokój w domu-muzeum Frunzego",
+    "alt": "W skromnym pokoju stoją drewniany stół, ławy i biały murowany piec."
+  },
+  "/uploads/places/iri-kol-lake/iri-kol-lake.webp": {
+    "caption": "Jezioro Iri-Köl",
+    "alt": "W nieruchomej wodzie odbija się zalesiony brzeg. W oddali widać zaśnieżone szczyty."
+  },
+  "/uploads/places/jayma-bazaar/jayma-bazaar-1.webp": {
+    "caption": "Bazar Dżajma",
+    "alt": "Na zatłoczonej alejce targowej pod gołym niebem kupujący oglądają kosze z warzywami i owocami."
+  },
+  "/uploads/places/jayma-bazaar/jayma-bazaar-2.webp": {
+    "caption": "Kryte rzędy bazaru Dżajma",
+    "alt": "Wzdłuż jasnego, zadaszonego przejścia ustawiono stoiska z warzywami i suszonymi produktami."
+  },
+  "/uploads/places/jeti-oguz-resort/jeti-oguz-resort-1.webp": {
+    "caption": "Uzdrowisko Dżeti-Ögüz",
+    "alt": "Konie pasą się przy strumieniu poniżej budynków uzdrowiska i czerwonych urwisk."
+  },
+  "/uploads/places/jeti-oguz-resort/jeti-oguz-resort-2.webp": {
+    "caption": "Ścieżka spacerowa w Dżeti-Ögüz",
+    "alt": "Dwie osoby idą ścieżką wzdłuż rzeki o kamienistym dnie i grzbietów z czerwonego piaskowca."
+  },
+  "/uploads/places/jiptick-pass/jiptick-pass-1.webp": {
+    "caption": "Przełęcz Dżiptik",
+    "alt": "Dwoje turystów trawersuje kamienisty stok pokryty płatami śniegu. Ze stoku widać pasmo poszarpanych gór."
+  },
+  "/uploads/places/jiptick-pass/jiptick-pass-2.webp": {
+    "caption": "Szlak na przełęczy Dżiptik",
+    "alt": "Wąska ścieżka prowadzi przez trawę u stóp czerwonych ścian skalnych i ośnieżonych szczytów."
+  },
+  "/uploads/places/karakol-animal-market/karakol-animal-market-1.webp": {
+    "caption": "Targ zwierząt w Karakole",
+    "alt": "Na gwarnym targu pod gołym niebem ludzie gromadzą się przy owcach i zagrodach dla zwierząt."
+  },
+  "/uploads/places/karakol-animal-market/karakol-animal-market-2.webp": {
+    "caption": "Handel na targu w Karakole",
+    "alt": "Kupujący rozmawiają przy stadzie owiec na tle wysokich topoli i odległych gór."
+  },
+  "/uploads/places/karool-dobo-village/karool-dobo-village.webp": {
+    "caption": "Wieś Karooł-Döbö",
+    "alt": "Koń pasie się obok ogrodzonego wiejskiego domu u podnóża zielonych wzgórz."
+  },
+  "/uploads/places/koshoy-korgon-fortress/koshoy-korgon-earthworks.webp": {
+    "caption": "Wały ziemne Koszoj-Korgonu",
+    "alt": "Niskie ziemne wały wyznaczają granice rozległego terenu na otwartej równinie u podnóża gór."
+  },
+  "/uploads/places/koshoy-korgon-fortress/koshoy-korgon-medieval.webp": {
+    "caption": "Średniowieczny Koszoj-Korgon",
+    "alt": "Ilustracja przedstawia ludzi i zwierzęta juczne zbliżające się do umocnionych ziemnych murów i wież."
+  },
+  "/uploads/places/koshoy-korgon-fortress/koshoy-korgon-rampart.webp": {
+    "caption": "Wał Koszoj-Korgonu",
+    "alt": "Nad polami ciągnącymi się w stronę odległych gór wznosi się rozpadający się ziemny mur."
+  },
+  "/uploads/places/krasnaya-rechka-nevaket/nevaket-earthworks.webp": {
+    "caption": "Wały ziemne Newaketu",
+    "alt": "Trawiaste kopce i niskie grzbiety przecinają otwartą równinę. Na horyzoncie widać ośnieżone góry."
+  },
+  "/uploads/places/krasnaya-rechka-nevaket/nevaket-foundations.webp": {
+    "caption": "Fundamenty w Newakecie",
+    "alt": "Niskie mury odsłonięte podczas wykopalisk wyznaczają pod zadaszeniem zarys prostokątnych pomieszczeń."
+  },
+  "/uploads/places/krasnaya-rechka-nevaket/nevaket-medieval.webp": {
+    "caption": "Średniowieczny Newaket",
+    "alt": "Ilustracja przedstawia zabudowania osady położonej w głębi lądu oraz ziemne mury u podnóża ośnieżonych gór."
+  },
+  "/uploads/places/kyzyl-oy-village/kyzyl-oy-village.webp": {
+    "caption": "Wieś Kyzył-Oj",
+    "alt": "Biały wiejski dom stoi nad rzeką u stóp imponujących czerwonych urwisk."
+  },
+  "/uploads/places/kyzyl-suu-village/kyzyl-suu-village-1.webp": {
+    "caption": "Wieś Kyzył-Suu",
+    "alt": "Ludzie i zwierzęta gospodarskie idą wiejską drogą na tle czerwonych urwisk i ośnieżonych gór."
+  },
+  "/uploads/places/kyzyl-suu-village/kyzyl-suu-village-2.webp": {
+    "caption": "Ulica w Kyzył-Suu",
+    "alt": "Mieszkańcy idą nasłonecznioną gruntową ulicą między wiejskimi domami a wysokimi topolami."
+  },
+  "/uploads/places/kyzyl-tuu-village/kyzyl-tuu-village-1.webp": {
+    "caption": "Stawianie jurty w Kyzył-Tuu",
+    "alt": "Kilka osób składa szkielet jurty przy wiejskim domu."
+  },
+  "/uploads/places/kyzyl-tuu-village/kyzyl-tuu-village-2.webp": {
+    "caption": "Rzemieślnik w Kyzył-Tuu",
+    "alt": "Rzemieślnik osadza drewniane żerdzie w okrągłej obręczy dachu jurty."
+  },
+  "/uploads/places/kyzyl-unkur-village/kyzyl-unkur-village.webp": {
+    "caption": "Wieś Kyzył-Ünkür",
+    "alt": "Zacieniona wiejska droga wije się obok jasnych domów. W tle widać zielone góry."
+  },
+  "/uploads/places/min-kush-village/min-kush-village.webp": {
+    "caption": "Wieś Min-Kusz",
+    "alt": "Wiejskie budynki ciągną się dnem wąskiej doliny u stóp stromych skalistych wzgórz."
+  },
+  "/uploads/places/orto-korgon/orto-korgon-1.webp": {
+    "caption": "Umocnienia Orto-Korgon",
+    "alt": "Niskie wały porośnięte trawą wyznaczają granice terenu na wzgórzu nad doliną."
+  },
+  "/uploads/places/orto-korgon/orto-korgon-2.webp": {
+    "caption": "Wał ziemny Orto-Korgonu",
+    "alt": "Płytki rów i ziemny wał biegną łukiem wokół odsłoniętego wierzchołka wzgórza."
+  },
+  "/uploads/places/orto-sai-bazaar/orto-sai-bazaar-1.webp": {
+    "caption": "Bazar Orto-Saj",
+    "alt": "Kupujący mijają stoiska wypełnione kapustą i innymi warzywami."
+  },
+  "/uploads/places/orto-sai-bazaar/orto-sai-bazaar-2.webp": {
+    "caption": "Stoisko z owocami na bazarze Orto-Saj",
+    "alt": "Sprzedawca kładzie pomarańcze na wadze obok sterty świeżych owoców."
+  },
+  "/uploads/places/sary-mogol-pass/sary-mogol-saddle.webp": {
+    "caption": "Siodło przełęczy Sary-Mogoł",
+    "alt": "Poszarpane skały otaczają wysoką przełęcz z widokiem na jeziora i odległe ośnieżone szczyty."
+  },
+  "/uploads/places/sary-mogol-pass/sary-mogol-scree.webp": {
+    "caption": "Rumowisko na przełęczy Sary-Mogoł",
+    "alt": "Wędrowcy wspinają się po stromym żwirowym stoku poniżej poszarpanego grzbietu."
+  },
+  "/uploads/places/sary-mogol-pass/sary-mogol-tarns.webp": {
+    "caption": "Górskie jeziora Sary-Mogołu",
+    "alt": "Niewielkie turkusowe jeziora wypełniają skalistą kotlinę u stóp gór ze smugami śniegu."
+  },
+  "/uploads/places/sary-mogol-village/sary-mogol-village.webp": {
+    "caption": "Wieś Sary-Mogoł",
+    "alt": "Pola i wiejskie domy ciągną się w stronę ośnieżonego pasma górskiego."
+  },
+  "/uploads/places/sary-mogol-village/tulpar-kol-yurts.webp": {
+    "caption": "Jurty nad jeziorem Tulpar-Köl",
+    "alt": "Białe jurty stoją na otwartym pastwisku nad jeziorem, w którym odbija się błękitne niebo."
+  },
+  "/uploads/places/sary-tash-village/sary-tash-junction.webp": {
+    "caption": "Skrzyżowanie w Sary-Taszu",
+    "alt": "Asfaltowe skrzyżowanie leży na otwartej równinie u podnóża ośnieżonych gór."
+  },
+  "/uploads/places/sary-tash-village/sary-tash-lane.webp": {
+    "caption": "Ulica w Sary-Taszu",
+    "alt": "Gruntowa droga mija niskie domy i wysoką topolę na tle szczytów skąpanych w różowym świetle."
+  },
+  "/uploads/places/sary-tash-village/sary-tash-village.webp": {
+    "caption": "Wieś Sary-Tasz",
+    "alt": "Zwierzęta gospodarskie pasą się obok wiejskich zabudowań. W oddali ciągnie się szerokie pasmo ośnieżonych szczytów."
+  },
+  "/uploads/places/semenovka-village/semenovka-village-1.webp": {
+    "caption": "Wieś Siemionowka",
+    "alt": "Spokojna asfaltowa droga mija wiejskie domy i wysokie topole u podnóża gór."
+  },
+  "/uploads/places/semenovka-village/semenovka-village-2.webp": {
+    "caption": "Ulica w Siemionowce",
+    "alt": "Ludzie idą gruntową drogą biegnącą obok ogrodzonego ogrodu i topoli."
+  },
+  "/uploads/places/sheker-village/sheker-village-1.webp": {
+    "caption": "Wieś Szeker",
+    "alt": "Dwie osoby idą nieutwardzoną uliczką obok białego wiejskiego domu."
+  },
+  "/uploads/places/sheker-village/sheker-village-2.webp": {
+    "caption": "Ogrody w Szekerze",
+    "alt": "Ludzie pracują wśród zielonych upraw przy rowie nawadniającym. Tuż obok stoi koń."
+  },
+  "/uploads/places/shorobashat-archaeological-site/shorobashat-early-settlement.webp": {
+    "caption": "Wczesna osada Szorobaszat",
+    "alt": "Ilustracja przedstawia dawną osadę nad rzeką otoczoną ziemnymi murami."
+  },
+  "/uploads/places/shorobashat-archaeological-site/shorobashat-earthworks.webp": {
+    "caption": "Wały ziemne Szorobaszatu",
+    "alt": "Z porośniętych trawą wałów i kopców widać krętą rzekę i odległe wzgórza."
+  },
+  "/uploads/places/shorobashat-archaeological-site/shorobashat-rampart.webp": {
+    "caption": "Wał Szorobaszatu",
+    "alt": "Odsłonięty ziemny nasyp góruje nad łąką i polami uprawnymi."
+  },
+  "/uploads/places/taldyk-pass/taldyk-pass-1.webp": {
+    "caption": "Przełęcz Tałdyk",
+    "alt": "Asfaltowa droga zygzakiem schodzi po złocistym zboczu w stronę doliny, za którą wznoszą się ośnieżone szczyty."
+  },
+  "/uploads/places/taldyk-pass/taldyk-pass-2.webp": {
+    "caption": "Zjazd z przełęczy Tałdyk",
+    "alt": "Asfaltowa droga zakręca na skalistym zboczu i opada w stronę szerokiej zielonej doliny."
+  },
+  "/uploads/places/tamga-village/tamga-village.webp": {
+    "caption": "Wieś Tamga",
+    "alt": "Obsadzona drzewami wiejska uliczka opada w stronę jeziora Issyk-Kul. Za jeziorem widać góry."
+  },
+  "/uploads/places/tepke-village/tepke-village-1.webp": {
+    "caption": "Wieś Tepke",
+    "alt": "Konie pasą się na pastwisku między wiejskimi domami a jeziorem."
+  },
+  "/uploads/places/tepke-village/tepke-village-2.webp": {
+    "caption": "Konie w Tepke",
+    "alt": "Ludzie stoją przy pasących się koniach obok drewnianej wiaty i wysokich topoli."
+  },
+  "/uploads/places/tokmok-town/tokmok-town-1.webp": {
+    "caption": "Miasto Tokmok",
+    "alt": "Piesi idą asfaltową ulicą pod drzewami, mijając ceglane fasady sklepów."
+  },
+  "/uploads/places/tokmok-town/tokmok-town-2.webp": {
+    "caption": "Widok na Tokmok",
+    "alt": "Ludzie siedzą w cieniu przy drodze obsadzonej drzewami, z której widać dachy miasta."
+  },
+  "/uploads/places/toktogul-town/toktogul-town-1.webp": {
+    "caption": "Miasto Toktoguł",
+    "alt": "Ludzie idą między domami pod topolami na tle dalekich górskich grzbietów."
+  },
+  "/uploads/places/toktogul-town/toktogul-town-2.webp": {
+    "caption": "Ulica w Toktogule",
+    "alt": "Dwie osoby siedzą przed sklepem przy zacienionej wiejskiej uliczce."
+  },
+  "/uploads/places/tosor-village/tosor-village-1.webp": {
+    "caption": "Wieś Tosor",
+    "alt": "Domy i rzędy drzew nad brzegiem błękitnego jeziora Issyk-Kul."
+  },
+  "/uploads/places/tosor-village/tosor-village-2.webp": {
+    "caption": "Zachód słońca koło Tosoru",
+    "alt": "Trzciny rosną przy piaszczystym brzegu jeziora. W oddali widać góry w ciepłym świetle zachodzącego słońca."
+  },
+  "/uploads/places/travelers-pass/travelers-pass-switchbacks.webp": {
+    "caption": "Podejście na Przełęcz Podróżników",
+    "alt": "Wędrowiec wspina się po stromym czerwonawym zboczu nad długą doliną."
+  },
+  "/uploads/places/travelers-pass/travelers-pass-tulpar-kol.webp": {
+    "caption": "Tulpar-Köl z Przełęczy Podróżników",
+    "alt": "Błękitne jezioro leży wśród zielonych pastwisk u stóp ośnieżonych szczytów Pamiru."
+  },
+  "/uploads/places/travelers-pass/travelers-pass-view.webp": {
+    "caption": "Widok z Przełęczy Podróżników",
+    "alt": "Wędrowcy trawersują skaliste zbocze, z którego widać szeroką dolinę i ośnieżone góry."
+  },
+  "/uploads/places/turnaluu-kol-lake/turnaluu-kol-lake-1.webp": {
+    "caption": "Jezioro Turnałuu-Köl",
+    "alt": "Turysta stoi nad czystym jeziorem otoczonym drzewami iglastymi i polnymi kwiatami."
+  },
+  "/uploads/places/turnaluu-kol-lake/turnaluu-kol-lake-2.webp": {
+    "caption": "Ścieżka nad Turnałuu-Kölem",
+    "alt": "Turyści idą ścieżką na zboczu wśród traw i pojedynczych drzew."
+  },
+  "/uploads/places/uzgen-town/uzgen-town-1.webp": {
+    "caption": "Miasto Uzgen",
+    "alt": "Minaret góruje nad dachami i ogrodami. Na pierwszym planie na zboczu widać zwiedzających."
+  },
+  "/uploads/places/uzgen-town/uzgen-town-2.webp": {
+    "caption": "Stoisko targowe w Uzgenie",
+    "alt": "Sprzedawca i kupujący rozmawiają obok otwartych worków z fasolą i ziarnem."
+  },
+  "/uploads/plov.jpg": {
+    "caption": "Kirgijski płow",
+    "alt": "Czerwona papryczka chili leży na ryżu z mięsem podanym na półmisku."
+  },
+  "/uploads/przhevalsky-museum.jpg": {
+    "caption": "Muzeum Przewalskiego",
+    "alt": "Wśród wysokich drzew stoi mały biały neoklasycystyczny budynek z kolumnami."
+  },
+  "/uploads/reviews/default-avatar-2020-37.jpg": {
+    "caption": "Zachód słońca nad wodą",
+    "alt": "Mała łódź przepływa po pomarańczowej wodzie między pogrążonymi w cieniu stokami gór."
+  },
+  "/uploads/reviews/default-avatar-2020-6.jpg": {
+    "caption": "Górskie grzbiety o zachodzie słońca",
+    "alt": "Pod pomarańczowym niebem kolejne grzbiety górskie nikną w oddali."
+  },
+  "/uploads/reviews/default-avatar.jpg": {
+    "caption": "Snowboarding",
+    "alt": "Snowboardzista unosi rękę podczas skrętu, wzbijając chmurę śniegu."
+  },
+  "/uploads/reviews/default.jpg": {
+    "caption": "Fale na piaszczystym brzegu",
+    "alt": "Małe fale docierają do piaszczystej plaży pod niebem pokrytym smugami chmur."
+  },
+  "/uploads/ruhordo.jpg": {
+    "caption": "Centrum kultury Ruch Ordo",
+    "alt": "Białe pawilony stoją wzdłuż brzegu błękitnego jeziora u podnóża gór oświetlonych słońcem."
+  },
+  "/uploads/saimaluu-tash.jpg": {
+    "caption": "Petroglify Sajmałuu-Taszu",
+    "alt": "Na płaskiej szarej skale wśród odłamków wyryto postacie."
+  },
+  "/uploads/sarkent-gorge.png": {
+    "caption": "Wąwóz Sarkent",
+    "alt": "Prostokątne pola zajmują dno doliny między stromymi, zalesionymi wzgórzami."
+  },
+  "/uploads/sary-chelek.jpg": {
+    "caption": "Jezioro Sary-Czelek",
+    "alt": "W górskim jeziorze odbijają się zalesione zbocza i odległy grzbiet."
+  },
+  "/uploads/sary-jaz.jpg": {
+    "caption": "Dolina Sary-Dżaz",
+    "alt": "Różowe światło zachodu pada na ośnieżone szczyty nad ciemną doliną rzeczną."
+  },
+  "/uploads/sary-moinok.jpg": {
+    "caption": "Sary-Mojnok",
+    "alt": "Stoki wokół jeziora przykrywa śnieg, a wzdłuż brzegu widać płaty lodu."
+  },
+  "/uploads/sary-too-mountains.jpg": {
+    "caption": "Góry Sary-Too",
+    "alt": "Czerwone, żółte i szare pasma przecinają szereg zerodowanych wzgórz."
+  },
+  "/uploads/shaar-waterfall.png": {
+    "caption": "Wodospad Szar",
+    "alt": "Wąski wodospad spada po szerokiej ścianie z szarej skały."
+  },
+  "/uploads/shah-fazil.jpg": {
+    "caption": "Mauzoleum Szach Fazil",
+    "alt": "Z góry widać mauzoleum z kopułą i zabudowania pośród drzew oraz suchych wzgórz."
+  },
+  "/uploads/shamshy-gorge.jpg": {
+    "caption": "Wąwóz Szamszy",
+    "alt": "Kamienisty strumień wije się przez łąkę obrzeżoną drzewami iglastymi."
+  },
+  "/uploads/shatyly-panorama.jpg": {
+    "caption": "Panorama z Szatyly",
+    "alt": "Z punktu widokowego na zboczu widać jasne grzbiety i błękitne wody jeziora Issyk-Kul."
+  },
+  "/uploads/sirota-yurt-camp-tents.jpg": {
+    "caption": "Namioty w obozie Sirota",
+    "alt": "Dwa namioty w jaskrawych kolorach stoją na kamienistym podłożu u stóp stromych górskich zboczy."
+  },
+  "/uploads/skazka-canyons.jpeg": {
+    "caption": "Kanion Skazka",
+    "alt": "Poszarpane czerwone iglice z piaskowca wznoszą się ponad krętymi grzbietami pod błękitnym niebem."
+  },
+  "/uploads/ski-20-2.jpg": {
+    "caption": "Plac Ała-Too",
+    "alt": "Przed białym budynkiem użyteczności publicznej rozciąga się szeroki, brukowany plac miejski."
+  },
+  "/uploads/sokuluk-gorge.jpg": {
+    "caption": "Wąwóz Sokułuk",
+    "alt": "Kamienisty strumień przepływa wąskim wąwozem pomiędzy trawiastymi stokami."
+  },
+  "/uploads/sokuluk-gorge1.jpg": {
+    "caption": "Jezioro w wąwozie Sokułuk",
+    "alt": "Niewielkie jezioro wypełnia kotlinę między stromymi zielonymi wzgórzami."
+  },
+  "/uploads/son-kol-lake.jpg": {
+    "caption": "Jurta nad Song-Köl",
+    "alt": "Pod ciemnoturkusowymi chmurami na otwartej łące stoi jurta."
+  },
+  "/uploads/son-kol-night.jpg": {
+    "caption": "Noc nad Song-Köl",
+    "alt": "Przez ściany białej jurty widocznej na tle nocnego nieba prześwituje światło."
+  },
+  "/uploads/son-kol.jpg": {
+    "caption": "Jezioro Song-Köl",
+    "alt": "W przejrzystej turkusowej wodzie widać skały tuż przy złocistym brzegu pozbawionym drzew."
+  },
+  "/uploads/son-kol1.jpg": {
+    "caption": "Obóz jurt nad Song-Köl",
+    "alt": "Białe jurty stoją na zielonej trawie pod błękitnym niebem z pojedynczymi chmurami."
+  },
+  "/uploads/son-kol2.jpg": {
+    "caption": "Stado nad Song-Köl",
+    "alt": "Stado przechodzi przez rozległe złociste pastwisko na tle odległych ośnieżonych szczytów."
+  },
+  "/uploads/son-kol3.jpg": {
+    "caption": "Konno nad Song-Köl",
+    "alt": "Dwoje jeźdźców podąża polną drogą przez szerokie zielone pastwisko."
+  },
+  "/uploads/son-kol4.jpg": {
+    "caption": "Jurty nad Song-Köl",
+    "alt": "Na zielonej trawie nad ciemnoniebieskim jeziorem stoją białe jurty."
+  },
+  "/uploads/sulaiman-too.jpg": {
+    "caption": "Góra Sulejmana",
+    "alt": "Skalisty grzbiet góry Sulejmana wznosi się nad drzewami i suchą trawą."
+  },
+  "/uploads/supara.jpg": {
+    "caption": "Jurty w Suparze",
+    "alt": "Rzędy białych jurt stoją na jaskrawozielonych stokach u stóp gór."
+  },
+  "/uploads/suusamyr-valley.jpg": {
+    "caption": "Dolina Suusamyr",
+    "alt": "Samotna jurta stoi nad szeroką zieloną doliną z widokiem na ośnieżone szczyty."
+  },
+  "/uploads/talas-river.jpg": {
+    "caption": "Rzeka Tałas",
+    "alt": "O zachodzie słońca płytka rzeka wije się przez zieloną równinę zalewową."
+  },
+  "/uploads/talas-town.jpg": {
+    "caption": "Miasto Tałas",
+    "alt": "Z góry widać urządzoną zieleń, drogi obsadzone drzewami i budynki z czerwonymi dachami."
+  },
+  "/uploads/tashrabat.jpg": {
+    "caption": "Karawanseraj Tasz Rabat",
+    "alt": "Kamienny karawanseraj stoi wśród żółtych traw na otwartym terenie między górskimi grzbietami."
+  },
+  "/uploads/taygan.jpg": {
+    "caption": "Tajgan",
+    "alt": "Długowłosy pies o ciemnych uszach siedzi na wysokogórskiej łące."
+  },
+  "/uploads/teshik-kol.jpeg": {
+    "caption": "Jezioro Teszik-Köl",
+    "alt": "Jasnoniebieska woda wypełnia górską kotlinę między trawiastymi i skalistymi zboczami."
+  },
+  "/uploads/teskey-torpok-pass.jpeg": {
+    "caption": "Przełęcz Teskej-Torpok",
+    "alt": "Droga prowadzi ciasnymi serpentynami w dół stromej, jałowej doliny."
+  },
+  "/uploads/toguz_korgool.jpg": {
+    "caption": "Toguz korgooł",
+    "alt": "Drewniana plansza z rzędami małych zagłębień leży na wzorzystym filcowym dywanie."
+  },
+  "/uploads/toktogul-reservoir.jpg": {
+    "caption": "Zbiornik Toktoguł",
+    "alt": "Rozległa błękitna tafla ciągnie się ku dalekim, suchym górom."
+  },
+  "/uploads/tomb-of-asaf-ibn-barkhiya.jpg": {
+    "caption": "Grobowiec Asafa ibn Barchii",
+    "alt": "Między drzewami o bujnym listowiu widać wysokie, łukowate wejście z cegły."
+  },
+  "/uploads/too-ashuu-pass.jpg": {
+    "caption": "Przełęcz Too-Aszuu",
+    "alt": "Z lotu ptaka widać ciasne zakręty górskiej drogi na przyprószonych śniegiem stokach."
+  },
+  "/uploads/torugart-pass.jpg": {
+    "caption": "Przełęcz Torugart",
+    "alt": "Asfaltowa droga przecina suchy płaskowyż w stronę poszarpanych szczytów."
+  },
+  "/uploads/tosh-bulak.jpg": {
+    "caption": "Wodospad Tosz-Bułak",
+    "alt": "Wąski wodospad spływa po szarej skale pokrytej smugami zielonego mchu."
+  },
+  "/uploads/tosor-pass.jpg": {
+    "caption": "Przełęcz Tosor",
+    "alt": "Zielone i czerwone stoki wznoszą się stromo nad krętą drogą w stronę ośnieżonych szczytów."
+  },
+  "/uploads/tours/33-parrots.jpg": {
+    "caption": "Serpentyny «33 papugi»",
+    "alt": "Droga gruntowa wije się ciasnymi zakrętami w dół stromego, suchego zbocza."
+  },
+  "/uploads/tours/Supara.jpg": {
+    "caption": "Jurty w Suparze",
+    "alt": "Rzędy jurt stoją na jaskrawozielonych zboczach na tle dalekich szczytów."
+  },
+  "/uploads/tours/ak-say-extended-tour.jpg": {
+    "caption": "Kaniony Ak-Saj",
+    "alt": "Głębokie żleby przecinają jasnobrązowe grzbiety kanionu. Na horyzoncie widać góry."
+  },
+  "/uploads/tours/ala-archa-national-park-a-day-hike-trip-1.jpg": {
+    "caption": "Piesza wycieczka w parku Ała Arcza",
+    "alt": "Kamieniste koryto strumienia biegnie zieloną doliną między zalesionymi zboczami."
+  },
+  "/uploads/tours/ala-archa-national-park-a-day-hike-trip-2.jpg": {
+    "caption": "Wodospad w Ała Arczy",
+    "alt": "Wąski wodospad spada w skalistej szczelinie otoczonej jaskrawą zielenią."
+  },
+  "/uploads/tours/ala-archa-national-park-a-day-hike-trip-3.jpg": {
+    "caption": "Drewniana tablica Ała Arcza",
+    "alt": "Przed drzewami o bujnym listowiu stoi rzeźbiona drewniana tablica z napisem „Ala-Archa”."
+  },
+  "/uploads/tours/ala-archa-national-park-a-day-hike-trip.jpg": {
+    "caption": "Schronisko w Ała Arczy",
+    "alt": "Z lotu ptaka widać schronisko z czerwonym dachem przy drodze i lesie iglastym."
+  },
+  "/uploads/tours/ala-too-square.jpg": {
+    "caption": "Plac Ała-Too",
+    "alt": "Osoba przechodzi przez plac przed długim budynkiem z rzędem łuków."
+  },
+  "/uploads/tours/bel-tam.jpg": {
+    "caption": "Obóz jurt Bel-Tam",
+    "alt": "Pawilon kryty strzechą osłania miejsce wypoczynku. W pobliżu stoją białe jurty."
+  },
+  "/uploads/tours/bishkek-car-rental.jpg": {
+    "caption": "Wynajem samochodu w Biszkeku",
+    "alt": "Szary SUV stoi na żwirze na tle gór."
+  },
+  "/uploads/tours/bishkek-city-tour.jpeg": {
+    "caption": "Zwiedzanie Biszkeku",
+    "alt": "Z góry widać otwarte place i budynki publiczne w centrum Biszkeku."
+  },
+  "/uploads/tours/board-extended-tour-north.jpeg": {
+    "caption": "Znak na północnej trasie",
+    "alt": "Na bezleśnej równinie stoi zniszczona przez wiatr i deszcz tablica. Po drugiej stronie równiny widać ośnieżone pogórze."
+  },
+  "/uploads/tours/camping-extended-tour.jpeg": {
+    "caption": "Namiot na łące",
+    "alt": "Na trawiastej polanie wśród drzew i czerwonych kwiatów stoi zielony namiot."
+  },
+  "/uploads/tours/chunkurchak-tour.jpg": {
+    "caption": "Wycieczka do Czunkurczaku",
+    "alt": "Promienie słońca padają na szeroką, zieloną dolinę pod ciemnym pasmem gór."
+  },
+  "/uploads/tours/chuy-region-highlights-tour.jpg": {
+    "caption": "Zimowa wycieczka po obwodzie czujskim",
+    "alt": "Osoba stojąca na skraju stromej, zaśnieżonej doliny podrzuca śnieg w powietrze."
+  },
+  "/uploads/tours/chuy-region-highlights-tour1.jpg": {
+    "caption": "Górski szlak w obwodzie czujskim",
+    "alt": "Grupa zbiera się na kamienistej ścieżce między stokami porośniętymi bujną zielenią."
+  },
+  "/uploads/tours/chuy-region-highlights-tour10.jpg": {
+    "caption": "Górski potok",
+    "alt": "Spieniona woda pędzi po kamieniach wzdłuż trawiastego brzegu."
+  },
+  "/uploads/tours/chuy-region-highlights-tour11.jpg": {
+    "caption": "Warta honorowa",
+    "alt": "Umundurowani strażnicy maszerują w szyku przez brukowany plac."
+  },
+  "/uploads/tours/chuy-region-highlights-tour12.jpg": {
+    "caption": "Oświetlony meczet nocą",
+    "alt": "Oświetlona kopuła i minarety meczetu odcinają się od ciemnoniebieskiego nieba."
+  },
+  "/uploads/tours/chuy-region-highlights-tour13.jpg": {
+    "caption": "Bukiet polnych kwiatów",
+    "alt": "Osoba w haftowanym stroju i niebieskiej chuście trzyma bukiet polnych kwiatów."
+  },
+  "/uploads/tours/chuy-region-highlights-tour2.jpg": {
+    "caption": "Kamienista dolina rzeczna",
+    "alt": "Chmury przesuwają się nad kamienistą doliną rzeczną między ciemnymi górskimi stokami."
+  },
+  "/uploads/tours/chuy-region-highlights-tour3.jpg": {
+    "caption": "Wieża Burana na tle gór",
+    "alt": "Wieża Burana wznosi się nad trawiastą równiną na tle ośnieżonych gór."
+  },
+  "/uploads/tours/chuy-region-highlights-tour4.jpg": {
+    "caption": "Pomnik konny",
+    "alt": "Pomnik konny stoi na wysokim kamiennym cokole obok zadaszonej platformy."
+  },
+  "/uploads/tours/chuy-region-highlights-tour5.jpg": {
+    "caption": "Topole nad rzeką",
+    "alt": "Wysokie topole rosną wzdłuż żwirowego koryta u podnóża gór spowitych chmurami."
+  },
+  "/uploads/tours/chuy-region-highlights-tour6.jpg": {
+    "caption": "Namioty przy lesie iglastym",
+    "alt": "Namioty stoją na słonecznej łące przy gęstym lesie iglastym."
+  },
+  "/uploads/tours/chuy-region-highlights-tour7.jpg": {
+    "caption": "Przejrzysty górski potok",
+    "alt": "Przejrzysta woda płynie po różnokolorowych kamieniach na dnie płytkiego koryta."
+  },
+  "/uploads/tours/chuy-region-highlights-tour8.jpg": {
+    "caption": "Pola w dolinie Czu",
+    "alt": "Rozległe pola ciągną się ku pasmu gór pod ciężkimi, szarymi chmurami."
+  },
+  "/uploads/tours/chuy-region-highlights-tour9.jpg": {
+    "caption": "Szczyt wieży Burana",
+    "alt": "Szczyt wieży Burana wznosi się ponad trawiastym terenem na tle zachmurzonego nieba."
+  },
+  "/uploads/tours/chuy-ysyk-kol-highlights-tour.jpeg": {
+    "caption": "Zbiornik Orto-Tokoj",
+    "alt": "Za suchymi, czerwonobrązowymi wzgórzami widać błękitne wody zbiornika Orto-Tokoj."
+  },
+  "/uploads/tours/chuy-ysyk-kol-highlights-tour1.jpg": {
+    "caption": "Stado u stóp ośnieżonych gór",
+    "alt": "Zwierzęta gospodarskie przechodzą przez złociste pastwisko u stóp ośnieżonego pasma górskiego."
+  },
+  "/uploads/tours/chuy-ysyk-kol-highlights-tour2.jpg": {
+    "caption": "Przejażdżka konna przez pastwisko",
+    "alt": "Dwoje jeźdźców jedzie gruntową drogą przez rozległe zielone pastwisko."
+  },
+  "/uploads/tours/chuy-ysyk-kol-highlights-tour3.jpg": {
+    "caption": "Jurty ponad Song-Kölem",
+    "alt": "Białe jurty stoją tu i ówdzie na zielonej trawie nad błękitną wodą jeziora Song-Köl."
+  },
+  "/uploads/tours/chuy-ysyk-kol-highlights-tour4.jpeg": {
+    "caption": "Czerwone warstwy kanionu",
+    "alt": "Czerwone klify o wyraźnych warstwach skalnych wznoszą się nad rumowiskiem i rzadką trawą."
+  },
+  "/uploads/tours/chuy-ysyk-kol-highlights-tour5.jpg": {
+    "caption": "Zielone grzbiety pod chmurami",
+    "alt": "Zielone grzbiety znikają w oddali pod niskimi chmurami."
+  },
+  "/uploads/tours/chuy-ysyk-kol-highlights-tour6.jpg": {
+    "caption": "Koń nad doliną",
+    "alt": "Koń pasie się przy drzewie, skąd rozciąga się widok na zieloną dolinę."
+  },
+  "/uploads/tours/chuy-ysyk-kol-highlights-tour7.jpeg": {
+    "caption": "Okrągły budynek wśród śniegu",
+    "alt": "Niewielki okrągły budynek stoi w śniegu przy zalesionym zboczu."
+  },
+  "/uploads/tours/chuy-ysyk-kol-highlights-tour8.jpg": {
+    "caption": "Wzgórza w drodze nad Issyk-kul",
+    "alt": "Pod jasnym błękitnym niebem ciągną się łagodne wzgórza i kępy drzew."
+  },
+  "/uploads/tours/chychkan-extended-tour.jpeg": {
+    "caption": "Rzeka w wąwozie Czyczkan",
+    "alt": "Spieniona woda pędzi po skałach w strumieniu, którego brzegi porastają krzewy i drzewa."
+  },
+  "/uploads/tours/horses-extended-tour-north.jpg": {
+    "caption": "Konie przed przejażdżką",
+    "alt": "Na słonecznym zboczu odwiedzający stoją obok grupy osiodłanych koni."
+  },
+  "/uploads/tours/hpp-extended-tour.jpeg": {
+    "caption": "Zapora elektrowni wodnej",
+    "alt": "Betonowa zapora przecina skalisty wąwóz nad turkusową wodą."
+  },
+  "/uploads/tours/icons8-forest-48.png": {
+    "caption": "",
+    "alt": "Mała ikona przedstawia zielone drzewa i żółte słońce nad pomarańczowym wzgórzem."
+  },
+  "/uploads/tours/ketmen-tobo-extended-tour.jpeg": {
+    "caption": "Ruiny w Ketmen-Töbö",
+    "alt": "Na kamienistym terenie za wysoką trawą widać ruiny ze zwietrzałego kamienia."
+  },
+  "/uploads/tours/kurmanjan-extended-tour.jpeg": {
+    "caption": "Pomnik Kurmandżan Datki",
+    "alt": "Na placu otoczonym drzewami stoi pomnik z portretem."
+  },
+  "/uploads/tours/kyrgyzstan-adventure-tour.jpg": {
+    "caption": "Górski szlak przez Kirgistan",
+    "alt": "Pod białymi chmurami łagodne zielone wzgórza ciągną się ku szczytom pokrytym smugami śniegu."
+  },
+  "/uploads/tours/kyrgyzstan-adventure-tour1.jpg": {
+    "caption": "Jurty przy zalesionym wzgórzu",
+    "alt": "Białe jurty stoją na trawiastej polanie u podnóża zalesionego wzgórza."
+  },
+  "/uploads/tours/kyrgyzstan-adventure-tour10.jpg": {
+    "caption": "Jezioro na tle gór",
+    "alt": "Błękitne jezioro ciągnie się w stronę pasma jasnych gór."
+  },
+  "/uploads/tours/kyrgyzstan-adventure-tour11.jpg": {
+    "caption": "Słoneczna polana w górach",
+    "alt": "Oświetlona słońcem trawa wypełnia zalesioną dolinę u stóp ośnieżonych szczytów."
+  },
+  "/uploads/tours/kyrgyzstan-adventure-tour12.jpg": {
+    "caption": "Pomarańczowe skały nad łąką",
+    "alt": "Jaskrawopomarańczowe formacje skalne wznoszą się w słońcu nad zielonymi stokami."
+  },
+  "/uploads/tours/kyrgyzstan-adventure-tour13.jpg": {
+    "caption": "Jurta pod czerwonym urwiskiem",
+    "alt": "Biała jurta stoi u podnóża wysokich urwisk z czerwonego piaskowca."
+  },
+  "/uploads/tours/kyrgyzstan-adventure-tour14.jpg": {
+    "caption": "Wyprawa po Kirgistanie",
+    "alt": "Kamienisty potok wije się przez łąkę u podnóża zaokrąglonych zielonych wzgórz."
+  },
+  "/uploads/tours/kyrgyzstan-adventure-tour15.jpg": {
+    "caption": "Wyprawa po Kirgistanie",
+    "alt": "Czerwone grzbiety obramowują widok na błękitną taflę jeziora i odległe ośnieżone góry."
+  },
+  "/uploads/tours/kyrgyzstan-adventure-tour16.jpg": {
+    "caption": "Wyprawa po Kirgistanie",
+    "alt": "Głaz z wyrytymi znakami leży wśród rozrzuconych kamieni na suchej równinie."
+  },
+  "/uploads/tours/kyrgyzstan-adventure-tour17.jpg": {
+    "caption": "Wyprawa po Kirgistanie",
+    "alt": "Poszarpane pomarańczowe iglice wznoszą się nad zaroślami w zerodowanym kanionie."
+  },
+  "/uploads/tours/kyrgyzstan-adventure-tour18.jpg": {
+    "caption": "Wyprawa po Kirgistanie",
+    "alt": "Zalesione grzbiety nikną we mgle pod szarym niebem."
+  },
+  "/uploads/tours/kyrgyzstan-adventure-tour19.jpg": {
+    "caption": "Wyprawa po Kirgistanie",
+    "alt": "Z trawiastego zbocza usianego kamieniami widać dolinę o stromych zboczach porośniętych drzewami iglastymi."
+  },
+  "/uploads/tours/kyrgyzstan-adventure-tour2.jpg": {
+    "caption": "Wyprawa po Kirgistanie",
+    "alt": "Drewniane wieże kościoła wieńczą zielone dachy ze złotymi krzyżami."
+  },
+  "/uploads/tours/kyrgyzstan-adventure-tour20.jpg": {
+    "caption": "Wyprawa po Kirgistanie",
+    "alt": "Biała żaglówka płynie po ciemnoniebieskiej wodzie na tle ośnieżonych gór."
+  },
+  "/uploads/tours/kyrgyzstan-adventure-tour21.jpg": {
+    "caption": "Wyprawa po Kirgistanie",
+    "alt": "Turkusowe jezioro leży między skalistymi brzegami a stokami pokrytymi śniegiem."
+  },
+  "/uploads/tours/kyrgyzstan-adventure-tour22.jpg": {
+    "caption": "Wyprawa po Kirgistanie",
+    "alt": "Wąska dolina leży między nasłonecznionym trawiastym zboczem a stokiem porośniętym wiecznie zielonymi drzewami."
+  },
+  "/uploads/tours/kyrgyzstan-adventure-tour23.jpg": {
+    "caption": "Wyprawa po Kirgistanie",
+    "alt": "Za ciemnym jeziorem i wzgórzami skrytymi w chmurach na otwartej łące stoją małe białe jurty."
+  },
+  "/uploads/tours/kyrgyzstan-adventure-tour24.jpg": {
+    "caption": "Wyprawa po Kirgistanie",
+    "alt": "Drobne fale marszczą błękitną taflę wody u stóp pasma ośnieżonych gór."
+  },
+  "/uploads/tours/kyrgyzstan-adventure-tour25.jpg": {
+    "caption": "Wyprawa po Kirgistanie",
+    "alt": "Konie pasą się na łące, a w oddali nad jeziorem stoi rząd jurt."
+  },
+  "/uploads/tours/kyrgyzstan-adventure-tour3.jpg": {
+    "caption": "Wyprawa po Kirgistanie",
+    "alt": "Na pierwszym planie stoi figura wyrzeźbiona w kamieniu. Dalej na otwartym polu widać inne kamienne znaczniki."
+  },
+  "/uploads/tours/kyrgyzstan-adventure-tour4.jpg": {
+    "caption": "Wyprawa po Kirgistanie",
+    "alt": "Poszarpane góry odbijają się w przejrzystej zielonej wodzie przy skalistym brzegu."
+  },
+  "/uploads/tours/kyrgyzstan-adventure-tour5.jpg": {
+    "caption": "Wyprawa po Kirgistanie",
+    "alt": "Dwa strome czerwone urwiska wznoszą się nad zielenią przy drodze."
+  },
+  "/uploads/tours/kyrgyzstan-adventure-tour6.jpg": {
+    "caption": "Wyprawa po Kirgistanie",
+    "alt": "Głęboka, zalesiona dolina zwęża się między stromymi zboczami."
+  },
+  "/uploads/tours/kyrgyzstan-adventure-tour7.jpg": {
+    "caption": "Wyprawa po Kirgistanie",
+    "alt": "Łąka pełna żółtych kwiatów sięga brzegu jeziora u stóp odległych szczytów."
+  },
+  "/uploads/tours/kyrgyzstan-adventure-tour8.jpg": {
+    "caption": "Wyprawa po Kirgistanie",
+    "alt": "Słońce oświetla złociste, zerodowane grzbiety pod ciemnymi chmurami."
+  },
+  "/uploads/tours/kyrgyzstan-adventure-tour9.jpg": {
+    "caption": "Wyprawa po Kirgistanie",
+    "alt": "Kręty potok płynie przez skalistą kotlinę do turkusowego jeziora."
+  },
+  "/uploads/tours/lenin-peak-extended-tour.jpg": {
+    "caption": "Wyprawa pod Pik Lenina",
+    "alt": "Wędrowiec stoi na trawiastym grzbiecie na tle rozległego ośnieżonego szczytu."
+  },
+  "/uploads/tours/manas-airport-transfer.jpg": {
+    "caption": "Transfer z lotniska Manas",
+    "alt": "Ciemny samochód stoi nocą na mokrej nawierzchni, w której odbijają się światła lotniska."
+  },
+  "/uploads/tours/mural-bishkek.jpg": {
+    "caption": "Mural w Biszkeku",
+    "alt": "Duży czarno-biały portret pokrywa elewację budynku i okna."
+  },
+  "/uploads/tours/oak-park-tour.jpg": {
+    "caption": "Spacer po Parku Dębowym",
+    "alt": "Ludzie idą brukowaną aleją parkową pod wysokimi drzewami o żółtych liściach."
+  },
+  "/uploads/tours/ozgon-extended-tour.jpeg": {
+    "caption": "Wycieczka do Uzgenu",
+    "alt": "Rusztowanie otacza zdobiony ceglany budynek z dwiema wnękami zwieńczonymi łukami."
+  },
+  "/uploads/tours/ozgon-tower-extended-tour.jpeg": {
+    "caption": "Minaret w Uzgenie",
+    "alt": "Ceglany minaret góruje nad trawnikiem i drzewami kompleksu w Uzgenie."
+  },
+  "/uploads/tours/peak-extended-tour.jpg": {
+    "caption": "Wyprawa w góry",
+    "alt": "Trzy jurty stoją na otwartym pastwisku u stóp rozległego ośnieżonego zbocza."
+  },
+  "/uploads/tours/sary-chelek-2-extended-tour.jpg": {
+    "caption": "Nad Sary-Czelekiem",
+    "alt": "Ze skalistego zbocza widać zalesione doliny i odległe błękitne grzbiety."
+  },
+  "/uploads/tours/sary-chelek-3-extended-tour.jpg": {
+    "caption": "Sary-Czelek z brzegu",
+    "alt": "Błękitne jezioro wypełnia wąską kotlinę między zboczami porośniętymi sosnami a skalistymi szczytami."
+  },
+  "/uploads/tours/sary-chelek-extended-tour.jpeg": {
+    "caption": "Wycieczka nad Sary-Czelek",
+    "alt": "Dziób pontonu jest skierowany ku zalesionym brzegom po drugiej stronie jeziora."
+  },
+  "/uploads/tours/sary-chelek-view-extended-tour.jpg": {
+    "caption": "Widok na jeziora Sary-Czelek",
+    "alt": "Łańcuch błękitnych jezior wije się wśród zielonych lasów u stóp wysokich grzbietów."
+  },
+  "/uploads/tours/son-kol-winter-extended-tour-north.jpg": {
+    "caption": "Son-Kol zimą",
+    "alt": "Lód pokrywa znaczną część jeziora. Widać trawiasty brzeg i odległe ośnieżone stoki."
+  },
+  "/uploads/tours/song-kul-horse-riding-tour/01-song-kul-horse-trek.webp": {
+    "caption": "Konno nad Son-Kol",
+    "alt": "Dwoje jeźdźców zjeżdża trawiastym zboczem ku jezioru Son-Kol pod różowo-złotym niebem."
+  },
+  "/uploads/tours/song-kul-horse-riding-tour/02-lake-at-dawn.webp": {
+    "caption": "Świt nad Son-Kol",
+    "alt": "Wschodzące słońce odbija się w jeziorze, a na pierwszym planie widać trawiasty brzeg."
+  },
+  "/uploads/tours/song-kul-horse-riding-tour/03-kyzart-guide.webp": {
+    "caption": "Przygotowanie koni w Kyzarcie",
+    "alt": "Przewodnik poprawia uprząż brązowego konia obok wiejskiego budynku."
+  },
+  "/uploads/tours/song-kul-horse-riding-tour/04-kilemche-trail.webp": {
+    "caption": "Szlakiem przez Kilemcze",
+    "alt": "Między uszami konia widać wąską ścieżkę biegnącą wzdłuż potoku w zielonej górskiej dolinie."
+  },
+  "/uploads/tours/song-kul-horse-riding-tour/05-kilemche-yurt.webp": {
+    "caption": "Jurta w dolinie Kilemcze",
+    "alt": "Nad kamienistym potokiem stoi jurta, a nieopodal pasie się koń."
+  },
+  "/uploads/tours/song-kul-horse-riding-tour/06-riding-to-pass.webp": {
+    "caption": "Podjazd ku przełęczy",
+    "alt": "Jeźdźcy wspinają się po stromym trawiastym zboczu pod górami, na których widać smugi śniegu."
+  },
+  "/uploads/tours/song-kul-horse-riding-tour/07-song-kul-view.webp": {
+    "caption": "Pierwszy widok na Son-Kol z przełęczy",
+    "alt": "Między trawiastymi zboczami usianymi fioletowymi kwiatami ukazuje się błękitne jezioro."
+  },
+  "/uploads/tours/song-kul-horse-riding-tour/08-yurt-interior.webp": {
+    "caption": "Wnętrze jurty nad Son-Kol",
+    "alt": "Czerwone żerdzie dachowe zbiegają się przy otwartym zwieńczeniu. Pod nimi widać wzorzyste dywany i siedziska z poduszkami."
+  },
+  "/uploads/tours/song-kul-horse-riding-tour/09-lakeside-horse.webp": {
+    "caption": "Postój nad brzegiem Son-Kol",
+    "alt": "Nad samą wodą stoi człowiek obok osiodłanego konia."
+  },
+  "/uploads/tours/song-kul-horse-riding-tour/10-kyzart-descent.webp": {
+    "caption": "Zjazd do Kyzartu",
+    "alt": "Dwoje jeźdźców podąża ścieżką w dół do wioski w szerokiej dolinie."
+  },
+  "/uploads/tours/song-kul-horse-riding-tour/11-horse-portrait.webp": {
+    "caption": "Koń w Kyzarcie",
+    "alt": "Brązowy koń w ogłowiu stoi przy drewnianym płocie na tle gór."
+  },
+  "/uploads/tours/south-park.jpg": {
+    "caption": "Park Południowy",
+    "alt": "Między belkami widać od dołu okrągłą drewnianą kratownicę dachu."
+  },
+  "/uploads/tours/sulaiman-too-extended-tour.jpeg": {
+    "caption": "Wycieczka na Sulejman-Too",
+    "alt": "Ze zbocza rozciąga się widok na Osz pod zamglonym niebem."
+  },
+  "/uploads/tours/supara-tour.jpg": {
+    "caption": "Wycieczka do Supary",
+    "alt": "Rząd białych jurt stoi na trawiastym zboczu nad zalesioną doliną."
+  },
+  "/uploads/tours/suusamyr-extended-tour.jpg": {
+    "caption": "Wycieczka do doliny Suusamyr",
+    "alt": "Duża biała jurta stoi na otwartej łące pod wysokimi chmurami."
+  },
+  "/uploads/tours/suusamyr-night-extended-tour.jpg": {
+    "caption": "Noc w dolinie Suusamyr",
+    "alt": "Oświetlone jurty stoją na ciemnej łące pod granatowym niebem."
+  },
+  "/uploads/tours/suusamyr2-extended-tour.jpg": {
+    "caption": "Obozowisko w dolinie Suusamyr",
+    "alt": "Czerwona konstrukcja i metalowa rama stoją na nasłonecznionym zielonym zboczu."
+  },
+  "/uploads/tours/toktogul-day-extended-tour.jpeg": {
+    "caption": "Wycieczka do Toktogułu",
+    "alt": "Jasna betonowa konstrukcja przecina suchą, skalistą dolinę."
+  },
+  "/uploads/tours/toktogul-extended-tour.jpg": {
+    "caption": "Wyprawa do Toktogułu",
+    "alt": "Turkusowa woda wije się przez stromy skalisty wąwóz obok wąskiej drogi."
+  },
+  "/uploads/tours/ysyk-kol-extended-tour-north.jpg": {
+    "caption": "Północny brzeg Issyk-kulu",
+    "alt": "Drobne fale obmywają brzeg szerokiej piaszczystej plaży nad spokojną błękitną wodą."
+  },
+  "/uploads/tours/yurt-extended-tour-north.jpg": {
+    "caption": "Jurty na północnym szlaku",
+    "alt": "Trzy białe jurty stoją na otwartej łące na tle odległych ośnieżonych gór."
+  },
+  "/uploads/tulpar-kol.jpeg": {
+    "caption": "Tulpar-Kol",
+    "alt": "Ośnieżone szczyty i zielone zbocza odbijają się w spokojnej tafli jeziora."
+  },
+  "/uploads/tunduk.jpg": {
+    "caption": "Tunduk",
+    "alt": "Jaskrawe frędzle zwisają pod okrągłym zwieńczeniem dachu jurty."
+  },
+  "/uploads/tuz-kol.jpg": {
+    "caption": "Tuz-Kol",
+    "alt": "Okrągłe błękitne jezioro leży w płytkiej trawiastej kotlinie pod pasmami chmur."
+  },
+  "/uploads/victory-peak.jpg": {
+    "caption": "Pik Zwycięstwa",
+    "alt": "Ośnieżone góry wznoszą się za rozległym obszarem pokrytym szarymi skałami i lodem."
+  },
+  "/uploads/victory-square.jpg": {
+    "caption": "Pomnik na Placu Zwycięstwa",
+    "alt": "Kamienne łuki zbiegają się nad otwartym placem pamięci."
+  },
+  "/uploads/waterfall-son-kol.jpeg": {
+    "caption": "Wodospad nad Son-Kol",
+    "alt": "Woda tryska z wąskiej szczeliny w brązowej skalnej ścianie."
+  },
+  "/uploads/ysyk-ata-gorge.jpg": {
+    "caption": "Wąwóz Ysyk-Ata",
+    "alt": "Potok wije się dnem suchej doliny w stronę poszarpanych, ośnieżonych szczytów."
+  },
+  "/uploads/ysyk-ata.jpg": {
+    "caption": "Ysyk-Ata",
+    "alt": "Pokryte cienką warstwą śniegu koryto potoku biegnie między skalistymi zboczami u stóp pasma górskiego."
+  },
+  "/uploads/ysyk-ata_DbXC3oh.jpg": {
+    "caption": "Śnieg w dolinie Ysyk-Ata",
+    "alt": "W szerokiej, skalistej dolinie górskiej miejscami zalega śnieg."
+  }
+}

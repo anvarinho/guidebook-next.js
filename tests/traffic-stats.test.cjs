@@ -77,7 +77,7 @@ test('real visitors, reads, WhatsApp and web vitals come from the beacons', asyn
   assert.equal(d.reads, 1);
   assert.equal(d.wa_clicks, 1);
   assert.equal(d.wa_visitors, 1);
-  assert.equal(d.beacons, 7);
+  assert.equal(d.beacons, 6);
   assert.deepEqual({ ...db.prepare("SELECT views, reads, wa_clicks FROM pages WHERE page = '/en/tours/x'").get() }, { views: 2, reads: 1, wa_clicks: 1 });
   assert.equal(db.prepare("SELECT views FROM breakdown WHERE dim = 'device' AND key = 'm'").get().views, 2);
   assert.equal(db.prepare("SELECT clicks, visitors FROM events WHERE event = 'wa'").get().visitors, 1);
@@ -199,6 +199,7 @@ test('traffic classes, engagement, errors, rejected beacons and coverage are sto
     beacon(day, 9, 'B', 'v', { fetch_site: 'cross-site' }),                                   // browser, but not same-origin: uncertain
     beacon(day, 9, 'C', 'v', { ...human, traffic_class: 'claimed_crawler' }),                  // bot
     beacon(day, 9, 'D', 'v', { ...human, status: 429 }),
+    beacon(day, 9, 'F', 'v', { ...human, traffic_class: 'claimed_crawler', status: 429 }),
     beacon(day, 9, 'E', 'v', { ...human, status: 403 }), beacon(day, 9, 'E', 'v', { ...human, status: 405, method: 'GET' }),
   ];
   const db = await build(lines);
@@ -213,6 +214,7 @@ test('traffic classes, engagement, errors, rejected beacons and coverage are sto
   assert.equal(d.visitors_confirmed, 1);
   assert.equal(db.prepare('SELECT confirmed_pct FROM v_overview WHERE date = ?').get(day).confirmed_pct, 100);
   assert.equal(d.beacons_limited, 1);
+  assert.equal(d.beacons, 8);
   assert.equal(d.beacons_rejected, 2);
   assert.equal(d.ttfb_p75, 300);
   assert.equal(d.view_coverage, 0.25);                                                        // 1 view for 4 browser page loads

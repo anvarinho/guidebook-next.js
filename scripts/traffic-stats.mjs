@@ -128,7 +128,7 @@ const DAYS_V3 = {
   engaged_views: 'INTEGER',     // views with 10 s visible or a real interaction
   engaged_visitors: 'INTEGER',
   js_errors: 'INTEGER',         // views that reported a script error
-  beacons_limited: 'INTEGER',   // /rum answered 429
+  beacons_limited: 'INTEGER',   // /rum answered 429, excluding claimed crawlers
   beacons_rejected: 'INTEGER',  // /rum answered another 4xx (wrong method, origin or size)
   beacons_repeated: 'INTEGER',  // repeats of one beacon (retries) that were ignored
   view_coverage: 'REAL',        // likely-human views / browser page loads: how much the beacon sees
@@ -238,7 +238,7 @@ export function addLine(days, line) {
   else if (s >= 400) day.clientErrors++;
   else if (s >= 200 && s < 300 || s === 304) day.ok++;
   const kind = kindOf(r.method, r.uri);
-  if (kind === 'pages') { if (s === 200 && r.method === 'GET') day.pages++; } else day[kind]++;
+  if (kind === 'pages') { if (s === 200 && r.method === 'GET') day.pages++; } else if (kind !== 'beacons' || !crawler) day[kind]++;
   if (!r.json) return;
   if (r.country) count(day.countries, r.country);
   if ('internal' in r.json) {
@@ -254,6 +254,7 @@ export function addLine(days, line) {
   if (s === 429) client.limited++;
   if (kind === 'beacons') {
     day.beaconRows.push(r.json);
+    if (crawler) return;
     if (s === 429) day.beaconLimited++;
     else if (s >= 400 && s < 500) day.beaconRejected++;
     // A retried beacon is in the log twice; it counts once.

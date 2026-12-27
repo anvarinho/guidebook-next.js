@@ -1,0 +1,1938 @@
+{
+  "/uploads/12fireplaces.jpg": {
+    "caption": "Drvene kućice uz rijeku",
+    "alt": "Drvene kućice nižu se uz tirkiznu rijeku u podnožju šumovitog brda."
+  },
+  "/uploads/2023-07-22T09:05:46.537Zblurred.jpg": {
+    "caption": "",
+    "alt": ""
+  },
+  "/uploads/Kara-Suu.jpg": {
+    "caption": "Kara Suu",
+    "alt": "Tirkizne vode jezera Kara Suu zaobilaze šumovitu padinu."
+  },
+  "/uploads/Lenin-peak.jpg": {
+    "caption": "Lenjinov vrh",
+    "alt": "Snijeg i led prekrivaju široke padine Lenjinovog vrha iznad stjenovitog grebena."
+  },
+  "/uploads/Pyramidalniy-Peak.jpeg": {
+    "caption": "Vrh Pyramidalniy",
+    "alt": "Oštar, snijegom prekriven vrh Pyramidalniy ocrtava se na vedrom plavom nebu."
+  },
+  "/uploads/Radiation.jpg": {
+    "caption": "Zračenje",
+    "alt": "Trouglasti znak upozorenja na opasnost od zračenja u prostranoj dolini."
+  },
+  "/uploads/Rutsek-Hut-at-Ala-Archa.jpg": {
+    "caption": "Planinarska kućica Rutsek u Ala-Archi",
+    "alt": "Tanak sloj snijega prekriva tlo oko drvene kućice u podnožju planinskih vrhova."
+  },
+  "/uploads/Salkyn-Tor-national-park.png": {
+    "caption": "Nacionalni park Salkyn Tor",
+    "alt": "Potok vijuga kroz bujnu zelenu dolinu u Nacionalnom parku Salkyn Tor."
+  },
+  "/uploads/abshyr-ata-waterfall.jpg": {
+    "caption": "Vodopad Abshyr-Ata",
+    "alt": "Vodopad Abshyr-Ata obrušava se niz liticu u klisuru obraslu mahovinom."
+  },
+  "/uploads/abshyr-say-valley.jpg": {
+    "caption": "Dolina Abshyr Say",
+    "alt": "Potok vijuga kroz zelenu dolinu između strmih planinskih padina."
+  },
+  "/uploads/ai-kol-lake.jpeg": {
+    "caption": "Jezero Ai Kol",
+    "alt": "Tirkizna voda jezera Ai Kol i mjestimično zasniježeni vrhovi iznad njega."
+  },
+  "/uploads/ak-say-canyons.jpg": {
+    "caption": "Kanjoni Ak Say",
+    "alt": "Duboke jaruge presijecaju suhi krajolik sa svijetlosmeđim grebenima."
+  },
+  "/uploads/ak-say-glacier.jpg": {
+    "caption": "Glečer Ak Say",
+    "alt": "Snijeg ispunjava usku kotlinu između nazubljenih tamnih stijena."
+  },
+  "/uploads/ak-say-valley.jpg": {
+    "caption": "Dolina Ak Say",
+    "alt": "Na travi ispod zasniježenog grebena smjenjuju se osunčani dijelovi i sjene."
+  },
+  "/uploads/ak-say-waterfall.jpg": {
+    "caption": "Vodopad Ak Say",
+    "alt": "Uski vodopad obrušava se kroz pukotinu u litici."
+  },
+  "/uploads/ak-say-waterfall1.jpg": {
+    "caption": "Vodopad Ak Say",
+    "alt": "Vodopad se obrušava niz stjenovitu liticu iznad zelenog grmlja."
+  },
+  "/uploads/ak-suu-hot-spring.jpg": {
+    "caption": "Termalni izvor Ak Suu",
+    "alt": "Bazen obložen kamenom nalazi se pored zgrade i cvjetne gredice."
+  },
+  "/uploads/ala-archa.jpg": {
+    "caption": "Planine Ala-Arche",
+    "alt": "Bijele pruge snijega protežu se niz strme planinske padine iznad tamnog pojasa četinarske šume."
+  },
+  "/uploads/ala-bel-pass.jpg": {
+    "caption": "Prevoj Ala Bel",
+    "alt": "Snijeg prekriva nazubljeni greben iznad kojeg se protežu tanki pramenovi oblaka."
+  },
+  "/uploads/alabai.jpg": {
+    "caption": "Alabaj na snijegu",
+    "alt": "Veliki bijeli pas hoda po snijegu uzdignutog repa."
+  },
+  "/uploads/alakul.jpg": {
+    "caption": "Jezero Ala-Kul",
+    "alt": "Jezero izrazito tirkizne boje sa stjenovitom obalom leži pod vrhovima prošaranim snijegom."
+  },
+  "/uploads/alamedin-gorge.jpg": {
+    "caption": "Klisura Alamedin",
+    "alt": "Šumovite padine okružuju bujnu livadu i rijeku svijetle boje."
+  },
+  "/uploads/alamedin_waterfall.jpg": {
+    "caption": "Vodopad Alamedin",
+    "alt": "Voda se slijeva preko hrapave sive stijene u plitak potok."
+  },
+  "/uploads/alamudun-waterfall.jpg": {
+    "caption": "Vodopad Alamudun",
+    "alt": "Uski vodopad pada u vir između stijena obraslih mahovinom."
+  },
+  "/uploads/alay-valley.jpg": {
+    "caption": "Dolina Alay",
+    "alt": "Rijeka vijuga kroz široku dolinu u podnožju strmih planina."
+  },
+  "/uploads/altyn-arashan-valley.jpg": {
+    "caption": "Dolina Altyn Arashan",
+    "alt": "Potok teče kroz zelenu dolinu između šumovitih i stjenovitih padina."
+  },
+  "/uploads/arpa-valley.jpg": {
+    "caption": "Dolina Arpa",
+    "alt": "Širokom ravnicom prostiru se travnjaci zelene i hrđastosmeđe boje."
+  },
+  "/uploads/arslanbap-village.jpg": {
+    "caption": "Selo Arslanbap",
+    "alt": "Krovovi seoskih kuća proviruju kroz krošnje drveća u podnožju planina."
+  },
+  "/uploads/arslanbap-waterfall.jpg": {
+    "caption": "Vodopad Arslanbap",
+    "alt": "Širok mlaz vode lepezasto se širi niz smeđu stijenu."
+  },
+  "/uploads/articles/ak-suu-traverse-ten-day-trek/ala-kul-pass.webp": {
+    "caption": "Prevoj Ala Kul",
+    "alt": "Planinari s visine gledaju na izduženo tirkizno jezero okruženo golim grebenima prošaranim snijegom."
+  },
+  "/uploads/articles/ak-suu-traverse-ten-day-trek/altyn-arashan.webp": {
+    "caption": "Altyn Arashan",
+    "alt": "Potok vijuga između travnatih obala i četinara u podnožju zasniježenih vrhova."
+  },
+  "/uploads/articles/ak-suu-traverse-ten-day-trek/boz-uchuk.webp": {
+    "caption": "Boz Uchuk",
+    "alt": "Oblaci i planinske padine ogledaju se u malom jezeru uz čiju obalu leže stijene i raste ljubičasto cvijeće."
+  },
+  "/uploads/articles/ak-suu-traverse-ten-day-trek/jyrgalan.webp": {
+    "caption": "Jyrgalan",
+    "alt": "Dvoje planinara hoda travnatom stazom uz potok u širokoj dolini."
+  },
+  "/uploads/articles/ak-suu-traverse-ten-day-trek/kok-jaiyk.webp": {
+    "caption": "Kok Jaiyk",
+    "alt": "Na livadi uz vijugavi potok stoji jurta, a oko nje pasu životinje."
+  },
+  "/uploads/articles/getting-around-kyrgyzstan/bishkek-marshrutka-shared-taxi.webp": {
+    "caption": "Maršrutka u Biškeku – zajednički taksi",
+    "alt": "Bijeli minibusi poredani su na asfaltiranom parkiralištu. Uz ulicu raste drveće, a u daljini se vide planine."
+  },
+  "/uploads/articles/getting-around-kyrgyzstan/kyrgyzstan-mountain-road.webp": {
+    "caption": "Planinska cesta u Kirgistanu",
+    "alt": "Vozila prolaze kroz zavoj na planinskoj magistrali ispod vrhova prošaranih snijegom."
+  },
+  "/uploads/articles/getting-around-kyrgyzstan/toktogul-reservoir-road.webp": {
+    "caption": "Cesta uz akumulacijsko jezero Toktogul",
+    "alt": "Asfaltirana cesta vijuga uz tirkizno akumulacijsko jezero pod suhim, kamenitim padinama."
+  },
+  "/uploads/articles/how-many-days-in-kyrgyzstan/ala-kul-lake.webp": {
+    "caption": "Jezero Ala Kul",
+    "alt": "Tirkizno jezero prostire se ispod strmog stjenovitog grebena i nazubljenih planinskih vrhova."
+  },
+  "/uploads/articles/how-many-days-in-kyrgyzstan/altyn-arashan-valley.webp": {
+    "caption": "Dolina Altyn Arashan",
+    "alt": "Dvoje planinara hoda stazom na padini iznad kamenitog korita potoka i šumovite doline."
+  },
+  "/uploads/articles/how-many-days-in-kyrgyzstan/kilemche-yurt-camp.webp": {
+    "caption": "Kamp s jurtama u Kilemcheu",
+    "alt": "Jurta od filca stoji uz potok u planinskoj dolini pod narandžastim nebom."
+  },
+  "/uploads/articles/how-many-days-in-kyrgyzstan/song-kul-horse-trek.webp": {
+    "caption": "Jahanje do jezera Song Kul",
+    "alt": "Dvoje jahača spušta se travnatom stazom prema jezeru."
+  },
+  "/uploads/articles/is-kyrgyzstan-safe-for-tourists/bishkek-bazaar.webp": {
+    "caption": "Bazar u Biškeku",
+    "alt": "Kupac i prodavač razgovaraju preko tezgi prepunih sušenog voća i orašastih plodova."
+  },
+  "/uploads/articles/is-kyrgyzstan-safe-for-tourists/issyk-kul-shore.webp": {
+    "caption": "Obala jezera Issyk Kul",
+    "alt": "Osoba s ruksakom na leđima sjedi na šljunkovitoj obali i gleda prema drugoj strani jezera."
+  },
+  "/uploads/articles/kyrgyz-ak-kalpak/ak-kalpak-portrait.webp": {
+    "caption": "Portret s ak kalpakom",
+    "alt": "Muškarac na ulici s drvoredom nosi visoku bijelu kapu od filca ukrašenu crnim vezom."
+  },
+  "/uploads/articles/kyrgyz-ak-kalpak/ak-kalpak-stitching.webp": {
+    "caption": "Šivanje ak kalpaka",
+    "alt": "Majstor koji izrađuje jurte šije bijeli filc pored gotove kape ukrašene vezom."
+  },
+  "/uploads/articles/sary-chelek-hiking-from-arkyt/arkyt-road.webp": {
+    "caption": "Cesta za Arkyt",
+    "alt": "Makadamska cesta vijuga kroz zelenu dolinu pod granama drveća koje se nadvijaju nad cestom."
+  },
+  "/uploads/articles/sary-chelek-hiking-from-arkyt/iri-kol-shore.webp": {
+    "caption": "Obala jezera Iri Kol",
+    "alt": "Trska i stijene na obali uokviruju mirno jezero pod šumovitim padinama."
+  },
+  "/uploads/articles/sary-chelek-hiking-from-arkyt/sary-chelek-cover.webp": {
+    "caption": "Naslovna fotografija jezera Sary Chelek",
+    "alt": "Plavo jezero pruža se između šumovitih planina prema dalekim snježnim vrhovima."
+  },
+  "/uploads/articles/sary-chelek-hiking-from-arkyt/southern-lakes-trail.webp": {
+    "caption": "Staza do južnih jezera",
+    "alt": "Planinari hodaju uskom stazom duž padine, a kroz drveće se vidi jezero."
+  },
+  "/uploads/articles/sary-chelek-hiking-from-arkyt/walnut-forest.webp": {
+    "caption": "Orahova šuma",
+    "alt": "Zeleni orasi vise u grozdu među sjajnim listovima."
+  },
+  "/uploads/articles/shyrdak-kyrgyz-felt-rugs/shyrdak-atbashy.webp": {
+    "caption": "Širdak Atbashy",
+    "alt": "U jurti leži crveni tepih s tamnim geometrijskim uzorkom."
+  },
+  "/uploads/articles/shyrdak-kyrgyz-felt-rugs/shyrdak-oimo.webp": {
+    "caption": "Širdak Oimo",
+    "alt": "U jurti leži crveni tepih od filca s nizovima zavojitih motiva krem boje."
+  },
+  "/uploads/articles/shyrdak-kyrgyz-felt-rugs/stitching.webp": {
+    "caption": "Šivanje",
+    "alt": "Ruke prišivaju zavojiti ukras od filca krem boje uz njegov rub na crvenom tepihu."
+  },
+  "/uploads/articles/shyrdak-kyrgyz-felt-rugs/yurt-interior.webp": {
+    "caption": "Unutrašnjost jurte",
+    "alt": "Tepih krem boje s velikim crvenim zavojitim motivima prekriva pod namještene jurte."
+  },
+  "/uploads/articles/shyrdak-kyrgyz-felt-rugs/yurt.webp": {
+    "caption": "Jurta",
+    "alt": "Crveni tepih od filca s ukrasima krem boje prekriva pod jurte s drvenim rešetkastim zidovima."
+  },
+  "/uploads/articles/tash-rabat-panda-pass-hike/caravanserai-interior.webp": {
+    "caption": "Unutrašnjost karavan-saraja",
+    "alt": "Dnevna svjetlost prodire u kamenu prostoriju kroz okrugli otvor na kupolastom stropu."
+  },
+  "/uploads/articles/tash-rabat-panda-pass-hike/panda-pass-view.webp": {
+    "caption": "Pogled s prijevoja Panda",
+    "alt": "Planinari se odmaraju na kamenitoj padini iznad široke doline, a u daljini se vidi jezero."
+  },
+  "/uploads/articles/tash-rabat-panda-pass-hike/tash-rabat-cover.webp": {
+    "caption": "Naslovna fotografija karavan-saraja Tash Rabat",
+    "alt": "Pod travnatim brdima stoji nizak kameni karavan-saraj s lučnim ulazom."
+  },
+  "/uploads/articles/tash-rabat-panda-pass-hike/valley-approach.webp": {
+    "caption": "Prilaz dolini",
+    "alt": "Dvoje planinara hoda uskom stazom uz potok preko prostranog planinskog pašnjaka."
+  },
+  "/uploads/articles/what-is-a-komuz/komuz-cover.webp": {
+    "caption": "Naslovna fotografija komuza",
+    "alt": "Drveni komuz s tri žice leži ukoso na pletenoj podlozi."
+  },
+  "/uploads/articles/what-is-a-komuz/komuz-playing.webp": {
+    "caption": "Sviranje komuza",
+    "alt": "Muzičar trza žice drvenog komuza."
+  },
+  "/uploads/articles/what-is-a-tunduk/crown.webp": {
+    "caption": "Kruna jurte",
+    "alt": "Drvene krovne motke okružuju okrugli tunduk, a kroz njegova ukrštena rebra vidi se plavo nebo."
+  },
+  "/uploads/articles/what-is-a-tunduk/sunlight.webp": {
+    "caption": "Sunčeva svjetlost",
+    "alt": "Sunčeva svjetlost kroz otvor na krovu pada na filcani tepih s crvenim i zelenim šarama."
+  },
+  "/uploads/articles/what-is-kyrgyzstan-known-for/kyrgyz-felt-carpet-komuz.webp": {
+    "caption": "Kirgiski filcani tepih i komuz",
+    "alt": "Ilustracija komuza sa tri žice pored šarenog filcanog tepiha i materijala za šivanje."
+  },
+  "/uploads/articles/what-is-kyrgyzstan-known-for/kyrgyz-yurt-cutaway.webp": {
+    "caption": "Kirgis​ka jurta u presjeku",
+    "alt": "Urezana ilustracija jurte od filca koja prikazuje drvenu rešetku, krovne stubove i krovnu krunu."
+  },
+  "/uploads/articles/what-is-kyrgyzstan-known-for/kyrgyzstan-tian-shan-pasture.webp": {
+    "caption": "Pašnjak na Tjen Šanu u Kirgistanu",
+    "alt": "Ilustracija konja koji pasu pored potoka, sa jurtama i snijegom prekrivenim planinama."
+  },
+  "/uploads/ata-beyit-memorial-complex.jpeg": {
+    "caption": "Memorijalni kompleks Ata Beyit",
+    "alt": "Nizak spomenik stoji u središtu uređenog memorijalnog trga."
+  },
+  "/uploads/aygul-tash.jpg": {
+    "caption": "Cvjetovi ajgula",
+    "alt": "Jarkonarandžasti cvjetovi vise u krugu ispod krune od zelenih listova."
+  },
+  "/uploads/barskoon-gorge.jpg": {
+    "caption": "Klisura Barskoon",
+    "alt": "Lice isklesano u crvenom kamenu gleda na planinsku dolinu obraslu četinarima."
+  },
+  "/uploads/barskoon-waterfall.jpg": {
+    "caption": "Vodopad Barskoon",
+    "alt": "Visok vodopad obrušava se niz strmu, šumovitu klisuru."
+  },
+  "/uploads/batken-town.jpg": {
+    "caption": "Dobro došli u Batken",
+    "alt": "Visoka crveno-bijela tabla označava ulaz u Batken."
+  },
+  "/uploads/besh-aral.jpg": {
+    "caption": "Besh Aral",
+    "alt": "Rijeka svijetle boje vijuga kroz duboku dolinu između zaobljenih zelenih padina."
+  },
+  "/uploads/besh-tash-lake.jpg": {
+    "caption": "Jezero Besh Tash",
+    "alt": "Plavozeleno jezero zapljuskuje obalu od crvenkastog kamenja podno krševitih planina."
+  },
+  "/uploads/besh-tash-park.jpg": {
+    "caption": "Park Besh Tash",
+    "alt": "Zelene padine sa stjenovitim izdancima okružuju dolinu pod snježnim vrhovima."
+  },
+  "/uploads/big-ala-archa-glacier.jpg": {
+    "caption": "Veliki glečer Ala Archa",
+    "alt": "Široko snježno polje proteže se do niza oštrih stjenovitih vrhova pod vedrim plavim nebom."
+  },
+  "/uploads/bishkek-nightlife.jpg": {
+    "caption": "Noćni život u Biškeku",
+    "alt": "Laserske zrake u raznim bojama prelaze preko mnoštva ljudi okrenutih prema pozornici u Biškeku."
+  },
+  "/uploads/bishkek.jpg": {
+    "caption": "Biškek",
+    "alt": "Kip konjanika stoji ispred osvijetljene zgrade pod nebom koje je zalazak sunca obojio u ružičasto."
+  },
+  "/uploads/bokonbay-village.jpeg": {
+    "caption": "Dobro došli u Bokonbaevo",
+    "alt": "Velika slova ispisuju naziv Bokonbaevo pored spomenika uz cestu s plavim, oštro oblikovanim vrhovima."
+  },
+  "/uploads/boom-2.jpg": {
+    "caption": "Cesta kroz klisuru Boom",
+    "alt": "Asfaltirana cesta vijuga kroz široku dolinu podno osunčanih planina."
+  },
+  "/uploads/botanical-garden.jpg": {
+    "caption": "Botanički vrt",
+    "alt": "Popločane staze vijugaju između zasađenih gredica i drveća u botaničkom vrtu."
+  },
+  "/uploads/bozteri-village.jpg": {
+    "caption": "Selo Bozteri",
+    "alt": "Zgrade na obali jezera podno stjenovitih brda odražavaju se u vodi."
+  },
+  "/uploads/bozteri.jpg": {
+    "caption": "Obala kod Bosterija",
+    "alt": "Uska obala obrasla drvećem u luku se pruža u plave vode jezera Issyk-Kul."
+  },
+  "/uploads/bozuy.jpg": {
+    "caption": "Jurte noću",
+    "alt": "Bijele jurte s crvenim vratima stoje na travi pod tamnim nebom."
+  },
+  "/uploads/burana-tower.jpg": {
+    "caption": "Kula Burana",
+    "alt": "Iza polja s isklesanim kamenim figurama uzdiže se kula Burana, a u pozadini se vide snježne planine."
+  },
+  "/uploads/burkut.jpg": {
+    "caption": "Suri orao",
+    "alt": "Suri orao smeđeg perja i kukastog kljuna, snimljen iz profila."
+  },
+  "/uploads/central-mosque.jpg": {
+    "caption": "Centralna džamija",
+    "alt": "Velika džamija s kupolom uzdiže se između visokih munara pod oblačnim nebom."
+  },
+  "/uploads/central-mosque1.jpg": {
+    "caption": "Centralna džamija",
+    "alt": "Na snimku iz zraka vide se dvorište džamije i munare među gradskim ulicama."
+  },
+  "/uploads/chatkal-river.png": {
+    "caption": "Rijeka Chatkal",
+    "alt": "Plava voda vijuga oko širokih šljunkovitih sprudova u suhoj, otvorenoj dolini."
+  },
+  "/uploads/chatyr-kol.jpg": {
+    "caption": "Chatyr Kol",
+    "alt": "Jarkoplavo jezero leži podno zelenih planinskih padina, a nebom plove raštrkani oblaci."
+  },
+  "/uploads/chil-ustun-cave.jpg": {
+    "caption": "Pećina Chil Ustun",
+    "alt": "Visoki stalagmiti uzdižu se s dna slabo osvijetljene pećine."
+  },
+  "/uploads/cholpon-ata-petroglyphs.jpg": {
+    "caption": "Petroglifi u Cholpon Ati",
+    "alt": "Na površini velike zaobljene stijene vide se svijetli petroglifi."
+  },
+  "/uploads/cholpon-ata.jpg": {
+    "caption": "Cholpon Ata",
+    "alt": "Duž obale nižu se zgrade pod tamnim planinama, a mjestimično probija sunce."
+  },
+  "/uploads/chon-ak-suu-gorge.jpg": {
+    "caption": "Klisura Chon Ak Suu",
+    "alt": "Svijetla kamenita padina spušta se prema šumovitoj dolini."
+  },
+  "/uploads/chon-kemin.jpg": {
+    "caption": "Chon Kemin",
+    "alt": "Zelene padine uzdižu se prema grebenima prošaranim snijegom na kraju planinske doline."
+  },
+  "/uploads/chon-kemin1.jpg": {
+    "caption": "Chon Kemin",
+    "alt": "Konji pasu na zelenoj padini pod oblacima, a u daljini se vide planinski vrhovi."
+  },
+  "/uploads/chong-kyzyl-suu-gorge.jpg": {
+    "caption": "Klisura Chong Kyzyl Suu",
+    "alt": "Četinari rastu u podnožju kamenite padine iznad prostrane livade."
+  },
+  "/uploads/chu-river.jpg": {
+    "caption": "Rijeka Chu",
+    "alt": "Široka rijeka vijuga između niskih obala obraslih grmljem i travom."
+  },
+  "/uploads/chunkurchak-gorge.jpg": {
+    "caption": "Klisura Chunkurchak",
+    "alt": "Skijaši su rasuti po snježnoj padini ispod niza stubova žičare."
+  },
+  "/uploads/chunkurchak.jpg": {
+    "caption": "Chunkurchak",
+    "alt": "Žičara sa sjedežnicama penje se uz snježnu padinu iznad široke planinske doline."
+  },
+  "/uploads/chuy-valley.jpg": {
+    "caption": "Dolina Chuy",
+    "alt": "Dva konja pasu na osunčanoj livadi ispod snijegom prekrivenih vrhova."
+  },
+  "/uploads/chychkan-gorge.jpg": {
+    "caption": "Klisura Chychkan",
+    "alt": "U mirnoj vodi jezera ogledaju se stabla uz obalu i planine u pozadini."
+  },
+  "/uploads/cuisine.jpg": {
+    "caption": "Kuhinja",
+    "alt": "Na stolnjaku s uzorkom posluženi su hljeb, knedle, voće i čaj."
+  },
+  "/uploads/drama-theater.jpg": {
+    "caption": "Dramsko pozorište",
+    "alt": "Niska zgrada pozorišta sa staklenom fasadom stoji uz prostran popločani trg."
+  },
+  "/uploads/eagle-extended-tour.jpg": {
+    "caption": "Produžena tura s orlovima",
+    "alt": "Orao raširenih krila leti nisko iznad prostranog travnjaka."
+  },
+  "/uploads/eki-naryn-valley.jpg": {
+    "caption": "Dolina Eki Naryn",
+    "alt": "Potok vijuga kroz zeleni pašnjak pored usamljene jurte."
+  },
+  "/uploads/elm-grove.jpeg": {
+    "caption": "Brijestov gaj",
+    "alt": "Sunčeva svjetlost pada na zemljanu stazu između visokih stabala i gustog rastinja."
+  },
+  "/uploads/elm-grove.jpg": {
+    "caption": "Brijestov gaj",
+    "alt": "Sjenovita šumska staza vodi između stabala, a uz nju su postavljene klupe."
+  },
+  "/uploads/enilchek-town.jpg": {
+    "caption": "Gradić Enilchek",
+    "alt": "U podnožju gole planinske padine dva reda praznih betonskih zgrada stoje jedan naspram drugog."
+  },
+  "/uploads/enilchek.jpg": {
+    "caption": "Enilchek",
+    "alt": "Dva oštra, snijegom prekrivena vrha uzdižu se prema plavom nebu."
+  },
+  "/uploads/erkindik.jpg": {
+    "caption": "Erkindik",
+    "alt": "Popločana staza prolazi između visokih stabala sa zlatnim jesenjim lišćem."
+  },
+  "/uploads/ertash.jpg": {
+    "caption": "Ertash",
+    "alt": "Sunce obasjava vrhove iznad snijegom ispunjene kotline koja je u sjeni."
+  },
+  "/uploads/fergana-valley.jpg": {
+    "caption": "Ferganska dolina",
+    "alt": "Zelena i zlatna polja prostiru se ispod crvenkastih brežuljaka i tamnijih planinskih grebena."
+  },
+  "/uploads/fine-arts-museum.jpg": {
+    "caption": "Muzej likovnih umjetnosti",
+    "alt": "Uokvirena umjetnička djela vise na zidovima galerije ispod širokog krovnog prozora."
+  },
+  "/uploads/flag-panorama.jpg": {
+    "caption": "Panorama sa zastavom",
+    "alt": "Na padini s pogledom na grad vijori se zastava Kirgistana."
+  },
+  "/uploads/history-museum.jpeg": {
+    "caption": "Historijski muzej",
+    "alt": "Crvena zastava Kirgistana vijori se iznad trga pred muzejom na pozadini narandžastog neba u zalazak sunca."
+  },
+  "/uploads/holy-trinity-cathedral.jpg": {
+    "caption": "Katedrala Svete Trojice",
+    "alt": "Drvene tornjeve katedrale krase zeleni krovovi i zlatni križevi."
+  },
+  "/uploads/izolit.jpg": {
+    "caption": "Izolit",
+    "alt": "Kameni zidovi nagriženi vremenom stoje među odronjenim kamenjem u uskoj planinskoj dolini."
+  },
+  "/uploads/jalal-abad-arc.jpg": {
+    "caption": "Luk na ulazu u Jalal-Abad",
+    "alt": "Ukrasne kule i lukovi nadvijaju se nad cestom s odvojenim kolovozima koja vodi u Jalal-Abad."
+  },
+  "/uploads/jalgyz-karagay.jpg": {
+    "caption": "Jalgyz Karagay",
+    "alt": "Sunčeva svjetlost probija se kroz oblake do duboke doline između planinskih grebena koji se nižu jedan za drugim."
+  },
+  "/uploads/jashyl-kol.jpeg": {
+    "caption": "Jashyl Kol",
+    "alt": "Jezero jarke tirkizne boje ispunjava dno planinske kotline sa strmim travnatim padinama."
+  },
+  "/uploads/jeti-oguz-canyon.jpg": {
+    "caption": "Kanjon Jeti Oguz",
+    "alt": "Litice od crvenog pješčenjaka uzdižu se iznad zelene padine i vijugave ceste."
+  },
+  "/uploads/jeti-oguz-waterfall.jpg": {
+    "caption": "Vodopad Jeti Oguz",
+    "alt": "Uski slap obrušava se preko tamnih stijena okruženih zelenilom."
+  },
+  "/uploads/jeti-oguz.jpg": {
+    "caption": "Jeti Oguz",
+    "alt": "Suncem obasjane crvene stijene uzdižu se iznad zelenih padina pod oblacima razvučenim u pruge."
+  },
+  "/uploads/juuku-gorge.jpeg": {
+    "caption": "Klisura Juuku",
+    "alt": "Oblaci se nadvijaju nad širokom, otvorenom dolinom okruženom strmim planinama."
+  },
+  "/uploads/jyrgalan-valley.jpg": {
+    "caption": "Dolina Jyrgalan",
+    "alt": "Drveće sa zlatnim jesenjim lišćem prekriva padinu iznad šumovite doline."
+  },
+  "/uploads/jyrgalanwinter1.jpg": {
+    "caption": "Jyrgalan zimi",
+    "alt": "Crveno vozilo parkirano je pored drvenih kuća u selu prekrivenom snijegom."
+  },
+  "/uploads/jyrgalanwinter2.jpg": {
+    "caption": "Jyrgalan zimi",
+    "alt": "Snijeg prekriva raštrkane kuće podno padine na kojoj tu i tamo raste zimzeleno drveće."
+  },
+  "/uploads/jyrgalanwinter3.jpg": {
+    "caption": "Jyrgalan zimi",
+    "alt": "Drvene kolibe stoje uz snježnu padinu obrubljenu tamnim četinarima."
+  },
+  "/uploads/jyrgalanwinter4.jpg": {
+    "caption": "Jyrgalan zimi",
+    "alt": "Bijela jurta u dubokom snijegu podno zaobljenih brda."
+  },
+  "/uploads/jyrgalanwinter5.jpg": {
+    "caption": "Jyrgalan zimi",
+    "alt": "Paralelni tragovi vode uređenom snježnom stazom prema šumovitoj padini."
+  },
+  "/uploads/kadji_say.jpg": {
+    "caption": "Kadji Say",
+    "alt": "Putokaz uz cestu podno suhih, kamenitih planina."
+  },
+  "/uploads/kajy-say-.jpg": {
+    "caption": "Kajy Say",
+    "alt": "Zemljani put zavija prema jezeru podno crvenih i plavih planinskih grebena."
+  },
+  "/uploads/kalmak-ashuu.jpg": {
+    "caption": "Kalmak Ashuu",
+    "alt": "Uska cesta prelazi preko otvorenih zelenih padina na planinskom prevoju."
+  },
+  "/uploads/kan-i-gut-cave.jpg": {
+    "caption": "Pećina Kan I Gut",
+    "alt": "U stijeni iznad mjestimično obraslog travnatog tla vide se tamni otvori."
+  },
+  "/uploads/kara-bulak-gorge.jpeg": {
+    "caption": "Klisura Kara Bulak",
+    "alt": "Blago zaobljena zelena brda okružuju dolinu pod svijetlim oblacima."
+  },
+  "/uploads/kara-shoro-naitional-park.jpg": {
+    "caption": "Nacionalni park Kara Shoro",
+    "alt": "Planina prošarana snježnim prugama uzdiže se iznad strme livade i tamnih četinara."
+  },
+  "/uploads/kara-suu-bazar.jpg": {
+    "caption": "Pijaca Kara Suu",
+    "alt": "Police na pijaci prepune su šarenog posuđa s uzorcima i predmeta za domaćinstvo."
+  },
+  "/uploads/karakol-dungan-mosque_1.jpg": {
+    "caption": "Dunganska džamija u Karakolu",
+    "alt": "Stubovi obojeni jarkim bojama nose bogato ukrašeni zeleni krov džamije."
+  },
+  "/uploads/karakol-gorge.jpg": {
+    "caption": "Klisura Karakol",
+    "alt": "U mirnoj vodi ogledaju se četinarska šuma i planina sa šiljastim vrhom."
+  },
+  "/uploads/karakol-gorge1.jpg": {
+    "caption": "Klisura Karakol",
+    "alt": "Četinari ispunjavaju zelenu dolinu iznad koje se na plavom nebu ocrtavaju sajle."
+  },
+  "/uploads/karakol-ski-base.jpg": {
+    "caption": "Skijalište Karakol",
+    "alt": "S travnate padine obrasle gustim zimzelenim drvećem pruža se pogled na dolinu."
+  },
+  "/uploads/karakol-ski-base1.jpg": {
+    "caption": "Skijalište Karakol",
+    "alt": "Ski-lift prelazi preko zelene planinske padine iznad široke doline."
+  },
+  "/uploads/karakol-ski-base2.jpg": {
+    "caption": "Skijalište Karakol",
+    "alt": "Drvena tabla s nazivom skijališta pored klupe s pogledom na brda."
+  },
+  "/uploads/karakol-ski-base3.jpg": {
+    "caption": "Skijalište Karakol",
+    "alt": "Rijeka vijuga dubokom dolinom između šumovitih planinskih padina."
+  },
+  "/uploads/karakol-ski-base4.jpg": {
+    "caption": "Skijalište Karakol",
+    "alt": "Pljosnato kamenje naslagano jedno na drugo iznad otvorene planinske doline."
+  },
+  "/uploads/karakol-winter.jpg": {
+    "caption": "Karakol zimi",
+    "alt": "Snijeg se zadržao na granama zimzelenog drveća uz ski-lift iznad doline."
+  },
+  "/uploads/karakol-winter2.jpg": {
+    "caption": "Karakol zimi",
+    "alt": "Skijaši se okupljaju na snježnoj padini ispod drveća i zgrade s crvenim krovom."
+  },
+  "/uploads/karatal-japyryk-2.jpg": {
+    "caption": "Karatal Japyryk",
+    "alt": "Niski oblaci plove preko šumovitih brda iza livade pune poljskog cvijeća."
+  },
+  "/uploads/karatal-japyryk.jpg": {
+    "caption": "Karatal Japyryk",
+    "alt": "Oblaci i niske planine ogledaju se na mirnoj površini vode."
+  },
+  "/uploads/karavshin-gorge.jpg": {
+    "caption": "Klisura Karavshin",
+    "alt": "Šiljasti kameni vrh uzdiže se iznad zelene doline između strmih planinskih stijena."
+  },
+  "/uploads/karkyra-river.jpg": {
+    "caption": "Rijeka Karkyra",
+    "alt": "Plitak potok teče pored velikih stijena i zimzelenog drveća na prostranoj livadi."
+  },
+  "/uploads/kazarman-village.jpg": {
+    "caption": "Selo Kazarman",
+    "alt": "Cesta se u serpentinama spušta niz strme travnate padine u dolinu u sjeni."
+  },
+  "/uploads/kazy.jpg": {
+    "caption": "Kazy",
+    "alt": "Na tanjiru su kriške tamne kobasice i svijetli kolutići luka."
+  },
+  "/uploads/kegety-gorge.jpg": {
+    "caption": "Klisura Kegety",
+    "alt": "Bistra voda prelijeva se preko niskog kamenog praga između stabala obasjanih suncem."
+  },
+  "/uploads/kegety-waterfall-1.jpg": {
+    "caption": "Vodopad Kegety",
+    "alt": "Tanak mlaz vode slijeva se niz strmu stijenu obraslu mahovinom."
+  },
+  "/uploads/kegety-waterfall.jpg": {
+    "caption": "Vodopad Kegety",
+    "alt": "Visok bijeli vodopad obrušava se kroz tamnu pukotinu u stijeni između zelenih padina."
+  },
+  "/uploads/kel-suu.jpg": {
+    "caption": "Kel Suu",
+    "alt": "Trska uokviruje tirkizno jezero okruženo strmim liticama."
+  },
+  "/uploads/kel-suu1.jpg": {
+    "caption": "Kel Suu",
+    "alt": "Okomite stijene uzdižu se oko zelene vode u kojoj se ogledaju."
+  },
+  "/uploads/kel-suu2.jpg": {
+    "caption": "Kel Suu",
+    "alt": "Iznad tirkiznog jezera između visokih sivih litica leži velika svijetla stijena."
+  },
+  "/uploads/khan-tengri.jpg": {
+    "caption": "Khan Tengri",
+    "alt": "Oštar snježni vrh pod narandžastim prugama večernjih oblaka."
+  },
+  "/uploads/kichi-alay.jpg": {
+    "caption": "Kichi Alay",
+    "alt": "Zelena dolina pod visokom stjenovitom planinskom padinom."
+  },
+  "/uploads/kilemche-jailoo.jpg": {
+    "caption": "Kilemche Jailoo",
+    "alt": "Prostran zeleni pašnjak pruža se prema udaljenim planinama pod gustim oblacima."
+  },
+  "/uploads/kilemche-jailoo1.jpg": {
+    "caption": "Kilemche Jailoo",
+    "alt": "Sa stjenovite padine pruža se pogled na suhe, naborane planine i uske zelene doline."
+  },
+  "/uploads/kilemche-jailoo2.jpg": {
+    "caption": "Kilemche Jailoo",
+    "alt": "Valovita zelena brda pružaju se prema vrhovima prošaranim snijegom pod bijelim oblacima."
+  },
+  "/uploads/kirov-reservoir.jpg": {
+    "caption": "Akumulaciono jezero Kirov",
+    "alt": "Tirkizna voda zaobilazi niske poluotoke prekrivene svijetlim stijenama i travom."
+  },
+  "/uploads/kochkor-village.jpg": {
+    "caption": "Selo Kochkor",
+    "alt": "Dnom doline pod tamnim brdima vijuga rijeka, a oko nje se širi nisko grmlje."
+  },
+  "/uploads/kok-boru.jpg": {
+    "caption": "Kok Boru",
+    "alt": "Dvojica igrača na konjima, jedan u crvenom, drugi u plavom, pružaju ruke prema uzdignutom golu pred gledaocima."
+  },
+  "/uploads/kok-jaiyk-valley.jpg": {
+    "caption": "Dolina Kok Jaiyk",
+    "alt": "Sunčeve zrake obasjavaju dio zelene doline između šumovitih planinskih padina."
+  },
+  "/uploads/kok-moinok-1.jpg": {
+    "caption": "Kok Moinok",
+    "alt": "Dvoje posjetilaca gleda preko kanjona čije zidove čine slojevi crvene stijene."
+  },
+  "/uploads/kok-moinok.jpg": {
+    "caption": "Kok Moinok",
+    "alt": "Stjenovite terase oblikovane erozijom tvore uski kanjon iza kojeg se vide planine."
+  },
+  "/uploads/kokomeren-river.jpg": {
+    "caption": "Rijeka Kokomeren",
+    "alt": "Zapjenjena voda juri između narandžastih stijena i zelenog grmlja."
+  },
+  "/uploads/kol-kogur.jpg": {
+    "caption": "Kol Kogur",
+    "alt": "Mirno planinsko jezero između četinara i travnate padine."
+  },
+  "/uploads/kol-tor.jpg": {
+    "caption": "Kol Tor",
+    "alt": "Tirkizno jezero leži pod snijegom prekrivenim padinama i strmom smeđom padinom."
+  },
+  "/uploads/kol-ukok-lake.jpg": {
+    "caption": "Jezero Kol Ukok",
+    "alt": "Zelenoplavo jezero na kraju doline pod tamnim oblacima."
+  },
+  "/uploads/konorchok.jpg": {
+    "caption": "Konorchok",
+    "alt": "Grebeni crvenih i svijetlosmeđih stijena uzdižu se iz suhog kanjona oblikovanog erozijom."
+  },
+  "/uploads/konorchok1.jpg": {
+    "caption": "Konorchok",
+    "alt": "Masivna stijena od pješčenjaka uglastih obrisa uzdiže se iznad padina prekrivenih crvenkastim šljunkom."
+  },
+  "/uploads/konorchok2.jpg": {
+    "caption": "Konorchok",
+    "alt": "Slojevite crvene litice uzdižu se nad širokim kanjonom s oskudnom vegetacijom."
+  },
+  "/uploads/konorchok3.jpg": {
+    "caption": "Konorchok",
+    "alt": "Rasuto kamenje i rijetko grmlje prekrivaju padinu pod tankim prugama bijelih oblaka."
+  },
+  "/uploads/korona-peak.jpeg": {
+    "caption": "Vrh Korona",
+    "alt": "Narandžasta svjetlost obasjava snježnu stranu nazubljenog vrha."
+  },
+  "/uploads/kozhokelen-valley.jpg": {
+    "caption": "Dolina Kozhokelen",
+    "alt": "Crvene stijene uzdižu se iznad drveća u uskoj dolini."
+  },
+  "/uploads/kudayar-kan-fortress.jpg": {
+    "caption": "Tvrđava Kudayar Kan",
+    "alt": "Niski ostaci zemljanih zidova među stijenama pod strmim planinskim padinama."
+  },
+  "/uploads/kulan-koruk-ancient-settlement.jpg": {
+    "caption": "Drevno naselje Kulan Koruk",
+    "alt": "Na zelenoj ravnici pod osunčanim brdima naziru se zemljani bedemi."
+  },
+  "/uploads/kurgak-tor.jpeg": {
+    "caption": "Kurgak Tor",
+    "alt": "Potok teče preko kamenja između snježnih krpa u podnožju strmih planina."
+  },
+  "/uploads/kuturma.jpg": {
+    "caption": "Kuturma",
+    "alt": "Naborani grebeni sastaju se iznad uske doline sa zelenim padinama."
+  },
+  "/uploads/kyrchyn-1.jpg": {
+    "caption": "Kyrchyn",
+    "alt": "Redovi bijelih jurti prostiru se po livadi pod šumovitim brdima."
+  },
+  "/uploads/kyrchyn-2.jpg": {
+    "caption": "Kyrchyn",
+    "alt": "Stado tamne dlake okupilo se na otvorenom pašnjaku pod zaobljenim planinama."
+  },
+  "/uploads/kyrgyz-hospitality.jpg": {
+    "caption": "Kirgiško gostoprimstvo",
+    "alt": "Nasmijana osoba u crvenoj narodnoj nošnji drži zdjelu objema rukama."
+  },
+  "/uploads/kyrgyz_ata_national_park.jpg": {
+    "caption": "Nacionalni park Kyrgyz Ata",
+    "alt": "Gusta šuma prekriva dolinu ispod nazubljenog grebena nad kojim se bijele oblaci."
+  },
+  "/uploads/kyz-kuyoo.jpg": {
+    "caption": "Kyz Kuyoo",
+    "alt": "Željeznička pruga i asfaltirana cesta prate tok doline pod crvenkastim liticama."
+  },
+  "/uploads/kyz_kuumay.jpg": {
+    "caption": "Kyz Kuumay",
+    "alt": "Dvoje jahača utrkuju se rame uz rame na sivom i smeđem konju."
+  },
+  "/uploads/kyzyl-beyit.png": {
+    "caption": "Kyzyl Beyit",
+    "alt": "U mirnoj tirkiznoj vodi ogledaju se strme planine obasjane zrakama sunca nisko nad horizontom."
+  },
+  "/uploads/kyzyl-korgon.jpg": {
+    "caption": "Kyzyl Korgon",
+    "alt": "Rijeka vijuga između litica boje hrđe i zelenih planinskih padina."
+  },
+  "/uploads/kyzyl-kyia-valley.jpg": {
+    "caption": "Dolina Kyzyl Kyia",
+    "alt": "Široka rijeka vijuga dolinom između travnatih padina."
+  },
+  "/uploads/manas-kumbozu.jpg": {
+    "caption": "Manas Kumbozu",
+    "alt": "Među drvećem se nalazi bogato ukrašen mauzolej od opeke s visokim uvučenim lukom."
+  },
+  "/uploads/manas-ordo-complex.jpg": {
+    "caption": "Kompleks Manas Ordo",
+    "alt": "Pogled iz zraka na kružni trg okružen stazama i drvoredima."
+  },
+  "/uploads/manas-peak.png": {
+    "caption": "Vrh Manas",
+    "alt": "Prostrano polje sivog kamenja pruža se prema snježnim planinama pod oblacima."
+  },
+  "/uploads/manas_legacy.jpg": {
+    "caption": "Manasovo naslijeđe",
+    "alt": "Jednobojna ilustracija prikazuje ratnika u oklopu iz profila."
+  },
+  "/uploads/manjili_ata.jpg": {
+    "caption": "Manjili Ata",
+    "alt": "Pod oblačnim nebom prostiru se suhi grebeni i vododerine, a u daljini se vide snježni vrhovi."
+  },
+  "/uploads/manty.jpg": {
+    "caption": "Manty, punjeni jastučići od tijesta",
+    "alt": "Na trpezarijskom stolu stoji plavo-bijeli tanjir pun malih jastučića od tijesta kuhanih na pari."
+  },
+  "/uploads/mars-canyon.jpg": {
+    "caption": "Kanjon Mars",
+    "alt": "Crvenonarandžaste litice duboko izbrazdane erozijom uzdižu se nad suhim kanjonom."
+  },
+  "/uploads/mayluu-suu.jpg": {
+    "caption": "Mayluu Suu",
+    "alt": "Iz zraka se vide cesta obrubljena drvećem i zgrade u gradu Mayluu-Suu."
+  },
+  "/uploads/mayluu-suu2.jpg": {
+    "caption": "Mayluu Suu",
+    "alt": "Jedna osoba prelazi preko travnate padine ispod dugog stjenovitog odsjeka."
+  },
+  "/uploads/mels-ashuu.jpg": {
+    "caption": "Mels Ashuu",
+    "alt": "Spomenik oštrih uglova stoji uz cestu koja prelazi preko visoke planinske visoravni."
+  },
+  "/uploads/merzbacher-lake.jpg": {
+    "caption": "Jezero Merzbacher",
+    "alt": "U mirnoj vodi uz glečer ogledaju se led i snježni vrhovi."
+  },
+  "/uploads/moldo-ashuu.jpg": {
+    "caption": "Moldo Ashuu",
+    "alt": "Svijetle serpentine presijecaju strmu padinu zlatne boje iznad doline."
+  },
+  "/uploads/mural.jpg": {
+    "caption": "Mural",
+    "alt": "Na samostojećem zidu pored ogoljelog drveća nalazi se plavo-zlatni mozaik."
+  },
+  "/uploads/museum-uranium.jpg": {
+    "caption": "Muzej uranija",
+    "alt": "Na zidu muzeja iznad osvijetljenog eksponata nalazi se zeleni dijagram."
+  },
+  "/uploads/nansen-peak.jpg": {
+    "caption": "Vrh Nansen",
+    "alt": "Snijeg ocrtava nazubljene grebene široke planinske padine iznad tamnijih stijena."
+  },
+  "/uploads/naryn-reserve.jpeg": {
+    "caption": "Rezervat Naryn",
+    "alt": "Plavo jezero pruža se između strmih zelenih padina i šumovite obale."
+  },
+  "/uploads/naryn-reserve2.jpeg": {
+    "caption": "Rezervat Naryn",
+    "alt": "Voda jarke tirkizne boje ispunjava usku kotlinu ispod stjenovite litice."
+  },
+  "/uploads/naryn-river.jpg": {
+    "caption": "Rijeka Naryn",
+    "alt": "Plava voda teče podno padine obrasle zelenilom."
+  },
+  "/uploads/naryn-town.jpg": {
+    "caption": "Grad Naryn",
+    "alt": "Grad Naryn prostire se dolinom okruženom suhim planinskim padinama."
+  },
+  "/uploads/oak-park.jpg": {
+    "caption": "Hrastov park",
+    "alt": "Kip ispod zakrivljene kolonade u parku punom zelenila."
+  },
+  "/uploads/oil-pump.jpg": {
+    "caption": "Naftna pumpa",
+    "alt": "Plava pumpa za vađenje nafte stoji ispred suhih brežuljaka i dalekovoda."
+  },
+  "/uploads/opera-and-balet.jpg": {
+    "caption": "Opera i balet",
+    "alt": "Visoki stubovi nose trokutasti zabat pozorišta opere i baleta."
+  },
+  "/uploads/ordo_game.jpg": {
+    "caption": "Igra ordo",
+    "alt": "Igrači u plavom okupljaju se na pješčanom terenu dok ih gledaoci prate s ruba igrališta."
+  },
+  "/uploads/ornok-village.jpg": {
+    "caption": "Selo Ornok",
+    "alt": "Velika stijena iznad travnate ravnice i planina nad kojima se nadvijaju niski oblaci."
+  },
+  "/uploads/orthodox-church.jpg": {
+    "caption": "Pravoslavna crkva",
+    "alt": "Plave kupole u obliku lukovice i križevi uzdižu se iznad bijele fasade pravoslavne crkve."
+  },
+  "/uploads/orto-tokoy.jpg": {
+    "caption": "Orto Tokoy",
+    "alt": "Plavo akumulacijsko jezero zalazi među suhe crvenkastosmeđe brežuljke, a u daljini se vide planine."
+  },
+  "/uploads/orukzar-village.jpg": {
+    "caption": "Selo Orukzar",
+    "alt": "Redovi stabala u cvatu prostiru se voćnjakom koji na dva dijela dijeli jarkozeleni pojas."
+  },
+  "/uploads/osh-bazaar.jpg": {
+    "caption": "Bazar u Oshu",
+    "alt": "Otvorene posude sa suhim voćem, orašastim plodovima i začinima ispunjavaju tezgu na bazaru."
+  },
+  "/uploads/osh-city-morning.jpg": {
+    "caption": "Jutro u Oshu",
+    "alt": "Zrake niskog jutarnjeg sunca obasjavaju stjenovite padine planine Sulayman-Too iznad Osha."
+  },
+  "/uploads/osh-museum-750-v1.avif": {
+    "caption": "Muzej Sulayman-Too",
+    "alt": "Muzej sa staklenom fasadom smješten je u zaobljenom otvoru na stjenovitoj padini planine Sulayman-Too."
+  },
+  "/uploads/osh-museum.jpg": {
+    "caption": "Muzej u Oshu",
+    "alt": "Grane drveća uokviruju lučni stakleni ulaz u muzej na planini Sulayman-Too."
+  },
+  "/uploads/oshMuseum.jpg": {
+    "caption": "Muzej u Oshu",
+    "alt": "Kamenita staza vodi uzbrdo prema muzeju ugrađenom u planinsku padinu."
+  },
+  "/uploads/otmok-pass.jpg": {
+    "caption": "Prijevoj Otmok",
+    "alt": "Asfaltirana cesta penje se smeđom planinskom padinom uz pojas niskih oblaka."
+  },
+  "/uploads/ozgon-doors.jpg": {
+    "caption": "Vrata u Ozgonu",
+    "alt": "Uvučeni luk okružuju pločice sa složenim geometrijskim uzorcima i ornamenti urezani u ciglu."
+  },
+  "/uploads/ozgon-munara.jpg": {
+    "caption": "Ozgon Munara",
+    "alt": "Ukrasni reljef od cigle prekriva zid uz kompleks Uzgen."
+  },
+  "/uploads/ozgon-tower.jpg": {
+    "caption": "Toranj u Ozgonu",
+    "alt": "Visoka munara od cigle iza gredice sa šarenim cvijećem."
+  },
+  "/uploads/padysha-ata.png": {
+    "caption": "Padysha Ata",
+    "alt": "Uska cesta vijuga otvorenim pašnjakom podno dugog planinskog grebena."
+  },
+  "/uploads/panorama.jpg": {
+    "caption": "Panorama",
+    "alt": "Noću se gradska svjetla protežu duž doline, a u daljini blista veliki panoramski točak."
+  },
+  "/uploads/passport.jpg": {
+    "caption": "Pasoš",
+    "alt": "Otvoreni lični dokumenti i plavi pasoš stoje uspravno na crvenoj pozadini."
+  },
+  "/uploads/philarmony.jpg": {
+    "caption": "Filharmonija",
+    "alt": "Pogled s visine na zgradu Filharmonije, geometrijski uređene vrtove i popločani trg."
+  },
+  "/uploads/places/achik-tash-base-camp/achik-tash-base-camp-1.webp": {
+    "caption": "Bazni kamp Achik Tash",
+    "alt": "Ilustracija jurti i šatora na šljunkovitoj ravnici podno snježnih vrhova."
+  },
+  "/uploads/places/achik-tash-base-camp/achik-tash-base-camp-2.webp": {
+    "caption": "Bazni kamp Achik Tash",
+    "alt": "Ilustracija planinara koji prolaze pored šatora uz potok podno snježnih planina."
+  },
+  "/uploads/places/aflatun-valley/aflatun-valley-1.webp": {
+    "caption": "Dolina Aflatun",
+    "alt": "Ilustracija rijeke s pjenušavim brzacima koja vijuga između šumovitih padina i stjenovitih vrhova."
+  },
+  "/uploads/places/aflatun-valley/aflatun-valley-2.webp": {
+    "caption": "Dolina Aflatun",
+    "alt": "Ilustracija uske staze uz bučnu rijeku nad kojom se nadvijaju krošnje drveća."
+  },
+  "/uploads/places/aitmatov-house-museum/aitmatov-house-museum-1.webp": {
+    "caption": "Spomen-kuća Aitmatova",
+    "alt": "Ilustracija skromne kuće s plavim kapcima na prozorima i cvijećem uz stazu do ulaza."
+  },
+  "/uploads/places/aitmatov-house-museum/aitmatov-house-museum-2.webp": {
+    "caption": "Spomen-kuća Aitmatova",
+    "alt": "Ilustracija knjiga, lista papira i pribora za pisanje na radnom stolu kraj prozora."
+  },
+  "/uploads/places/ak-beshim-suyab/ak-beshim-earthworks.webp": {
+    "caption": "Zemljani nasipi u Ak-Beshimu",
+    "alt": "Niski zemljani nasipi presijecaju livadu u Ak-Beshimu, a na horizontu se vide planine."
+  },
+  "/uploads/places/ak-beshim-suyab/li-bai-portrait.webp": {
+    "caption": "Portret pjesnika Li Bai",
+    "alt": "Ilustracija prikazuje pjesnika Li Bai u svijetloj odori, s planinama i blijedim mjesecom u pozadini."
+  },
+  "/uploads/places/ak-beshim-suyab/medieval-suyab-caravan.webp": {
+    "caption": "Karavan u srednjovjekovnom Suyabu",
+    "alt": "Ilustracija karavana s tovarnim životinjama koji prolazi kroz kapiju u zidinama srednjovjekovnog Suyaba."
+  },
+  "/uploads/places/arkyt-village/arkyt-village.webp": {
+    "caption": "Selo Arkyt",
+    "alt": "Ilustracija zemljanog puta između seoskih kuća i drveća podno strmih planina."
+  },
+  "/uploads/places/arslanbob-waterfalls/arslanbob-waterfalls-1.webp": {
+    "caption": "Vodopadi Arslanbob",
+    "alt": "Ilustracija posjetioca na sjenovitoj stazi uz vodopad u šumovitom klancu."
+  },
+  "/uploads/places/arslanbob-waterfalls/arslanbob-waterfalls-2.webp": {
+    "caption": "Vodopadi Arslanbob",
+    "alt": "Ilustracija udaljenog vodopada s druge strane zelene doline, viđenog sa šumovite padine."
+  },
+  "/uploads/places/at-bashy-village/at-bashy-village-1.webp": {
+    "caption": "Selo At Bashy",
+    "alt": "Ilustracija seoskih bašti i životinja na ispaši podno snijegom prekrivenog planinskog lanca."
+  },
+  "/uploads/places/at-bashy-village/at-bashy-village-2.webp": {
+    "caption": "Selo At Bashy",
+    "alt": "Ilustracija ljudi na zemljanoj seoskoj ulici pored okrečenih bijelih kuća."
+  },
+  "/uploads/places/balykchy/balykchy.webp": {
+    "caption": "Balykchy",
+    "alt": "Ilustracija putničkog voza uz plavo jezero Issyk-Kul, sa snježnim planinama u daljini."
+  },
+  "/uploads/places/besh-kol-lakes/besh-kol-lakes-1.webp": {
+    "caption": "Jezera Besh Kol",
+    "alt": "Ilustracija tirkiznog jezera u stjenovitoj kotlini podno vrhova prošaranih snijegom."
+  },
+  "/uploads/places/besh-kol-lakes/besh-kol-lakes-2.webp": {
+    "caption": "Jezera Besh Kol",
+    "alt": "Ilustracija bistre plavozelene vode uz stjenovitu obalu i strme planinske padine."
+  },
+  "/uploads/places/bugu-bazaar/bugu-bazaar-1.webp": {
+    "caption": "Bazar Bugu",
+    "alt": "Ilustracija kupaca koji pod krovom tržnice prolaze pored tezgi s hljebom i povrćem."
+  },
+  "/uploads/places/bugu-bazaar/bugu-bazaar-2.webp": {
+    "caption": "Bazar Bugu",
+    "alt": "Ilustracija zdjele rezanaca s povrćem i začinskim biljem na stolu na tržnici."
+  },
+  "/uploads/places/cholpon-ata-hippodrome/cholpon-ata-hippodrome-1.webp": {
+    "caption": "Hipodrom u Cholpon Ati",
+    "alt": "Jahač na konju prelazi preko ovalne staze, a iza tribine vide se jezero Issyk-Kul i planinski vrhovi."
+  },
+  "/uploads/places/cholpon-ata-hippodrome/cholpon-ata-hippodrome-2.webp": {
+    "caption": "Hipodrom u Cholpon Ati",
+    "alt": "Jahači se utrkuju na pješčanoj stazi i podižu prašinu dok prolaze pored tribina."
+  },
+  "/uploads/places/cholpon-ata-history-museum/cholpon-ata-history-museum-1.webp": {
+    "caption": "Historijski muzej u Cholpon Ati",
+    "alt": "U staklenim vitrinama izloženi su keramički predmeti i sitni artefakti, a pored njih su tkanine od filca s ukrasnim šarama."
+  },
+  "/uploads/places/cholpon-ata-history-museum/cholpon-ata-history-museum-2.webp": {
+    "caption": "Historijski muzej u Cholpon Ati",
+    "alt": "Glinena posuda, ulomci pronađeni tokom iskopavanja i složeni ćilim od filca izloženi su zajedno."
+  },
+  "/uploads/places/chon-tuz-salt-mine/chon-tuz-salt-mine-1.webp": {
+    "caption": "Rudnik soli Chon Tuz",
+    "alt": "Rudarski vagonet stoji u tunelu uklesanom u svijetlu stijenu i poduprtom drvenim gredama."
+  },
+  "/uploads/places/chon-tuz-salt-mine/chon-tuz-salt-mine-2.webp": {
+    "caption": "Rudnik soli Chon Tuz",
+    "alt": "Zemljani put vijuga kroz suhu dolinu prošaranu pojasevima svijetlih stijena."
+  },
+  "/uploads/places/chong-oruktu-hot-springs/chong-oruktu-hot-springs-1.webp": {
+    "caption": "Termalni izvori Chong Oruktu",
+    "alt": "Para se diže iz bazena obloženog kamenom pored male zgrade s pogledom na jezero Issyk-Kul."
+  },
+  "/uploads/places/chong-oruktu-hot-springs/chong-oruktu-hot-springs-2.webp": {
+    "caption": "Termalni izvori Chong Oruktu",
+    "alt": "Asfaltirana cesta spušta se između topola prema plavom jezeru."
+  },
+  "/uploads/places/daroot-korgon/daroot-korgon-1.webp": {
+    "caption": "Daroot Korgon",
+    "alt": "U prvom planu su bašte i seoske kuće podno planinskih grebena prošaranih snijegom."
+  },
+  "/uploads/places/daroot-korgon/daroot-korgon-2.webp": {
+    "caption": "Daroot Korgon",
+    "alt": "Zemljani put prolazi pored niskih kuća i visokih topola, a u pozadini se vide planine."
+  },
+  "/uploads/places/dolon-pass/dolon-pass-1.webp": {
+    "caption": "Prijevoj Dolon",
+    "alt": "Asfaltirana cesta u širokom luku zaobilazi travnatu padinu."
+  },
+  "/uploads/places/dolon-pass/dolon-pass-2.webp": {
+    "caption": "Prijevoj Dolon",
+    "alt": "Zrake niskog sunca probijaju se kroz oblake iznad ceste koja vijuga prostranom visoravni."
+  },
+  "/uploads/places/dordoi-bazaar/dordoi-bazaar-1.webp": {
+    "caption": "Bazar Dordoi",
+    "alt": "Kupci se tiskaju u prolazu na otvorenom između redova prodajnih štandova napravljenih od teretnih kontejnera."
+  },
+  "/uploads/places/dordoi-bazaar/dordoi-bazaar-2.webp": {
+    "caption": "Bazar Dordoi",
+    "alt": "Ljudi pod lučnim krovom tržnice prolaze pored obješene odjeće i naslagane robe."
+  },
+  "/uploads/places/frunze-house-museum/frunze-house-museum-1.webp": {
+    "caption": "Spomen-kuća Frunze",
+    "alt": "Mala bijelo okrečena kuća sa slamnatim krovom sačuvana je unutar veće zgrade."
+  },
+  "/uploads/places/frunze-house-museum/frunze-house-museum-2.webp": {
+    "caption": "Spomen-kuća Frunze",
+    "alt": "U jednostavno uređenoj sobi nalaze se drveni sto, klupe i bijela zidana peć."
+  },
+  "/uploads/places/iri-kol-lake/iri-kol-lake.webp": {
+    "caption": "Jezero Iri Kol",
+    "alt": "Šumovita obala ogleda se u mirnoj vodi, a u daljini se vide snježni vrhovi."
+  },
+  "/uploads/places/jayma-bazaar/jayma-bazaar-1.webp": {
+    "caption": "Bazar Jayma",
+    "alt": "Kupci razgledaju voće i povrće u korpama duž prometnog prolaza na tržnici na otvorenom."
+  },
+  "/uploads/places/jayma-bazaar/jayma-bazaar-2.webp": {
+    "caption": "Bazar Jayma",
+    "alt": "Duž dobro osvijetljenog natkrivenog prolaza na tržnici izloženi su povrće i sušene namirnice."
+  },
+  "/uploads/places/jeti-oguz-resort/jeti-oguz-resort-1.webp": {
+    "caption": "Odmaralište Jeti Oguz",
+    "alt": "Konji pasu kraj potoka ispod zgrada odmarališta i crvenih litica."
+  },
+  "/uploads/places/jeti-oguz-resort/jeti-oguz-resort-2.webp": {
+    "caption": "Odmaralište Jeti Oguz",
+    "alt": "Dvoje šetača ide stazom uz rijeku punu kamenja i grebene od crvenog pješčenjaka."
+  },
+  "/uploads/places/jiptick-pass/jiptick-pass-1.webp": {
+    "caption": "Prijevoj Jiptick",
+    "alt": "Dvoje planinara prelazi kamenitu padinu s mjestimičnim naslagama snijega, odakle se pruža pogled na niz strmih, krševitih planina."
+  },
+  "/uploads/places/jiptick-pass/jiptick-pass-2.webp": {
+    "caption": "Prijevoj Jiptick",
+    "alt": "Uska staza vodi kroz travu ispod crvenih stijena i snježnih vrhova."
+  },
+  "/uploads/places/karakol-animal-market/karakol-animal-market-1.webp": {
+    "caption": "Stočna pijaca u Karakolu",
+    "alt": "Na prometnoj pijaci na otvorenom ljudi se okupljaju oko ovaca i tora za stoku."
+  },
+  "/uploads/places/karakol-animal-market/karakol-animal-market-2.webp": {
+    "caption": "Stočna pijaca u Karakolu",
+    "alt": "Kupci razgovaraju kraj stada ovaca pod visokim topolama, a u daljini se vide planine."
+  },
+  "/uploads/places/karool-dobo-village/karool-dobo-village.webp": {
+    "caption": "Selo Karool Dobo",
+    "alt": "Konj pase kraj ograđene seoske kuće u podnožju zelenih brda."
+  },
+  "/uploads/places/koshoy-korgon-fortress/koshoy-korgon-earthworks.webp": {
+    "caption": "Zemljani bedemi tvrđave Koshoy Korgon",
+    "alt": "Niski zemljani bedemi ocrtavaju prostran ograđeni prostor na otvorenoj ravnici pod planinama."
+  },
+  "/uploads/places/koshoy-korgon-fortress/koshoy-korgon-medieval.webp": {
+    "caption": "Koshoy Korgon u srednjem vijeku",
+    "alt": "Ilustracija prikazuje ljude i tovarne životinje kako se približavaju zemljanim bedemima i kulama."
+  },
+  "/uploads/places/koshoy-korgon-fortress/koshoy-korgon-rampart.webp": {
+    "caption": "Bedem tvrđave Koshoy Korgon",
+    "alt": "Ispod trošnog zemljanog bedema pružaju se polja sve do udaljenih planina."
+  },
+  "/uploads/places/krasnaya-rechka-nevaket/nevaket-earthworks.webp": {
+    "caption": "Zemljani nasipi u Nevaktu",
+    "alt": "Travom obrasli humci i niski grebeni presijecaju otvorenu ravnicu, a na horizontu se vide snježne planine."
+  },
+  "/uploads/places/krasnaya-rechka-nevaket/nevaket-foundations.webp": {
+    "caption": "Temelji u Nevaktu",
+    "alt": "Pod nadstrešnicom niski zidovi otkriveni iskopavanjem ocrtavaju pravougaone prostorije."
+  },
+  "/uploads/places/krasnaya-rechka-nevaket/nevaket-medieval.webp": {
+    "caption": "Nevaket u srednjem vijeku",
+    "alt": "Ilustracija prikazuje građevine i zemljane zidine naselja u unutrašnjosti, pod snježnim planinama."
+  },
+  "/uploads/places/kyzyl-oy-village/kyzyl-oy-village.webp": {
+    "caption": "Selo Kyzyl Oy",
+    "alt": "Bijela seoska kuća stoji uz rijeku pod upečatljivim crvenim liticama."
+  },
+  "/uploads/places/kyzyl-suu-village/kyzyl-suu-village-1.webp": {
+    "caption": "Selo Kyzyl Suu",
+    "alt": "Ljudi i stoka prolaze istom seoskom stazom pod crvenim liticama i snježnim planinama."
+  },
+  "/uploads/places/kyzyl-suu-village/kyzyl-suu-village-2.webp": {
+    "caption": "Selo Kyzyl Suu",
+    "alt": "Mještani hodaju osunčanim zemljanim putem između seoskih kuća i visokih topola."
+  },
+  "/uploads/places/kyzyl-tuu-village/kyzyl-tuu-village-1.webp": {
+    "caption": "Selo Kyzyl Tuu",
+    "alt": "Nekoliko ljudi sklapa kostur jurte kraj seoske kuće."
+  },
+  "/uploads/places/kyzyl-tuu-village/kyzyl-tuu-village-2.webp": {
+    "caption": "Selo Kyzyl Tuu",
+    "alt": "Majstor za izradu jurti umeće drvene motke u okrugli okvir krova jurte."
+  },
+  "/uploads/places/kyzyl-unkur-village/kyzyl-unkur-village.webp": {
+    "caption": "Selo Kyzyl Unkur",
+    "alt": "Seoski put u hladu vijuga kraj kuća svijetlih boja, a iza njih se vide zelene planine."
+  },
+  "/uploads/places/min-kush-village/min-kush-village.webp": {
+    "caption": "Selo Min Kush",
+    "alt": "Seoske kuće nižu se duž uskog dna doline pod strmim, kamenitim brdima."
+  },
+  "/uploads/places/orto-korgon/orto-korgon-1.webp": {
+    "caption": "Orto Korgon",
+    "alt": "Niski bedemi obrasli travom ocrtavaju ograđeni prostor na brdu iznad doline."
+  },
+  "/uploads/places/orto-korgon/orto-korgon-2.webp": {
+    "caption": "Orto Korgon",
+    "alt": "Plitak jarak i zemljani nasip u luku okružuju otvoreni vrh brda."
+  },
+  "/uploads/places/orto-sai-bazaar/orto-sai-bazaar-1.webp": {
+    "caption": "Pijaca Orto Sai",
+    "alt": "Kupci prolaze kraj tezgi prepunih glavica kupusa i drugog povrća."
+  },
+  "/uploads/places/orto-sai-bazaar/orto-sai-bazaar-2.webp": {
+    "caption": "Pijaca Orto Sai",
+    "alt": "Prodavač stavlja narandže na vagu kraj hrpe svježeg voća."
+  },
+  "/uploads/places/sary-mogol-pass/sary-mogol-saddle.webp": {
+    "caption": "Planinsko sedlo Sary Mogol",
+    "alt": "Nazubljene stijene uokviruju visoki prijevoj s kojeg se vide jezera i udaljeni snježni vrhovi."
+  },
+  "/uploads/places/sary-mogol-pass/sary-mogol-scree.webp": {
+    "caption": "Sipar na prijevoju Sary Mogol",
+    "alt": "Planinari se penju uz strmu šljunkovitu padinu pod krševitim planinskim grebenom."
+  },
+  "/uploads/places/sary-mogol-pass/sary-mogol-tarns.webp": {
+    "caption": "Planinska jezera Sary Mogol",
+    "alt": "Mala tirkizna jezera ispunjavaju kamenitu udolinu pod planinama prošaranim snijegom."
+  },
+  "/uploads/places/sary-mogol-village/sary-mogol-village.webp": {
+    "caption": "Selo Sary Mogol",
+    "alt": "Polja i seoske kuće protežu se prema planinskom lancu prekrivenom snijegom."
+  },
+  "/uploads/places/sary-mogol-village/tulpar-kol-yurts.webp": {
+    "caption": "Jurte kraj jezera Tulpar Kol",
+    "alt": "Bijele jurte na prostranom pašnjaku kraj jezera u kojem se ogleda plavo nebo."
+  },
+  "/uploads/places/sary-tash-village/sary-tash-junction.webp": {
+    "caption": "Raskrsnica u Sary Tashu",
+    "alt": "Asfaltirani putevi ukrštaju se na otvorenoj ravnici pod snježnim planinama."
+  },
+  "/uploads/places/sary-tash-village/sary-tash-lane.webp": {
+    "caption": "Sokak u selu Sary Tash",
+    "alt": "Zemljani sokak prolazi pored niskih kuća i visoke topole, a u pozadini se vrhovi planina ružičasto sjaje."
+  },
+  "/uploads/places/sary-tash-village/sary-tash-village.webp": {
+    "caption": "Selo Sary Tash",
+    "alt": "Stoka pase pored seoskih zgrada, ispod dugog niza snježnih vrhova."
+  },
+  "/uploads/places/semenovka-village/semenovka-village-1.webp": {
+    "caption": "Selo Semenovka",
+    "alt": "Mirna asfaltirana cesta prolazi pored seoskih kuća i visokih topola u podnožju planina."
+  },
+  "/uploads/places/semenovka-village/semenovka-village-2.webp": {
+    "caption": "Selo Semenovka",
+    "alt": "Ljudi hodaju zemljanim sokakom pored ograđene bašte i topola."
+  },
+  "/uploads/places/sheker-village/sheker-village-1.webp": {
+    "caption": "Selo Sheker",
+    "alt": "Dvije osobe prolaze neasfaltiranim sokakom pored bijele seoske kuće."
+  },
+  "/uploads/places/sheker-village/sheker-village-2.webp": {
+    "caption": "Selo Sheker",
+    "alt": "Ljudi rade među zelenim usjevima nedaleko od kanala za navodnjavanje i konja."
+  },
+  "/uploads/places/shorobashat-archaeological-site/shorobashat-early-settlement.webp": {
+    "caption": "Rano naselje Shorobashat",
+    "alt": "Ilustracija ranog naselja uz rijeku, opasanog zemljanim bedemima."
+  },
+  "/uploads/places/shorobashat-archaeological-site/shorobashat-earthworks.webp": {
+    "caption": "Zemljani nasipi u Shorobashatu",
+    "alt": "S travom obraslih nasipa i humki pruža se pogled na vijugavu rijeku i brda u daljini."
+  },
+  "/uploads/places/shorobashat-archaeological-site/shorobashat-rampart.webp": {
+    "caption": "Bedem u Shorobashatu",
+    "alt": "Ogoljeni zemljani bedem uzdiže se iznad livade i njiva."
+  },
+  "/uploads/places/taldyk-pass/taldyk-pass-1.webp": {
+    "caption": "Prijevoj Taldyk",
+    "alt": "Asfaltirana cesta spušta se u cik-cak niz zlatnu padinu prema dolini, iza koje se uzdižu snježni vrhovi."
+  },
+  "/uploads/places/taldyk-pass/taldyk-pass-2.webp": {
+    "caption": "Prijevoj Taldyk",
+    "alt": "Asfaltirana cesta vijuga niz kamenitu padinu prema širokoj zelenoj dolini."
+  },
+  "/uploads/places/tamga-village/tamga-village.webp": {
+    "caption": "Selo Tamga",
+    "alt": "Seoski sokak obrubljen drvoredom spušta se prema jezeru Issyk-Kul, iza kojeg se vide planine."
+  },
+  "/uploads/places/tepke-village/tepke-village-1.webp": {
+    "caption": "Selo Tepke",
+    "alt": "Konji pasu na pašnjaku između seoskih kuća i jezera."
+  },
+  "/uploads/places/tepke-village/tepke-village-2.webp": {
+    "caption": "Selo Tepke",
+    "alt": "Ljudi stoje pored konja koji pasu u blizini drvene nadstrešnice i visokih topola."
+  },
+  "/uploads/places/tokmok-town/tokmok-town-1.webp": {
+    "caption": "Grad Tokmok",
+    "alt": "Pješaci hodaju asfaltiranom ulicom u sjeni drveća, pored izloga prodavnica u zgradama od cigle."
+  },
+  "/uploads/places/tokmok-town/tokmok-town-2.webp": {
+    "caption": "Grad Tokmok",
+    "alt": "Ljudi sjede u hladu pored ceste s drvoredom, odakle se pruža pogled na gradske krovove."
+  },
+  "/uploads/places/toktogul-town/toktogul-town-1.webp": {
+    "caption": "Grad Toktogul",
+    "alt": "Ljudi hodaju između seoskih kuća pod visokim topolama, a u daljini se vide planinski grebeni."
+  },
+  "/uploads/places/toktogul-town/toktogul-town-2.webp": {
+    "caption": "Grad Toktogul",
+    "alt": "Dvije osobe sjede ispred prodavnice uz sjenoviti seoski sokak."
+  },
+  "/uploads/places/tosor-village/tosor-village-1.webp": {
+    "caption": "Selo Tosor",
+    "alt": "Kuće i drvoredi iznad obale jezera Issyk-Kul, uz plavu vodu."
+  },
+  "/uploads/places/tosor-village/tosor-village-2.webp": {
+    "caption": "Selo Tosor",
+    "alt": "Trska obrubljuje pješčanu obalu jezera, a nad dalekim planinama nebo se žari u toplim bojama zalaska sunca."
+  },
+  "/uploads/places/travelers-pass/travelers-pass-switchbacks.webp": {
+    "caption": "Serpentine na Prijevoju putnika",
+    "alt": "Planinar se penje strmom crvenkastom padinom iznad duge doline."
+  },
+  "/uploads/places/travelers-pass/travelers-pass-tulpar-kol.webp": {
+    "caption": "Jezero Tulpar Kol s Prijevoja putnika",
+    "alt": "Plavo jezero leži usred zelenog pašnjaka pod snježnim vrhovima Pamira."
+  },
+  "/uploads/places/travelers-pass/travelers-pass-view.webp": {
+    "caption": "Pogled s Prijevoja putnika",
+    "alt": "Planinari prelaze preko kamenite padine s koje se pruža pogled na široku dolinu i snježne planine."
+  },
+  "/uploads/places/turnaluu-kol-lake/turnaluu-kol-lake-1.webp": {
+    "caption": "Jezero Turnaluu Kol",
+    "alt": "Planinar stoji uz bistro jezero na čijoj obali rastu četinari i poljsko cvijeće."
+  },
+  "/uploads/places/turnaluu-kol-lake/turnaluu-kol-lake-2.webp": {
+    "caption": "Jezero Turnaluu Kol",
+    "alt": "Izletnici prate stazu koja vodi preko travnate padine s ponekim stablom."
+  },
+  "/uploads/places/uzgen-town/uzgen-town-1.webp": {
+    "caption": "Grad Uzgen",
+    "alt": "Munara se uzdiže iznad krovova i vrtova, a u prvom planu na padini su posjetioci."
+  },
+  "/uploads/places/uzgen-town/uzgen-town-2.webp": {
+    "caption": "Grad Uzgen",
+    "alt": "Prodavač i kupac razgovaraju pored otvorenih vreća s grahom i žitaricama."
+  },
+  "/uploads/plov.jpg": {
+    "caption": "Kirgiski pilav",
+    "alt": "Crvena ljuta papričica leži na vrhu riže i mesa na velikom pladnju."
+  },
+  "/uploads/przhevalsky-museum.jpg": {
+    "caption": "Muzej Przhevalskog",
+    "alt": "Među visokim drvećem stoji mala bijela neoklasicistička zgrada sa stubovima."
+  },
+  "/uploads/reviews/default-avatar-2020-37.jpg": {
+    "caption": "Zalazak sunca na vodi",
+    "alt": "Mali čamac plovi narandžastom vodom između planinskih padina u sjeni."
+  },
+  "/uploads/reviews/default-avatar-2020-6.jpg": {
+    "caption": "Planinski grebeni u zalazak sunca",
+    "alt": "Nizovi planinskih grebena postepeno se gube u daljini pod narandžastim nebom."
+  },
+  "/uploads/reviews/default-avatar.jpg": {
+    "caption": "Snowboarding",
+    "alt": "Snowboarder podiže jednu ruku dok u oštrom zavoju podiže oblak snijega."
+  },
+  "/uploads/reviews/default.jpg": {
+    "caption": "Valovi na pješčanoj plaži",
+    "alt": "Mali valovi zapljuskuju pješčanu plažu pod nebom prošaranim tankim oblacima."
+  },
+  "/uploads/ruhordo.jpg": {
+    "caption": "Ruhordo",
+    "alt": "Bijeli paviljoni nižu se duž obale plavog jezera pod suncem obasjanim planinama."
+  },
+  "/uploads/saimaluu-tash.jpg": {
+    "caption": "Saimaluu Tash",
+    "alt": "Na ravnoj sivoj stijeni među komadima kamenja uklesane su figure."
+  },
+  "/uploads/sarkent-gorge.png": {
+    "caption": "Klisura Sarkent",
+    "alt": "Pravougaone njive na dnu doline između strmih, šumovitih brda."
+  },
+  "/uploads/sary-chelek.jpg": {
+    "caption": "Sary Chelek",
+    "alt": "U planinskom jezeru ogledaju se šumovite padine i udaljeni greben."
+  },
+  "/uploads/sary-jaz.jpg": {
+    "caption": "Sary Jaz",
+    "alt": "Ružičasta svjetlost zalazećeg sunca obasjava snježne vrhove iznad tamne riječne doline."
+  },
+  "/uploads/sary-moinok.jpg": {
+    "caption": "Sary Moinok",
+    "alt": "Snijeg prekriva padine oko jezera, a uz obalu se mjestimično vidi led."
+  },
+  "/uploads/sary-too-mountains.jpg": {
+    "caption": "Planine Sary Too",
+    "alt": "Crvene, žute i sive pruge protežu se preko niza brda izbrazdanih erozijom."
+  },
+  "/uploads/shaar-waterfall.png": {
+    "caption": "Vodopad Shaar",
+    "alt": "Uski vodopad obrušava se niz široku liticu od sive stijene."
+  },
+  "/uploads/shah-fazil.jpg": {
+    "caption": "Shah Fazil",
+    "alt": "Odozgo se vide mauzolej s kupolom i okolne zgrade među drvećem i suhim brdima."
+  },
+  "/uploads/shamshy-gorge.jpg": {
+    "caption": "Klisura Shamshy",
+    "alt": "Potok s kamenitim koritom vijuga kroz livadu obrubljenu četinarima."
+  },
+  "/uploads/shatyly-panorama.jpg": {
+    "caption": "Panorama s vidikovca Shatyly",
+    "alt": "S vidikovca na padini pruža se pogled na svijetle grebene i plave vode jezera Issyk-Kul."
+  },
+  "/uploads/sirota-yurt-camp-tents.jpg": {
+    "caption": "Šatori u kampu s jurtama Sirota",
+    "alt": "Dva šatora jarkih boja na kamenitom tlu pod strmim planinskim padinama."
+  },
+  "/uploads/skazka-canyons.jpeg": {
+    "caption": "Kanjoni Skazka",
+    "alt": "Nazubljeni tornjevi od crvenog pješčenjaka uzdižu se iznad vijugavih grebena pod plavim nebom."
+  },
+  "/uploads/ski-20-2.jpg": {
+    "caption": "Trg Ala-Too",
+    "alt": "Ispred bijele zgrade javne ustanove prostire se širok popločan gradski trg."
+  },
+  "/uploads/sokuluk-gorge.jpg": {
+    "caption": "Klisura Sokuluk",
+    "alt": "Potok s kamenitim koritom teče kroz usku klisuru između travnatih padina."
+  },
+  "/uploads/sokuluk-gorge1.jpg": {
+    "caption": "Klisura Sokuluk",
+    "alt": "Malo jezero ispunjava udolinu između strmih zelenih brda."
+  },
+  "/uploads/son-kol-lake.jpg": {
+    "caption": "Jezero Son Kol",
+    "alt": "Jurta na prostranoj travnatoj ravnici pod tamnim tirkiznim oblacima."
+  },
+  "/uploads/son-kol-night.jpg": {
+    "caption": "Noć na jezeru Son Kol",
+    "alt": "Kroz zidove bijele jurte probija se svjetlost, a u pozadini je noćno nebo."
+  },
+  "/uploads/son-kol.jpg": {
+    "caption": "Son Kol",
+    "alt": "Kroz bistru tirkiznu vodu vidi se kamenje blizu zlatne obale bez drveća."
+  },
+  "/uploads/son-kol1.jpg": {
+    "caption": "Kamp s jurtama na jezeru Son-Kol",
+    "alt": "Bijele jurte na zelenoj travi pod plavim nebom s ponekim oblakom."
+  },
+  "/uploads/son-kol2.jpg": {
+    "caption": "Son Kol",
+    "alt": "Stado prelazi preko prostranog zlatnog pašnjaka, a u daljini se vide snježni vrhovi."
+  },
+  "/uploads/son-kol3.jpg": {
+    "caption": "Jahanje uz jezero Son-Kol",
+    "alt": "Dva jahača idu zemljanim putem kroz prostrani zeleni pašnjak."
+  },
+  "/uploads/son-kol4.jpg": {
+    "caption": "Son Kol",
+    "alt": "Bijele jurte razasute su po zelenoj travi iznad tamnoplavog jezera."
+  },
+  "/uploads/sulaiman-too.jpg": {
+    "caption": "Sulaiman Too",
+    "alt": "Stjenoviti greben planine Sulayman-Too uzdiže se iznad drveća i suhe trave."
+  },
+  "/uploads/supara.jpg": {
+    "caption": "Supara",
+    "alt": "Redovi bijelih jurti na jarkozelenim padinama podno planina."
+  },
+  "/uploads/suusamyr-valley.jpg": {
+    "caption": "Dolina Suusamyr",
+    "alt": "Osamljena jurta s pogledom na prostranu zelenu dolinu i snježne vrhove."
+  },
+  "/uploads/talas-river.jpg": {
+    "caption": "Rijeka Talas",
+    "alt": "U zalazak sunca plitka rijeka vijuga kroz zelenu poplavnu ravnicu."
+  },
+  "/uploads/talas-town.jpg": {
+    "caption": "Grad Talas",
+    "alt": "Pogled odozgo na uređene zelene površine, ceste s drvoredima i zgrade s crvenim krovovima."
+  },
+  "/uploads/tashrabat.jpg": {
+    "caption": "Tashrabat",
+    "alt": "Kameni karavan-saraj stoji na otvorenom prostoru obraslom žutom travom između planinskih grebena."
+  },
+  "/uploads/taygan.jpg": {
+    "caption": "Taygan",
+    "alt": "Dugodlaki pas s tamnim ušima sjedi na planinskoj livadi."
+  },
+  "/uploads/teshik-kol.jpeg": {
+    "caption": "Teshik Kol",
+    "alt": "Voda jarkoplave boje ispunjava planinsku kotlinu između travnatih i stjenovitih padina."
+  },
+  "/uploads/teskey-torpok-pass.jpeg": {
+    "caption": "Prijevoj Teskey Torpok",
+    "alt": "Cesta se u oštrim serpentinama spušta niz strmu, ogoljelu dolinu."
+  },
+  "/uploads/toguz_korgool.jpg": {
+    "caption": "Toguz Korgool",
+    "alt": "Drvena ploča s nizovima malih udubljenja leži na šarenom ćilimu od filca."
+  },
+  "/uploads/toktogul-reservoir.jpg": {
+    "caption": "Akumulacijsko jezero Toktogul",
+    "alt": "Široka plava vodena površina prostire se sve do udaljenih, suhih planina."
+  },
+  "/uploads/tomb-of-asaf-ibn-barkhiya.jpg": {
+    "caption": "Grobnica Asafa Ibn Barkhiye",
+    "alt": "Visoki lučni ulaz od opeke između lisnatih stabala."
+  },
+  "/uploads/too-ashuu-pass.jpg": {
+    "caption": "Prijevoj Too Ashuu",
+    "alt": "Iz zraka se vide oštre serpentine planinske ceste na padinama posutim snijegom."
+  },
+  "/uploads/torugart-pass.jpg": {
+    "caption": "Prijevoj Torugart",
+    "alt": "Asfaltirana cesta vodi preko suhe visoravni prema krševitim vrhovima."
+  },
+  "/uploads/tosh-bulak.jpg": {
+    "caption": "Tosh Bulak",
+    "alt": "Uski vodopad obrušava se niz sivu stijenu prošaranu zelenom mahovinom."
+  },
+  "/uploads/tosor-pass.jpg": {
+    "caption": "Prijevoj Tosor",
+    "alt": "Iznad krivudave ceste strme zelene i crvene padine uzdižu se prema snježnim vrhovima."
+  },
+  "/uploads/tours/33-parrots.jpg": {
+    "caption": "33 papagaja",
+    "alt": "Zemljani put se u oštrim zavojima spušta niz strmu, suhu planinsku padinu."
+  },
+  "/uploads/tours/Supara.jpg": {
+    "caption": "Supara",
+    "alt": "Redovi jurti na jarkozelenim padinama ispod udaljenih vrhova."
+  },
+  "/uploads/tours/ak-say-extended-tour.jpg": {
+    "caption": "Produžena tura kroz Ak Say",
+    "alt": "Duboke jaruge presijecaju svijetlosmeđe grebene kanjona, a na horizontu se vide planine."
+  },
+  "/uploads/tours/ala-archa-national-park-a-day-hike-trip-1.jpg": {
+    "caption": "Jednodnevna pješačka tura kroz Nacionalni park Ala Archa",
+    "alt": "Kamenito korito potoka proteže se kroz zelenu dolinu između šumovitih planinskih padina."
+  },
+  "/uploads/tours/ala-archa-national-park-a-day-hike-trip-2.jpg": {
+    "caption": "Jednodnevna pješačka tura kroz Nacionalni park Ala Archa",
+    "alt": "Uski vodopad prolazi kroz procjep u stijeni okružen jarkozelenim raslinjem."
+  },
+  "/uploads/tours/ala-archa-national-park-a-day-hike-trip-3.jpg": {
+    "caption": "Jednodnevna pješačka tura kroz Nacionalni park Ala Archa",
+    "alt": "Drvena tabla s izrezbarenim natpisom „Ala-Archa“ ispred lisnatih stabala."
+  },
+  "/uploads/tours/ala-archa-national-park-a-day-hike-trip.jpg": {
+    "caption": "Jednodnevna pješačka tura kroz Nacionalni park Ala Archa",
+    "alt": "Iz zraka se vidi planinarski dom s crvenim krovom uz cestu i četinarsku šumu."
+  },
+  "/uploads/tours/ala-too-square.jpg": {
+    "caption": "Trg Ala Too",
+    "alt": "Osoba prelazi trg ispred duge zgrade s nizom lukova."
+  },
+  "/uploads/tours/bel-tam.jpg": {
+    "caption": "Bel Tam",
+    "alt": "Paviljon sa slamnatim krovom natkriva prostor za sjedenje, a u blizini su bijele jurte."
+  },
+  "/uploads/tours/bishkek-car-rental.jpg": {
+    "caption": "Iznajmljivanje automobila u Biškeku",
+    "alt": "Sivi SUV parkiran je na šljunku, a u pozadini se vide planine."
+  },
+  "/uploads/tours/bishkek-city-tour.jpeg": {
+    "caption": "Obilazak Biškeka",
+    "alt": "Pogled odozgo na prostrane trgove i javne zgrade u centru Biškeka."
+  },
+  "/uploads/tours/board-extended-tour-north.jpeg": {
+    "caption": "Produžena tura na sjeveru",
+    "alt": "Dotrajala tabla u ogoljelom krajoliku, sa snježnim obroncima na drugom kraju ravnice."
+  },
+  "/uploads/tours/camping-extended-tour.jpeg": {
+    "caption": "Produžena tura s kampovanjem",
+    "alt": "Zeleni šator među stablima i crvenim cvijećem na travnatoj čistini."
+  },
+  "/uploads/tours/chunkurchak-tour.jpg": {
+    "caption": "Tura kroz Chunkurchak",
+    "alt": "Sunčeve zrake obasjavaju široku zelenu dolinu ispod tamnog planinskog lanca."
+  },
+  "/uploads/tours/chuy-region-highlights-tour.jpg": {
+    "caption": "Obilazak najzanimljivijih mjesta u regiji Chuy",
+    "alt": "Osoba baca snijeg u zrak na rubu strme, snijegom prekrivene doline."
+  },
+  "/uploads/tours/chuy-region-highlights-tour1.jpg": {
+    "caption": "Obilazak najzanimljivijih mjesta u regiji Chuy",
+    "alt": "Grupa ljudi okupila se na kamenitoj stazi između bujnih zelenih padina."
+  },
+  "/uploads/tours/chuy-region-highlights-tour10.jpg": {
+    "caption": "Obilazak najzanimljivijih mjesta u regiji Chuy",
+    "alt": "Zapjenjena voda juri preko kamenja duž travnate obale."
+  },
+  "/uploads/tours/chuy-region-highlights-tour11.jpg": {
+    "caption": "Obilazak najzanimljivijih mjesta u regiji Chuy",
+    "alt": "Stražari u uniformama marširaju u formaciji preko popločanog trga."
+  },
+  "/uploads/tours/chuy-region-highlights-tour12.jpg": {
+    "caption": "Najljepša mjesta u regiji Chuy",
+    "alt": "Osvijetljena kupola džamije i minareti ističu se na tamnoplavom nebu."
+  },
+  "/uploads/tours/chuy-region-highlights-tour13.jpg": {
+    "caption": "Najljepša mjesta u regiji Chuy",
+    "alt": "Osoba u izvezenoj odjeći s plavom maramom na glavi drži buket poljskog cvijeća."
+  },
+  "/uploads/tours/chuy-region-highlights-tour2.jpg": {
+    "caption": "Najljepša mjesta u regiji Chuy",
+    "alt": "Oblaci prolaze iznad kamenite riječne doline između tamnih planinskih padina."
+  },
+  "/uploads/tours/chuy-region-highlights-tour3.jpg": {
+    "caption": "Najljepša mjesta u regiji Chuy",
+    "alt": "Kula Burana uzdiže se iznad travnate ravnice, a u pozadini su snježne planine."
+  },
+  "/uploads/tours/chuy-region-highlights-tour4.jpg": {
+    "caption": "Najljepša mjesta u regiji Chuy",
+    "alt": "Konjanički kip na visokom kamenom postolju pored natkrivene platforme."
+  },
+  "/uploads/tours/chuy-region-highlights-tour5.jpg": {
+    "caption": "Najljepša mjesta u regiji Chuy",
+    "alt": "Visoke topole nižu se duž šljunkovitog riječnog korita pod planinama obavijenim oblacima."
+  },
+  "/uploads/tours/chuy-region-highlights-tour6.jpg": {
+    "caption": "Najljepša mjesta u regiji Chuy",
+    "alt": "Šatori na osunčanoj livadi uz gustu četinarsku šumu."
+  },
+  "/uploads/tours/chuy-region-highlights-tour7.jpg": {
+    "caption": "Najljepša mjesta u regiji Chuy",
+    "alt": "Bistra voda teče preko šarenog kamenja u plitkom koritu."
+  },
+  "/uploads/tours/chuy-region-highlights-tour8.jpg": {
+    "caption": "Najljepša mjesta u regiji Chuy",
+    "alt": "Prostrana polja pružaju se prema planinskom lancu pod gustim sivim oblacima."
+  },
+  "/uploads/tours/chuy-region-highlights-tour9.jpg": {
+    "caption": "Najljepša mjesta u regiji Chuy",
+    "alt": "Vrh kule Burana izdiže se iznad trave na pozadini oblačnog neba."
+  },
+  "/uploads/tours/chuy-ysyk-kol-highlights-tour.jpeg": {
+    "caption": "Najljepša mjesta u regijama Chuy i Ysyk Kol",
+    "alt": "Iza suhih crvenkastosmeđih brežuljaka vidi se plava voda akumulacijskog jezera Orto-Tokoy."
+  },
+  "/uploads/tours/chuy-ysyk-kol-highlights-tour1.jpg": {
+    "caption": "Najljepša mjesta u regijama Chuy i Ysyk Kol",
+    "alt": "Stoka prelazi preko zlatnog pašnjaka pod snježnim planinskim lancem."
+  },
+  "/uploads/tours/chuy-ysyk-kol-highlights-tour2.jpg": {
+    "caption": "Najljepša mjesta u regijama Chuy i Ysyk Kol",
+    "alt": "Dvoje jahača prati zemljani put kroz prostran zeleni pašnjak."
+  },
+  "/uploads/tours/chuy-ysyk-kol-highlights-tour3.jpg": {
+    "caption": "Najljepša mjesta u regijama Chuy i Ysyk Kol",
+    "alt": "Bijele jurte raštrkane su po zelenoj travi iznad plave vode jezera Son-Kol."
+  },
+  "/uploads/tours/chuy-ysyk-kol-highlights-tour4.jpeg": {
+    "caption": "Najljepša mjesta u regijama Chuy i Ysyk Kol",
+    "alt": "Slojevite crvene litice uzdižu se iznad osulina i rijetke trave."
+  },
+  "/uploads/tours/chuy-ysyk-kol-highlights-tour5.jpg": {
+    "caption": "Najljepša mjesta u regijama Chuy i Ysyk Kol",
+    "alt": "Zeleni grebeni nižu se u daljinu pod niskim oblacima."
+  },
+  "/uploads/tours/chuy-ysyk-kol-highlights-tour6.jpg": {
+    "caption": "Najljepša mjesta u regijama Chuy i Ysyk Kol",
+    "alt": "Konj pase pored drveta na uzvisini s pogledom na zelenu dolinu."
+  },
+  "/uploads/tours/chuy-ysyk-kol-highlights-tour7.jpeg": {
+    "caption": "Najljepša mjesta u regijama Chuy i Ysyk Kol",
+    "alt": "Mala okrugla građevina u snijegu uz šumovitu padinu."
+  },
+  "/uploads/tours/chuy-ysyk-kol-highlights-tour8.jpg": {
+    "caption": "Najljepša mjesta u regijama Chuy i Ysyk Kol",
+    "alt": "Blagi brežuljci i skupine drveća pružaju se pod vedrim plavim nebom."
+  },
+  "/uploads/tours/chychkan-extended-tour.jpeg": {
+    "caption": "Produžena tura kroz Chychkan",
+    "alt": "Pjenasta voda juri preko stijena u potoku obrubljenom grmljem i drvećem."
+  },
+  "/uploads/tours/horses-extended-tour-north.jpg": {
+    "caption": "Produžena jahačka tura na sjeveru",
+    "alt": "Posjetioci stoje pored nekoliko osedlanih konja na osunčanoj padini."
+  },
+  "/uploads/tours/hpp-extended-tour.jpeg": {
+    "caption": "Produžena tura po hidroelektranama",
+    "alt": "Betonska brana premošćuje stjenovitu klisuru iznad tirkizne vode."
+  },
+  "/uploads/tours/icons8-forest-48.png": {
+    "caption": "",
+    "alt": "Mala ikona prikazuje zeleno drveće i žuto sunce iznad narandžastog brda."
+  },
+  "/uploads/tours/ketmen-tobo-extended-tour.jpeg": {
+    "caption": "Produžena tura kroz Ketmen Tobo",
+    "alt": "Oronule kamene ruševine iza visoke trave na kamenitom terenu."
+  },
+  "/uploads/tours/kurmanjan-extended-tour.jpeg": {
+    "caption": "Produžena tura Kurmanjan",
+    "alt": "Spomenik s portretom na trgu okruženom drvećem."
+  },
+  "/uploads/tours/kyrgyzstan-adventure-tour.jpg": {
+    "caption": "Avanturistička tura kroz Kirgistan",
+    "alt": "Zeleni brežuljci pružaju se prema vrhovima prošaranim snijegom pod bijelim oblacima."
+  },
+  "/uploads/tours/kyrgyzstan-adventure-tour1.jpg": {
+    "caption": "Avanturistička tura kroz Kirgistan",
+    "alt": "Bijele jurte na travnatoj čistini u podnožju šumovitog brda."
+  },
+  "/uploads/tours/kyrgyzstan-adventure-tour10.jpg": {
+    "caption": "Avanturistička tura kroz Kirgistan",
+    "alt": "Plava površina jezera pruža se prema nizu svijetlih planina."
+  },
+  "/uploads/tours/kyrgyzstan-adventure-tour11.jpg": {
+    "caption": "Avanturistička tura kroz Kirgistan",
+    "alt": "Osunčana trava prekriva dno šumovite doline pod snježnim vrhovima."
+  },
+  "/uploads/tours/kyrgyzstan-adventure-tour12.jpg": {
+    "caption": "Avanturistička tura kroz Kirgistan",
+    "alt": "Na suncu se iznad zelenih padina uzdižu jarkonarandžaste stijene."
+  },
+  "/uploads/tours/kyrgyzstan-adventure-tour13.jpg": {
+    "caption": "Avanturistička tura po Kirgistanu",
+    "alt": "Bijela jurta u podnožju visokih litica od crvenog pješčenjaka."
+  },
+  "/uploads/tours/kyrgyzstan-adventure-tour14.jpg": {
+    "caption": "Avanturistička tura po Kirgistanu",
+    "alt": "Potok kamenitog korita vijuga kroz travnatu ravnicu pod zaobljenim zelenim brdima."
+  },
+  "/uploads/tours/kyrgyzstan-adventure-tour15.jpg": {
+    "caption": "Avanturistička tura po Kirgistanu",
+    "alt": "Između crvenih grebena pruža se pogled na plavo jezero i daleke snježne planine."
+  },
+  "/uploads/tours/kyrgyzstan-adventure-tour16.jpg": {
+    "caption": "Avanturistička tura po Kirgistanu",
+    "alt": "Velika gromada s urezanim motivima leži među razbacanim kamenjem na suhoj ravnici."
+  },
+  "/uploads/tours/kyrgyzstan-adventure-tour17.jpg": {
+    "caption": "Avanturistička tura po Kirgistanu",
+    "alt": "Nazubljeni narandžasti stjenoviti šiljci uzdižu se iznad šipražja u kanjonu oblikovanom erozijom."
+  },
+  "/uploads/tours/kyrgyzstan-adventure-tour18.jpg": {
+    "caption": "Avanturistička tura po Kirgistanu",
+    "alt": "Šumoviti grebeni pod sivim nebom u daljini se gube u magli."
+  },
+  "/uploads/tours/kyrgyzstan-adventure-tour19.jpg": {
+    "caption": "Avanturistička tura po Kirgistanu",
+    "alt": "S travnate padine prošarane kamenjem pruža se pogled na dolinu čije su strme strane obrasle četinarima."
+  },
+  "/uploads/tours/kyrgyzstan-adventure-tour2.jpg": {
+    "caption": "Avanturistička tura po Kirgistanu",
+    "alt": "Drveni crkveni tornjevi sa zelenim krovovima i zlatnim križevima."
+  },
+  "/uploads/tours/kyrgyzstan-adventure-tour20.jpg": {
+    "caption": "Avanturistička tura po Kirgistanu",
+    "alt": "Bijela jedrilica plovi tamnoplavom vodom pod snježnim planinama."
+  },
+  "/uploads/tours/kyrgyzstan-adventure-tour21.jpg": {
+    "caption": "Avanturistička tura po Kirgistanu",
+    "alt": "Tirkizno jezero između stjenovitih obala i padina prekrivenih snijegom."
+  },
+  "/uploads/tours/kyrgyzstan-adventure-tour22.jpg": {
+    "caption": "Avanturistička tura po Kirgistanu",
+    "alt": "Uska dolina između osunčane travnate padine i obronka obraslog zimzelenim drvećem."
+  },
+  "/uploads/tours/kyrgyzstan-adventure-tour23.jpg": {
+    "caption": "Avanturistička tura po Kirgistanu",
+    "alt": "Iza tamnog jezera na prostranoj livadi stoje male bijele jurte, a brda u pozadini prekrivaju oblaci."
+  },
+  "/uploads/tours/kyrgyzstan-adventure-tour24.jpg": {
+    "caption": "Avanturistička tura po Kirgistanu",
+    "alt": "Sitni talasi mreškaju jarkoplavu vodu pod nizom snijegom prekrivenih planina."
+  },
+  "/uploads/tours/kyrgyzstan-adventure-tour25.jpg": {
+    "caption": "Avanturistička tura po Kirgistanu",
+    "alt": "Konji pasu na livadi, a u pozadini se uz jezero pruža niz jurti."
+  },
+  "/uploads/tours/kyrgyzstan-adventure-tour3.jpg": {
+    "caption": "Avanturistička tura po Kirgistanu",
+    "alt": "U prvom planu stoji figura isklesana u kamenu, a iza nje su na otvorenom polju drugi kameni biljezi."
+  },
+  "/uploads/tours/kyrgyzstan-adventure-tour4.jpg": {
+    "caption": "Avanturistička tura po Kirgistanu",
+    "alt": "Nazubljeni planinski vrhovi ogledaju se u bistroj zelenoj vodi uz stjenovitu obalu."
+  },
+  "/uploads/tours/kyrgyzstan-adventure-tour5.jpg": {
+    "caption": "Avanturistička tura po Kirgistanu",
+    "alt": "Dvije strme crvene litice uzdižu se iznad zelenila pored ceste."
+  },
+  "/uploads/tours/kyrgyzstan-adventure-tour6.jpg": {
+    "caption": "Avanturistička tura po Kirgistanu",
+    "alt": "Duboka šumovita dolina sužava se između strmih planinskih padina."
+  },
+  "/uploads/tours/kyrgyzstan-adventure-tour7.jpg": {
+    "caption": "Avanturistička tura po Kirgistanu",
+    "alt": "Livada puna žutog cvijeća pruža se uz jezero pod dalekim planinskim vrhovima."
+  },
+  "/uploads/tours/kyrgyzstan-adventure-tour8.jpg": {
+    "caption": "Avanturistička tura po Kirgistanu",
+    "alt": "Sunce obasjava zlatne grebene izbrazdane erozijom pod tamnim oblacima."
+  },
+  "/uploads/tours/kyrgyzstan-adventure-tour9.jpg": {
+    "caption": "Avanturistička tura po Kirgistanu",
+    "alt": "Potok vijuga kroz kamenitu kotlinu i ulijeva se u tirkizno jezero."
+  },
+  "/uploads/tours/lenin-peak-extended-tour.jpg": {
+    "caption": "Produžena tura do Lenjinovog vrha",
+    "alt": "Planinar na travnatom grebenu ispred širokog vrha prekrivenog snijegom."
+  },
+  "/uploads/tours/manas-airport-transfer.jpg": {
+    "caption": "Transfer s aerodroma Manas",
+    "alt": "Tamni automobil na mokrom asfaltu na kojem se noću odražavaju svjetla aerodroma."
+  },
+  "/uploads/tours/mural-bishkek.jpg": {
+    "caption": "Mural u Biškeku",
+    "alt": "Veliki crno-bijeli portret proteže se preko fasade i prozora zgrade."
+  },
+  "/uploads/tours/oak-park-tour.jpg": {
+    "caption": "Obilazak Hrastovog parka",
+    "alt": "Ljudi šetaju popločanom alejom u parku ispod visokih stabala sa žutim lišćem."
+  },
+  "/uploads/tours/ozgon-extended-tour.jpeg": {
+    "caption": "Produženi obilazak Ozgona",
+    "alt": "Skele okružuju bogato ukrašenu zgradu od opeke s dva uvučena luka."
+  },
+  "/uploads/tours/ozgon-tower-extended-tour.jpeg": {
+    "caption": "Produženi obilazak kule u Ozgonu",
+    "alt": "Munara od opeke uzdiže se iznad travnjaka i drveća u kompleksu u Uzgenu."
+  },
+  "/uploads/tours/peak-extended-tour.jpg": {
+    "caption": "Produžena tura do vrha",
+    "alt": "Tri jurte na prostranom pašnjaku pod širokom planinskom padinom prekrivenom snijegom."
+  },
+  "/uploads/tours/sary-chelek-2-extended-tour.jpg": {
+    "caption": "Iznad jezera Sary-Chelek",
+    "alt": "Sa stjenovitog obronka pruža se pogled na šumovite doline i daleke plavičaste grebene."
+  },
+  "/uploads/tours/sary-chelek-3-extended-tour.jpg": {
+    "caption": "Pogled na jezero Sary-Chelek s obale",
+    "alt": "Plava voda jezera ispunjava usku kotlinu između padina obraslih borovima i stjenovitih vrhova."
+  },
+  "/uploads/tours/sary-chelek-extended-tour.jpeg": {
+    "caption": "Proširena tura po jezeru Sary Chelek",
+    "alt": "Pramac čamca na napuhavanje usmjeren je prema šumovitim obalama s druge strane jezera."
+  },
+  "/uploads/tours/sary-chelek-view-extended-tour.jpg": {
+    "caption": "Pogled na Sary Chelek tokom proširene ture",
+    "alt": "Niz plavih jezera vijuga kroz zelenu šumu pod visokim planinskim grebenima."
+  },
+  "/uploads/tours/son-kol-winter-extended-tour-north.jpg": {
+    "caption": "Proširena zimska tura po sjevernoj obali jezera Son Kol",
+    "alt": "Led prekriva veći dio jezera uz travnatu obalu, a u daljini se vide snježne padine."
+  },
+  "/uploads/tours/song-kul-horse-riding-tour/01-song-kul-horse-trek.webp": {
+    "caption": "Na konjima iznad jezera Song-Kul",
+    "alt": "Dvoje jahača spušta se niz travnatu padinu prema jezeru Song-Kul pod ružičastim i zlatnim nebom."
+  },
+  "/uploads/tours/song-kul-horse-riding-tour/02-lake-at-dawn.webp": {
+    "caption": "Zora na jezeru Song-Kul",
+    "alt": "Sunce na izlasku ogleda se u jezeru, a u prvom planu je travnata obala."
+  },
+  "/uploads/tours/song-kul-horse-riding-tour/03-kyzart-guide.webp": {
+    "caption": "Priprema konja u selu Kyzart",
+    "alt": "Vodič namješta opremu na smeđem konju pored seoske zgrade."
+  },
+  "/uploads/tours/song-kul-horse-riding-tour/04-kilemche-trail.webp": {
+    "caption": "Stazom kroz Kilemche",
+    "alt": "Između konjskih ušiju vidi se uska staza koja prati potok kroz zelenu planinsku dolinu."
+  },
+  "/uploads/tours/song-kul-horse-riding-tour/05-kilemche-yurt.webp": {
+    "caption": "Jurta u dolini Kilemche",
+    "alt": "Jurta stoji kraj kamenitog potoka, a u blizini pase konj."
+  },
+  "/uploads/tours/song-kul-horse-riding-tour/06-riding-to-pass.webp": {
+    "caption": "Uspon prema prijevoju",
+    "alt": "Jahači se penju uz strmu travnatu padinu pod planinama prošaranim snijegom."
+  },
+  "/uploads/tours/song-kul-horse-riding-tour/07-song-kul-view.webp": {
+    "caption": "Prvi pogled na jezero Song-Kul s prijevoja",
+    "alt": "Između travnatih padina posutih ljubičastim cvijećem ukazuje se plavo jezero."
+  },
+  "/uploads/tours/song-kul-horse-riding-tour/08-yurt-interior.webp": {
+    "caption": "Unutrašnjost jurte na jezeru Song-Kul",
+    "alt": "Crvene krovne letve sastaju se na obruču oko otvora na vrhu jurte, iznad šarenih tepiha i sjedišta s jastucima."
+  },
+  "/uploads/tours/song-kul-horse-riding-tour/09-lakeside-horse.webp": {
+    "caption": "Predah na obali jezera Song-Kul",
+    "alt": "Osoba stoji pored osedlanog konja uz samu vodu."
+  },
+  "/uploads/tours/song-kul-horse-riding-tour/10-kyzart-descent.webp": {
+    "caption": "Spust prema selu Kyzart",
+    "alt": "Dvoje jahača spušta se stazom prema selu u širokoj dolini."
+  },
+  "/uploads/tours/song-kul-horse-riding-tour/11-horse-portrait.webp": {
+    "caption": "Konj za jahanje po stazama u selu Kyzart",
+    "alt": "Smeđi konj s uzdom stoji kraj drvene ograde, a iza njega se vide planine."
+  },
+  "/uploads/tours/south-park.jpg": {
+    "caption": "Južni park",
+    "alt": "Između drvenih greda odozdo se vidi kružna drvena rešetka na krovu."
+  },
+  "/uploads/tours/sulaiman-too-extended-tour.jpeg": {
+    "caption": "Proširena tura po planini Sulaiman Too",
+    "alt": "Pogled s padine na grad Osh pod sumagličastim nebom."
+  },
+  "/uploads/tours/supara-tour.jpg": {
+    "caption": "Obilazak kompleksa Supara",
+    "alt": "Niz bijelih jurti proteže se duž travnate padine iznad šumovite doline."
+  },
+  "/uploads/tours/suusamyr-extended-tour.jpg": {
+    "caption": "Proširena tura po dolini Suusamyr",
+    "alt": "Velika bijela jurta stoji na prostranoj livadi pod visokim, nagomilanim oblacima."
+  },
+  "/uploads/tours/suusamyr-night-extended-tour.jpg": {
+    "caption": "Proširena noćna tura po dolini Suusamyr",
+    "alt": "Osvijetljene jurte na livadi u mraku pod tamnoplavim nebom."
+  },
+  "/uploads/tours/suusamyr2-extended-tour.jpg": {
+    "caption": "Kamp u dolini Suusamyr",
+    "alt": "Na osunčanoj zelenoj padini stoje crvena građevina i metalni okvir."
+  },
+  "/uploads/tours/toktogul-day-extended-tour.jpeg": {
+    "caption": "Proširena dnevna tura po Toktogulu",
+    "alt": "Svijetla betonska konstrukcija pruža se preko suhe, kamenite doline."
+  },
+  "/uploads/tours/toktogul-extended-tour.jpg": {
+    "caption": "Proširena tura po Toktogulu",
+    "alt": "Tirkizna voda vijuga kroz klisuru strmih, stjenovitih litica, a uz nju se pruža uska cesta."
+  },
+  "/uploads/tours/ysyk-kol-extended-tour-north.jpg": {
+    "caption": "Proširena tura po sjevernoj obali jezera Ysyk Kol",
+    "alt": "Mali valovi zapljuskuju široku pješčanu plažu uz mirnu plavu vodu."
+  },
+  "/uploads/tours/yurt-extended-tour-north.jpg": {
+    "caption": "Proširena tura po jurtama na sjeveru",
+    "alt": "Tri bijele jurte na prostranom pašnjaku, sa snježnim planinama u daljini."
+  },
+  "/uploads/tulpar-kol.jpeg": {
+    "caption": "Jezero Tulpar Kol",
+    "alt": "Snježni vrhovi i zelene padine ogledaju se u mirnoj vodi jezera."
+  },
+  "/uploads/tunduk.jpg": {
+    "caption": "Tunduk",
+    "alt": "Rese jarkih boja vise ispod okruglog obruča na vrhu krova jurte."
+  },
+  "/uploads/tuz-kol.jpg": {
+    "caption": "Jezero Tuz Kol",
+    "alt": "Okruglo plavo jezero leži u plitkoj travnatoj udolini pod dugim prugama oblaka."
+  },
+  "/uploads/victory-peak.jpg": {
+    "caption": "Vrh pobjede",
+    "alt": "Iza prostranstva sivih stijena i leda uzdižu se planine prekrivene snijegom."
+  },
+  "/uploads/victory-square.jpg": {
+    "caption": "Spomenik na Trgu pobjede",
+    "alt": "Zakrivljeni kameni lukovi spajaju se iznad otvorenog prostora spomen-trga."
+  },
+  "/uploads/waterfall-son-kol.jpeg": {
+    "caption": "Vodopad kod jezera Son Kol",
+    "alt": "Voda izbija kroz uski otvor u smeđoj stijeni."
+  },
+  "/uploads/ysyk-ata-gorge.jpg": {
+    "caption": "Klisura Ysyk Ata",
+    "alt": "Potok vijuga suhim dnom doline prema nazubljenim vrhovima prekrivenim snijegom."
+  },
+  "/uploads/ysyk-ata.jpg": {
+    "caption": "Ysyk Ata",
+    "alt": "Korito potoka, tek malo posuto snijegom, pruža se između stjenovitih padina pod nizom planinskih vrhova."
+  },
+  "/uploads/ysyk-ata_DbXC3oh.jpg": {
+    "caption": "Snijeg u dolini Ysyk-Ata",
+    "alt": "Duž široke, stjenovite planinske doline mjestimično se zadržao snijeg."
+  }
+}
