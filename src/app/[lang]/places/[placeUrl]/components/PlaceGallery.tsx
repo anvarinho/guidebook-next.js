@@ -1,4 +1,6 @@
 'use client';
+import dynamic from 'next/dynamic';
+import type { GalleryPhoto } from '@/lib/galleryPhotos';
 import ArrowIcon from '@/components/ArrowIcon';
 import { useCallback, useEffect, useRef, useState, type PointerEvent, type SyntheticEvent } from 'react';
 import Image from 'next/image';
@@ -7,10 +9,12 @@ import { imagePlaceholder } from '@/lib/imagePlaceholder';
 import styles from '../page.module.css';
 import type { PlaceGalleryCopy } from './place-gallery-labels';
 
+const PhotoViewer = dynamic(() => import('./PhotoViewer'), { ssr: false });
+
 type PendingPhoto = { index: number; token: number };
 
-export default function PlaceGallery({ images, name, copy: t, priority = true, blurDataURLs = [], detail = false, transitionName }: {
-  images: string[]; name: string; copy: PlaceGalleryCopy; priority?: boolean; blurDataURLs?: string[]; detail?: boolean; transitionName?: string;
+export default function PlaceGallery({ photos, name, copy: t, priority = true, detail = false, transitionName }: {
+  photos: GalleryPhoto[]; name: string; copy: PlaceGalleryCopy; priority?: boolean; detail?: boolean; transitionName?: string;
 }) {
   const [index, setIndex] = useState(0);
   const [pending, setPending] = useState<PendingPhoto | null>(null);
@@ -20,7 +24,9 @@ export default function PlaceGallery({ images, name, copy: t, priority = true, b
   const requestedIndex = useRef<number | null>(null);
   const requestToken = useRef(0);
   const pointerStart = useRef<{ x: number; y: number; pointerId: number } | null>(null);
-  const imageUrl = useCallback((path: string) => `${process.env.NEXT_PUBLIC_URL}/${path}`, []);
+  const [viewing, setViewing] = useState(false);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const swiped = useRef(false);
 
   const selectPhoto = useCallback((target: number) => {
     if (target === activeIndex.current) {
@@ -58,10 +64,10 @@ export default function PlaceGallery({ images, name, copy: t, priority = true, b
   }, []);
 
   const move = useCallback((step: -1 | 1) => {
-    if (images.length < 2) return;
+    if (photos.length < 2) return;
     const base = requestedIndex.current ?? activeIndex.current;
-    selectPhoto((base + step + images.length) % images.length);
-  }, [images.length, selectPhoto]);
+    selectPhoto((base + step + photos.length) % photos.length);
+  }, [photos.length, selectPhoto]);
 
   useEffect(() => {
     // The first thumbnail starts in view; avoid a layout read during hydration.
@@ -79,7 +85,8 @@ export default function PlaceGallery({ images, name, copy: t, priority = true, b
   }, [index]);
 
   const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
-    if (!detail || event.pointerType === 'mouse' || images.length < 2) return;
+    swiped.current = false;
+    if (event.pointerType === 'mouse' || photos.length < 2) return;
     pointerStart.current = { x: event.clientX, y: event.clientY, pointerId: event.pointerId };
   };
   const onPointerUp = (event: PointerEvent<HTMLDivElement>) => {
@@ -88,11 +95,16 @@ export default function PlaceGallery({ images, name, copy: t, priority = true, b
     if (!start || start.pointerId !== event.pointerId) return;
     const dx = event.clientX - start.x;
     const dy = event.clientY - start.y;
-    if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.25) move(dx < 0 ? 1 : -1);
+    if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+      swiped.current = true;
+      move(dx < 0 ? 1 : -1);
+    }
   };
 
-  if (!images.length) return null;
+  if (!photos.length) return null;
 
+  const photo = photos[index];
+  const alt = photo.alt || `${name} — ${t[3]} ${index + 1}`;
   const sizes = "(max-width: 600px) calc(100vw - 32px), (max-width: 991px) calc(100vw - 48px), (max-width: 1280px) calc(100vw - 80px), 1200px";
 
   return (
@@ -108,27 +120,37 @@ export default function PlaceGallery({ images, name, copy: t, priority = true, b
       <div className={styles.galleryStage} role={detail ? 'group' : undefined}
         aria-label={detail ? t[0] : undefined}
         aria-busy={detail ? pending !== null : undefined}
-        tabIndex={detail && images.length > 1 ? 0 : undefined}
         onPointerDown={onPointerDown} onPointerUp={onPointerUp} onPointerCancel={() => { pointerStart.current = null; }}>
         <ViewTransition name={transitionName} share="morph" default="none">
         <div className={styles.galleryPhotoViewport} data-motion={priority ? undefined : 'settle'}>
           <div className={styles.galleryPhoto} key={`photo-${index}`}>
-            <Image src={imageUrl(images[index])} alt={`${name} — ${t[3]} ${index + 1}`}
+            <Image src={photo.src} alt={alt}
               fill sizes={sizes} preload={detail && priority && index === 0}
               quality={detail && index === 0 ? 60 : undefined}
               fetchPriority={priority && index === 0 ? 'high' : undefined}
               loading={detail || (priority && index === 0) ? 'eager' : 'lazy'}
-              {...(detail && priority && index === 0 ? { placeholder: 'empty' as const } : imagePlaceholder(blurDataURLs[index]))} />
+              {...(detail && priority && index === 0 ? { placeholder: 'empty' as const } : imagePlaceholder(photo.blur))} />
           </div>
           {pending && <div className={`${styles.galleryPhoto} ${styles.galleryPhotoPreload}`} key={`photo-${pending.index}`}>
-            <Image src={imageUrl(images[pending.index])} alt="" aria-hidden
-              fill sizes={sizes} quality={detail && pending.index === 0 ? 60 : undefined} loading="eager" {...imagePlaceholder(blurDataURLs[pending.index])}
+            <Image src={photos[pending.index].src} alt="" aria-hidden
+              fill sizes={sizes} quality={detail && pending.index === 0 ? 60 : undefined} loading="eager" {...imagePlaceholder(photos[pending.index].blur)}
               onLoad={event => { void commitLoadedPhoto(event, pending); }}
               onError={() => failPendingPhoto(pending)} />
           </div>}
         </div>
         </ViewTransition>
-        {images.length > 1 && <>
+        <button type="button" ref={trigger} className={styles.expand} aria-haspopup="dialog"
+          aria-label={`${t[0]} — ${photo.caption || alt}`}
+          onClick={event => {
+            if (event.detail && swiped.current) return;
+            selectPhoto(index);
+            setViewing(true);
+          }}>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+            <path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/>
+          </svg>
+        </button>
+        {photos.length > 1 && <>
           <button type="button" className={`${styles.galleryControl} ${styles.previous}`}
             onClick={() => move(-1)} aria-label={t[1]}>
             <span aria-hidden="true"><ArrowIcon direction="left"/></span>
@@ -137,13 +159,20 @@ export default function PlaceGallery({ images, name, copy: t, priority = true, b
             onClick={() => move(1)} aria-label={t[2]}>
             <span aria-hidden="true"><ArrowIcon direction="right"/></span>
           </button>
-          <span className={styles.galleryCounter} aria-live="polite" aria-atomic="true">{index + 1} / {images.length}</span>
+          <span className={styles.galleryCounter} aria-live="polite" aria-atomic="true">{index + 1} / {photos.length}</span>
         </>}
       </div>
-      {images.length > 1 && <div ref={thumbnails} className={styles.thumbnails}>
-        {images.map((image, i) => <button type="button" key={`${image}-${i}`}
+      {photo.caption && <p className={styles.photoCaption} dir="auto">{photo.caption}</p>}
+      {viewing && <PhotoViewer photos={photos} initialIndex={index} name={name} copy={t}
+        onDismiss={selected => {
+          setViewing(false);
+          selectPhoto(selected);
+          trigger.current?.focus({ preventScroll: true });
+        }} />}
+      {photos.length > 1 && <div ref={thumbnails} className={styles.thumbnails}>
+        {photos.map((image, i) => <button type="button" key={`${image.src}-${i}`}
           aria-label={`${t[3]} ${i + 1}`} aria-pressed={index === i} onClick={() => selectPhoto(i)}>
-          <Image {...imagePlaceholder(blurDataURLs[i])} src={imageUrl(image)} alt="" fill sizes="(max-width: 600px) 72px, 88px" />
+          <Image {...imagePlaceholder(image.blur)} src={image.src} alt="" fill sizes="(max-width: 600px) 72px, 88px" />
         </button>)}
       </div>}
     </section>

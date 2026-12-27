@@ -1,6 +1,6 @@
 import { isRtlLocale } from '@/lib/localeMetadata';
 import getBase64 from '@/lib/getLocalBase64';
-import getBlurredDataUrls from '@/lib/getBlurredDataUrls';
+import { galleryPhotos } from '@/lib/galleryPhotos';
 import ArrowIcon from '@/components/ArrowIcon';
 import styles from '../page.module.css';
 import { Suspense } from 'react';
@@ -59,7 +59,7 @@ export default async function PlaceArticle({ promise, lang }: {
         </div>
       </header>
       <div data-motion="leave">
-        <PlaceGallery key={`${place.url}:${lang}`} blurDataURLs={getBlurredDataUrls(place.images)} images={place.images} name={place.name} copy={placeGalleryLabels(lang)} detail transitionName={`place-${place.url}`}/>
+        <PlaceGallery key={`${place.url}:${lang}`} photos={await galleryPhotos(place.images, lang)} name={place.name} copy={placeGalleryLabels(lang)} detail transitionName={`place-${place.url}`}/>
       </div>
 
       <div className={styles.articleLayout} data-motion="takeover">

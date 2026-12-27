@@ -28,6 +28,7 @@
 .info { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 22px; font-size: 13px; line-height: 1.6; color: rgba(var(--foreground-rgb), .6); }
 .gallery { margin-bottom: 52px; }
 .galleryStage {
+  touch-action: pan-y pinch-zoom;
   position: relative;
   aspect-ratio: 2 / 1;
   border-radius: 24px;
@@ -35,13 +36,11 @@
   background: rgba(var(--foreground-rgb), .06);
   isolation: isolate;
 }
-.gallery[data-detail] .galleryStage { touch-action: pan-y; }
 .galleryPhotoViewport { position: absolute; inset: 0; }
 .gallery[data-detail] .galleryPhotoViewport { inset: -2%; transform: scale(1.015); }
 .galleryPhoto { position: absolute; inset: 0; overflow: hidden; }
 .galleryPhoto :global(img) { object-fit: cover; }
 .gallery[data-detail] .galleryPhotoPreload { z-index: 1; opacity: 0; pointer-events: none; }
-.gallery[data-detail] .galleryStage:focus-visible { outline: 3px solid var(--main-active-color); outline-offset: 4px; }
 .galleryControl {
   position: absolute;
   top: 50%;
@@ -52,23 +51,23 @@
   height: 48px;
   border: 1px solid rgba(255,255,255,.4);
   border-radius: 50%;
-  background: rgba(0,0,0,.48);
+  background: rgb(12 15 18 / 54%);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   color: white;
   font-size: 24px;
   cursor: pointer;
 }
-.galleryControl:hover { background: rgba(0,0,0,.75); }
+.galleryControl:hover { background: rgb(0 0 0 / 78%); border-color: var(--main-active-color); }
 .gallery[data-detail] .galleryControl:active { transform: translateY(-50%) scale(.96); }
 .gallery[data-detail] .galleryControl:focus-visible { outline: 2px solid white; outline-offset: 3px; }
 .previous { left: 20px; }
 .next { right: 20px; }
-.galleryCounter { position: absolute; bottom: 20px; right: 20px; padding: 7px 14px; border-radius: 999px; background: rgba(0,0,0,.6); color: white; font-size: 13px; font-variant-numeric: tabular-nums; }
+.galleryCounter { pointer-events: none; position: absolute; bottom: 20px; right: 20px; padding: 7px 14px; border-radius: 999px; background: rgba(0,0,0,.6); color: white; font-size: 13px; font-variant-numeric: tabular-nums; }
 .thumbnails { display: flex; gap: 10px; overflow-x: auto; padding: 14px 4px 4px; scrollbar-width: thin; }
 .thumbnails button { position: relative; flex: 0 0 88px; height: 62px; border: 2px solid transparent; border-radius: 10px; overflow: hidden; background: rgba(var(--foreground-rgb), .08); cursor: pointer; opacity: .6; }
 .thumbnails button img { object-fit: cover; }
-.thumbnails button[aria-pressed="true"] { border-color: var(--main-active-color); opacity: 1; }
+.thumbnails button[aria-pressed="true"] { border-color: transparent; outline: 2px solid var(--main-active-color); outline-offset: 1px; opacity: 1; }
 .thumbnails button:hover { opacity: 1; }
 .gallery[data-detail] .thumbnails button:active { transform: scale(.97); }
 .gallery[data-detail] .thumbnails button:focus-visible { outline: 2px solid var(--main-active-color); outline-offset: 3px; }
@@ -212,3 +211,134 @@
   .related { margin-top: 44px; padding-top: 28px; }
   .relatedGrid { grid-template-columns: 1fr; }
 }
+
+.expand {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 14px;
+  background: transparent;
+  border: 0;
+  color: white;
+  cursor: zoom-in;
+}
+.expand svg, .viewer header button {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  border: 1px solid rgb(255 255 255 / 36%);
+  border-radius: 50%;
+  background: rgb(12 15 18 / 54%);
+  backdrop-filter: blur(12px);
+  color: white;
+}
+.expand:hover svg, .viewer header button:hover {
+  border-color: var(--main-active-color);
+  background: rgb(0 0 0 / 78%);
+}
+.gallery .expand:focus-visible { outline: 3px solid white; outline-offset: -6px; }
+.photoCaption {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -.01em;
+  overflow-wrap: anywhere;
+}
+.photoCaption::before {
+  content: "";
+  flex: 0 0 22px;
+  height: 2px;
+  background: var(--main-active-color);
+}
+:global(html):has(.viewer[open]) { overflow: hidden; }
+.viewer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+  border: 0;
+  isolation: isolate;
+  overflow: hidden;
+  background: #0c0e11;
+  color: white;
+}
+.viewer[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+.ambient {
+  position: absolute;
+  inset: -12%;
+  z-index: -1;
+  background: center / cover no-repeat;
+  filter: blur(60px);
+  opacity: .23;
+}
+.viewer header {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  padding: 16px clamp(16px, 3vw, 48px);
+}
+.viewer header strong {
+  margin-right: auto;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: clamp(16px, 1.6vw, 22px);
+  font-weight: 600;
+  letter-spacing: -.03em;
+}
+.viewer header > span { flex: none; font-size: 14px; font-variant-numeric: tabular-nums; }
+.viewer header span span { margin-inline: 4px; color: var(--main-active-color); }
+.viewer header button { flex: none; cursor: pointer; }
+.viewer button:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+.viewerStage {
+  position: relative;
+  margin-inline: 88px;
+  display: grid;
+  place-items: center;
+  touch-action: pan-y pinch-zoom;
+}
+.viewerStage img { object-fit: contain; }
+.viewerFooter {
+  display: grid;
+  place-items: center;
+  min-height: 76px;
+  padding: 14px 24px;
+}
+.viewer p {
+  text-align: center;
+  font-size: clamp(15px, 1.4vw, 19px);
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: -.015em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+@media (max-width: 760px) {
+  .viewer header { gap: 12px; padding-block: 12px; }
+  .viewerStage { margin-inline: 0; }
+  .viewerFooter { position: relative; padding-inline: 72px; }
+}
+@media (max-height: 500px) {
+  .viewer header { padding-block: 4px; }
+  .viewerFooter { min-height: 52px; padding-block: 4px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .viewerStage img { animation: photoIn .22s ease-out; }
+  .galleryControl, .expand svg, .viewer header button, .thumbnails button {
+    transition: opacity .18s, background-color .18s, border-color .18s;
+  }
+}
+@keyframes photoIn { from { opacity: .4; } to { opacity: 1; } }
