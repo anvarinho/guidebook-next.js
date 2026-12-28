@@ -1,0 +1,11 @@
+.directory {max-width:1200px;margin:auto;padding:7rem clamp(1rem,4vw,3rem);overflow-wrap:anywhere}
+.directory h1 {font-size:clamp(2rem,5vw,4.5rem);line-height:1.13;max-width:25ch;text-wrap:balance}
+.links {display:flex;gap:.6rem;flex-wrap:wrap;margin-block:2rem}
+.links a {border:1px solid currentColor;border-radius:2rem;padding:.6rem 1rem}
+.directory section {border-top:1px solid rgb(var(--foreground-rgb)/.2);padding-block:2rem;scroll-margin-top:6rem}
+.directory h2 {font-size:clamp(1.4rem,3vw,2rem)}
+.directory small {font-size:.65em;opacity:.7}
+.directory ul {columns:16rem 3;list-style:none;padding:0;margin-top:1rem}
+.directory li {break-inside:avoid}
+.directory li a {display:block;padding-block:.55rem}
+.directory a:hover,.directory a:focus-visible {text-decoration:underline;text-underline-offset:.25em}

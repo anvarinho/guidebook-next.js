@@ -362,7 +362,7 @@ case "cat": return (
   }
 }
 
-export default function Transfers({ lang }: { lang: Locale }) {
+export default function Transfers({ lang, breadcrumbs }: { lang: Locale; breadcrumbs: React.ReactNode }) {
   const t = useTransferText();
   const router = useRouter();
   const { destination, vehicle, sort, ids, startingFare, published, message, shortlist, comparing, setComparing, toggleProvider, status, comparisonOpen, openComparison, closeComparison, formRef, submitTrip, updateTrip, changeRoute, today, handoff, copyTrip, shareRoute, copyFallback, copyRef, compareButtonRef, comparisonRef, menuOpen, setMenuOpen, menuButtonRef, navRef, headerRef, handleNavBlur, navigateRoute, year } = useTransferDirectory(t);
@@ -466,9 +466,7 @@ export default function Transfers({ lang }: { lang: Locale }) {
     <main id="main">
       <section className="hero-section">
         <div className="container">
-          <nav className="breadcrumbs" aria-label={t("Breadcrumb")}>
-            <a href={`/${lang}`}>{t("Home")}</a><span>/</span><a href={`/${lang}/places`}>{t("Kyrgyzstan")}</a><span>/</span><span aria-current="page">{t("Airport transfers")}</span>
-          </nav>
+          {breadcrumbs}
           <div className="hero-grid">
             <div className="hero-copy">
               <p className="eyebrow">{t("PRIVATE AIRPORT TRANSFERS · KYRGYZSTAN")}</p>

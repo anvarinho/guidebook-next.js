@@ -1,3 +1,4 @@
+import {tripLabels} from '@/lib/tripLabels';
 import { isRtlLocale } from '@/lib/localeMetadata';
 
 import additionalAppHeadings from '@/translations/ui/app-lang-Components-Footer-tsx-appHeadings.json';
@@ -68,6 +69,7 @@ export default async function Footer({ lang }: { lang: Locale }) {
                 <h3 id={`footer-section-${index}`}>{section.title}</h3>
                 {section.links ? (
                   <ul className={styles.links}>
+                    {index===0 && <li><Link className={styles.link} prefetch={false} href={`/${lang}/trip`}>{tripLabels(lang)[4]}</Link></li>}
                     {section.links.map(link => {
                       const external = /^https?:\/\//.test(link.url)
                       const href = external || link.url === '/privacy-policy' ? link.url : `/${lang}${link.url}`

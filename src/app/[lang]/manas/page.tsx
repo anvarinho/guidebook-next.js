@@ -1,3 +1,8 @@
+import Breadcrumbs from '@/components/Breadcrumbs';
+import JsonLd from '@/components/JsonLd';
+import { breadcrumbList, trail } from '@/lib/breadcrumbs';
+import { graph, webPage } from '@/lib/structuredData';
+import { getDictionary } from '@/lib/dictionary';
 import { localeMetadata } from "@/lib/localeMetadata";
 import type { Metadata, Viewport } from "next";
 import "../../cormorant-sc.css";
@@ -5,7 +10,7 @@ import assets from "./assets.json";
 import Manas from "./Manas";
 import { interactiveMessages } from "./interactive-messages";
 import ManasContent from "./ManasContent";
-import { absoluteSiteUrl, localizedPageAlternates, safeJsonLd } from "@/lib/seo";
+import { absoluteSiteUrl, localizedPageAlternates } from "@/lib/seo";
 import type { Locale } from "@/lib/i18n.config";
 import { getManasMessages, manasLanguages } from "./translations";
 import "./manas.css";
@@ -40,12 +45,13 @@ export const viewport: Viewport = { themeColor: [
 
 export default async function ManasPage(props: PageProps) {
   const params = await props.params;
-  const messages = await getManasMessages(params.lang);
-  return <Manas className="font-manas-panel" key={params.lang} messages={interactiveMessages(messages)} language={manasLanguages[params.lang]}><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd({
-    "@context": "https://schema.org", "@type": "WebPage",
-    name: messages.metaTitle, description: messages.metaDescription,
-    url: absoluteSiteUrl(`${params.lang}/manas`), inLanguage: manasLanguages[params.lang],
-    image: absoluteSiteUrl("manas/manas-hero.jpg"),
-    isPartOf: { "@type": "WebSite", name: "GuideBook of Kyrgyzstan", url: absoluteSiteUrl("/") },
-  }) }} /><ManasContent messages={messages} /></Manas>;
+  const [messages,{page}] = await Promise.all([getManasMessages(params.lang),getDictionary(params.lang)]);
+  const crumbs = trail(params.lang,page,'manas',messages.s004);
+  const data = graph(webPage(params.lang,crumbs,'WebPage',{
+    name:messages.metaTitle,description:messages.metaDescription,image:absoluteSiteUrl('manas/manas-hero.jpg'),
+  }),breadcrumbList(crumbs));
+  return <Manas className="font-manas-panel" key={params.lang} messages={interactiveMessages(messages)} language={manasLanguages[params.lang]}>
+    <JsonLd data={data}/>
+    <ManasContent messages={messages} breadcrumbs={<Breadcrumbs items={crumbs}/>}/>
+  </Manas>;
 }

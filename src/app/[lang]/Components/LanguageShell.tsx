@@ -1,4 +1,5 @@
 "use client";
+import Recent from './Recent';
 
 import { useSelectedLayoutSegment } from "next/navigation";
 import type { ReactNode } from "react";
@@ -15,9 +16,10 @@ export default function LanguageShell({ children, navbar, footer, controls, load
   children: ReactNode; navbar: ReactNode; footer: ReactNode; controls: ReactNode; loadingLabel: string;
 }) {
   const segment = useSelectedLayoutSegment();
-  const showSun = segment === "places" || segment === "tours" || segment === "articles" || segment === "about";
+  const showSun = segment === "destination-pages" || segment === "places" || segment === "tours" || segment === "articles" || segment === "about";
   if (segment === "manas-airport-transfers" || segment === "contact") return <>{children}</>;
   return <main className={styles.main} data-page={segment === "manas" ? "manas" : undefined}>
+    <Recent/>
     <PlaceScrollReset />
     {navbar}
     <section className={[styles.section, showSun && sunStyles.page, segment === "about" && sunStyles.aboutPage].filter(Boolean).join(" ")}

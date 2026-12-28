@@ -1,6 +1,6 @@
 import { isRtlLocale } from '@/lib/localeMetadata';
 import ArrowIcon from '@/components/ArrowIcon';
-import { siteUrl, absoluteSiteUrl, author, localizedPageAlternates } from "@/lib/seo";
+import { siteUrl, author, listingAlternates } from "@/lib/seo";
 import styles from './articles.module.css';
 import shared from '../places/page.module.css';
 import { Metadata } from 'next';
@@ -10,7 +10,10 @@ import getAllArticles from '@/lib/getAllArticles';
 import ArticleListItem from './components/ArticleListItem';
 import { Suspense } from 'react';
 import LoadingSpinner from '../Components/LoadingSpinner';
-import Meta from './meta';
+import Breadcrumbs from '@/components/Breadcrumbs';
+import JsonLd from '@/components/JsonLd';
+import { contentTrail } from '@/lib/breadcrumbs';
+import { collectionGraph } from '@/lib/structuredData';
 
 export default async function Articles(props: { params: Promise<{ lang: Locale }> }) {
   const params = await props.params;
@@ -22,12 +25,13 @@ export default async function Articles(props: { params: Promise<{ lang: Locale }
   const [{ page }, articles] = await Promise.all([getDictionary(lang), getAllArticles(lang)]);
   const featured = articles.length >= 3;
 
+  const crumbs = contentTrail(lang, page, 'articles');
   return (
     <div className={shared.main} dir={isRtlLocale(lang) ? 'rtl' : 'ltr'}>
-      <Meta articles={articles} lang={lang} page={page}/>
+      <JsonLd data={collectionGraph(lang, 'articles', crumbs, page.articles, articles)}/>
       <header className={`${shared.pageIntro} ${styles.intro}`}>
         <div className={shared.introTitle}>
-          <p className={shared.eyebrow}>{page.articles.name}</p>
+          <Breadcrumbs items={crumbs}/>
           <h1>{page.articles.title}</h1>
         </div>
         <div className={shared.introAside}>
@@ -65,6 +69,7 @@ export async function generateMetadata(
     lang
   } = params;
 
+  const alternates = listingAlternates(lang, "articles")
   const { page } = await getDictionary(lang)
   return {
       title: {
@@ -77,7 +82,7 @@ export async function generateMetadata(
       openGraph:{
         title:page.articles.title,
         description: page.articles.description,
-        url: absoluteSiteUrl(`${lang}/articles`),
+        url: alternates.canonical,
         siteName: 'GuideBook of Kyrgyzstan',
         images: {
             url: `${siteUrl}/uploads/alakul.jpg`,
@@ -115,13 +120,10 @@ export async function generateMetadata(
           app_name: "GuideBook of Kyrgyzstan"
         },
         web: {
-          url: absoluteSiteUrl(`${lang}/articles`),
+          url: alternates.canonical,
           should_fallback: true,
         }
       },
-      alternates: {
-        canonical: `${siteUrl}/${lang}/articles/`,
-        languages: localizedPageAlternates("articles")
-    },
+      alternates,
   }
 }

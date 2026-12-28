@@ -5,3 +5,7 @@
 .bar {align-items:center}
 .bar div {flex:1}
 .grid p:last-child,.grid a {margin-top:16px}
+.check {display:flex;gap:1rem;flex-wrap:wrap;align-items:center;margin-block:1rem}
+.check input,.check select {padding:.6rem;border:1px solid #80808070;border-radius:.5rem;max-width:100%}
+.check a {text-decoration:underline;text-underline-offset:.25em}
+.check + div {overflow-wrap:anywhere}

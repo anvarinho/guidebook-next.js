@@ -1,4 +1,5 @@
-import getAllPlaces from '@/lib/getAllPlaces'
+import { popularSlugs } from '@/lib/popular';
+import { directory } from '@/lib/directory'
 import getPlace from "@/lib/getPlace"
 import PlaceArticle from "./components/PlaceArticle"
 import { Metadata } from 'next'
@@ -8,13 +9,10 @@ import { getDictionary } from '@/lib/dictionary'
 import Meta from "./meta"
 import { absoluteSiteUrl, author, localizedAlternates, metaDescription, siteUrl } from "@/lib/seo"
 
-// Cache Components needs at least one prerendered param per dynamic route, so it can
-// validate the static shell, and it must do so for every locale. The newest English slug is
-// prerendered in each locale (slugs are shared across languages); all other slugs render on
-// first visit and are then kept as ISR output (data cached via cacheLife('content')).
 export async function generateStaticParams() {
-    const [first] = await getAllPlaces('en');
-    return first ? [{ placeUrl: first.url }] : [];
+  const records=await directory('en');
+  const slugs=await popularSlugs('places',records.map(record=>record.url));
+  return slugs.map(placeUrl=>({placeUrl}));
 }
 
 type Params = {

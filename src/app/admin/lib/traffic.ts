@@ -60,7 +60,7 @@ export async function readTrafficHistory(days = 30): Promise<TrafficHistory> {
 export async function readLiveTraffic(now = new Date(), windowMinutes = 60): Promise<LiveResult> {
   let file: import('node:fs/promises').FileHandle | undefined;
   try {
-    file = await open(ACCESS_LOG, 'r');
+    file = await open(/* turbopackIgnore: true */ ACCESS_LOG, 'r');
     const { size } = await file.stat();
     const length = Math.min(size, TAIL_BYTES);
     const buffer = Buffer.alloc(length);

@@ -17,7 +17,7 @@ export function getPlacesByRegion(lang: string, region: string, url: string) {
 }
 
 export async function sitemapPlaces() {
-  const places: { placeUrl: string; lastModified?: string }[] = [];
+  const places: { placeUrl: string; lastModified?: string; images:string[] }[] = [];
   let offset = 0;
 
   // Keep the sitemap complete while respecting the API's per-request limit. The
@@ -28,7 +28,7 @@ export async function sitemapPlaces() {
     });
     if (!data.places.length) break;
     // Sitemap generation only needs identifiers/dates, not full place bodies.
-    places.push(...data.places.map(place => ({ placeUrl: place.url, lastModified: place.created })));
+    places.push(...data.places.map(place => ({ placeUrl: place.url, lastModified: place.created, images:place.images.slice(0,6) })));
     offset += data.places.length;
   }
 

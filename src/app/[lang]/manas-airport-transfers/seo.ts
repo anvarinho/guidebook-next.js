@@ -1,3 +1,5 @@
+import { breadcrumbList } from '@/lib/breadcrumbs';
+import { organization, website } from '@/lib/structuredData';
 import type { Locale } from "@/lib/i18n.config";
 import { providers, type ProviderId } from "./transfer-data";
 import { createTranslator, transferLanguages, type TransferMessages } from "./translations";
@@ -10,6 +12,10 @@ export const transferAlternates = {
   ...Object.fromEntries(Object.entries(transferLanguages).map(([lang, language]) => [language.tag, transferUrl(lang as Locale)])),
   "x-default": transferUrl("en"),
 };
+
+export function transferTrail(lang: Locale, messages: TransferMessages) {
+  return [{name:messages.s92, href:'/'+lang}, {name:messages.s77, href:'/'+lang+'/manas-airport-transfers'}];
+}
 
 export function getTransferStructuredData(lang: Locale, messages: TransferMessages) {
   const url = transferUrl(lang);
@@ -37,9 +43,9 @@ export function getTransferStructuredData(lang: Locale, messages: TransferMessag
       {
         "@type": "CollectionPage", "@id": `${url}#webpage`, url,
         name: messages.s250, description: messages.s247, inLanguage: language, dateModified: transferUpdated,
-        publisher: { "@type": "Organization", name: "Central Asia", url: `${origin}/${lang}` },
+        publisher: organization, isPartOf: website,
         mainEntity: { "@id": `${url}#providers` },
-        breadcrumb: { "@id": `${url}#breadcrumbs` },
+        breadcrumb: { "@id": `${url}#breadcrumb` },
         primaryImageOfPage: {
           "@type": "ImageObject", url: `${origin}/manas-airport-transfers/airport-pickup.webp`,
           width: 1280, height: 853, caption: messages.s248,
@@ -50,14 +56,7 @@ export function getTransferStructuredData(lang: Locale, messages: TransferMessag
         description: messages.s251, numberOfItems: companyList.length,
         itemListOrder: "https://schema.org/ItemListUnordered", itemListElement: companyList,
       },
-      {
-        "@type": "BreadcrumbList", "@id": `${url}#breadcrumbs`,
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: messages.s92, item: `${origin}/${lang}` },
-          { "@type": "ListItem", position: 2, name: messages.s93, item: `${origin}/${lang}/places` },
-          { "@type": "ListItem", position: 3, name: messages.s77, item: url },
-        ],
-      },
+      breadcrumbList(transferTrail(lang,messages)),
       {
         "@type": "FAQPage", "@id": `${url}#questions`, inLanguage: language,
         isPartOf: { "@id": `${url}#webpage` },

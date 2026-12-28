@@ -38,3 +38,13 @@ export async function audit(db: Db, kind: ContentKind, lang: string) {
     issues:rows.map(row=>({url:typeof row.url==='string'?row.url:'',fields:fields.filter(key=>!row[key])}))
       .filter(row=>row.fields.length).sort((a,b)=>b.fields.length-a.fields.length).slice(0,10)};
 }
+
+export function performanceReport(db:DatabaseSync,date:string) {
+  const devices=db.prepare("SELECT device,n,p75 FROM vitals WHERE date=? AND metric='lcp_ms' AND device!='all'").all(date);
+  const slow=db.prepare("SELECT key,n,lcp_p75 FROM vitals_segments WHERE date=? AND dim='page' AND n>=3 ORDER BY lcp_p75 DESC LIMIT 8").all(date);
+  const deployments=db.prepare(`SELECT ts,note,
+    (SELECT p75 FROM vitals WHERE date=date(ts,'-1 day') AND device='all' AND metric='lcp_ms') AS before,
+    (SELECT p75 FROM vitals WHERE date=date(ts,'+1 day') AND device='all' AND metric='lcp_ms') AS after
+    FROM deploys ORDER BY ts DESC LIMIT 5`).all();
+  return {devices,slow,deployments};
+}

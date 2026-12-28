@@ -6,7 +6,8 @@ function hasTemperature(weather?: Weather | null): weather is Weather {
 }
 
 export default async function getPlaceWeather(url: string, lang: string, weather?: Weather | null): Promise<Weather | undefined> {
-  // Detail responses can omit weather, so consult the same feed as the listing first.
+  // Both endpoints read the stored conditions. Avoid fetching the first listing for a complete detail.
+  if (hasTemperature(weather) && weather.main && weather.icon && weather.description) return weather;
   try {
     const places = await getPlacesWithWeather(lang);
     const stored = places.find(place => place.url === url)?.weather;

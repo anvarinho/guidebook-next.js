@@ -56,7 +56,7 @@ test('content API uses only the configured server origin and caches with the con
   await load('src/lib/getAllPlaces.tsx').default('ru');
   assert.equal(request.url, 'https://api.example.test/api/places?lang=ru');
   assert.equal(request.options.cache.profile, 'content');
-  assert.deepEqual(request.options.cache.tags, ['content', 'content:places']);
+  assert.deepEqual(request.options.cache.tags, ['content', 'content:places', 'list:places', 'list:places:ru']);
   assert.ok(request.options.signal);
 });
 
@@ -160,8 +160,8 @@ test('cached responses are tagged by collection and item so admin saves can expi
   });
   await load('src/lib/getPlace.tsx').default('ala-archa', 'en').catch(() => {});
   await load('src/lib/getAllPlaces.tsx').getHomePlaces('en');
-  assert.deepEqual(requests[0].tags, ['content', 'content:places', 'content:places:ala-archa']);
-  assert.deepEqual(requests[1].tags, ['content', 'content:places']);
+  assert.deepEqual(requests[0].tags, ['content', 'content:places', 'content:places:ala-archa', 'content:places:ala-archa:en']);
+  assert.deepEqual(requests[1].tags, ['content', 'content:places', 'list:places', 'list:places:en']);
 });
 
 test('rate-limited requests are retried: once at runtime, honoring Retry-After during builds', async () => {

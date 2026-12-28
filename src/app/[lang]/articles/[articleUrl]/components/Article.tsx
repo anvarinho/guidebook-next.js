@@ -1,3 +1,7 @@
+import { directory } from '@/lib/directory';
+import { contextualLinks } from '@/lib/destinations';
+import { sectionProgressLabels } from '../../../Components/section-progress-labels';
+import { cleanSeoText } from '@/lib/seo';
 import { articleImageAlt } from '@/lib/articleImageAlt';
 import getBase64 from '@/lib/getLocalBase64';
 import { imagePlaceholder } from '@/lib/imagePlaceholder';
@@ -19,7 +23,11 @@ export default async function Article({ article, lang }: Props) {
   const baseUrl = `${process.env.NEXT_PUBLIC_URL}/`;
   const createdAtDate = new Date(article.createdAt);
   const dayOfMonth = createdAtDate.toLocaleString();
-  const { page } = await getDictionary(lang)
+  const [{page},destinations] = await Promise.all([getDictionary(lang),directory(lang).catch(()=>[])]);
+  const decorate=contextualLinks(destinations,lang,article.paragraphs.flatMap(p=>p.link?.startsWith('places/')?[p.link.slice(7)]:[]));
+  const words=cleanSeoText(article.paragraphs.map(p=>p.text).join(' ')).split(/\s+/).length;
+  const readingTime=new Intl.NumberFormat(page.langCode,{style:'unit',unit:'minute',unitDisplay:'short'}).format(Math.max(1,Math.ceil(words/210)));
+  const headings=article.paragraphs.map((p,i)=>({name:p.title,index:i+1})).filter(p=>p.name.trim());
   return (
     <article className={styles.article}>
         {article.image && (
@@ -42,13 +50,17 @@ export default async function Article({ article, lang }: Props) {
         <div className={styles.articleLayout} data-motion="takeover">
           <div className={styles.body}>
             {article.paragraphs.map((paragraph, index) => (
-              <Paragraph key={index} paragraph={paragraph} lang={lang} priority={index === 0 && !article.image}/>
+              <Paragraph index={index} decorate={decorate} key={index} paragraph={paragraph} lang={lang} priority={index === 0 && !article.image}/>
             ))}
           </div>
           <aside className={styles.aside}>
             <div className={styles.asideInner}>
               <p className={styles.asideLabel}>{page.articles.name}</p>
               <p className={styles.asideText}>{article.title}</p>
+              {headings.length>1 && <details className={styles.contents}>
+                <summary>{sectionProgressLabels(lang).sections} · {readingTime}</summary>
+                {headings.map(h=><a key={h.index} href={'#paragraph-'+h.index}>{h.name}</a>)}
+              </details>}
               <a href="#article-end" className={styles.asideLink}><ArrowIcon direction="down"/> <span>{page.info.seen}{article.viewCount}</span></a>
             </div>
           </aside>

@@ -1,3 +1,5 @@
+import JsonLd from '@/components/JsonLd';
+import { organization, website } from '@/lib/structuredData';
 import { localeMetadata } from "@/lib/localeMetadata";
 import { absoluteSiteUrl, localizedPageAlternates } from "@/lib/seo";
 import type { Metadata, Viewport } from "next";
@@ -33,6 +35,11 @@ export default async function Home(props: HomeProps) {
     { label: page.sights.name, href: `/${params.lang}/places` },
     { label: page.tours.name, href: `/${params.lang}/tours` },
   ];
-  return <Intro key={params.lang} messages={messages} language={introLanguages[params.lang]} locale={params.lang} links={links}
-    heroBlurDataURL={getBase64("/intro/optimized/sky-clouds-hero.webp")} />;
+  const url = absoluteSiteUrl(params.lang);
+  return <><JsonLd data={{
+    '@context':'https://schema.org','@type':'WebPage','@id':url+'#webpage',url,
+    name:messages.metaTitle,description:messages.metaDescription,inLanguage:localeMetadata[params.lang].tag,
+    isPartOf:website,about:organization,
+  }}/><Intro key={params.lang} messages={messages} language={introLanguages[params.lang]} locale={params.lang} links={links}
+    heroBlurDataURL={getBase64("/intro/optimized/sky-clouds-hero.webp")} /></>;
 }

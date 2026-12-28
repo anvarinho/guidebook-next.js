@@ -7,6 +7,7 @@ interface ContentOptions {
   lang?: string;
   classes?: Record<string, string>;
   highlights?: string[];
+  decorate?: (html:string)=>string;
 }
 
 const escapeHtml = (value: string) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -44,7 +45,7 @@ export function dedentAccidentalCodeBlocks(content: string): string {
 /** Parse Markdown (including legacy HTML), then enforce the content HTML allowlist.
  * Attribute values are serialized by sanitize-html, never interpolated from content.
  */
-export function renderContentHtml(content: string, { lang = 'en', classes = {}, highlights = [] }: ContentOptions = {}): string {
+export function renderContentHtml(content: string, { lang = 'en', classes = {}, highlights = [], decorate }: ContentOptions = {}): string {
   const addClass = (attributes: Record<string, string>, name: string) => ({
     ...attributes, ...(classes[name] ? { class: classes[name] } : {}),
   });
@@ -116,5 +117,5 @@ export function renderContentHtml(content: string, { lang = 'en', classes = {}, 
     html = html.split(/(<[^>]*>|&(?:#\d+|#x[\da-f]+|\w+);)/gi).map((part, index) => index % 2 ? part : part.replace(matcher, text => `<mark class="${escapeHtml(classes.highlight || '')}">${text}</mark>`)).join('');
   }
   // Link localization must run only once (slugs can contain percent escapes).
-  return sanitizeHtml(html, { ...options, transformTags: {} });
+  return sanitizeHtml(decorate ? decorate(html) : html, { ...options, transformTags: {} });
 }

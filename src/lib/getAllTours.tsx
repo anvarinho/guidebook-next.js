@@ -9,5 +9,5 @@ export default function getAllTours(lang: string) {
 
 export async function sitemapTours() {
   const tours = await getSitemapContent('tours/', toursSchema, { lang: 'en' });
-  return tours.map(tour => ({ tourUrl: tour.url }));
+  return tours.map(tour => ({ tourUrl: tour.url, images:tour.images.slice(0,6) }));
 }

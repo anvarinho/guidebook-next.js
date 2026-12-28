@@ -219,3 +219,20 @@ test('unconfigured contact never reports delivery success', async ({ page, reque
   await expect(form.getByRole('status')).toContainText('could not confirm receipt');
   await expect(form.locator('[name="message"]')).toHaveValue('A test enquiry that must not be delivered');
 });
+
+for (const locale of ['en', 'ae']) {
+  test(`mobile section buttons have separate 48px targets in ${locale}`, async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto(`/${locale}/places/fixture-lake`);
+    const buttons = page.locator('nav button[style*="--from"]');
+    await expect(buttons.nth(1)).toBeVisible();
+    const boxes = await buttons.evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect().toJSON()));
+    for (const [index, box] of boxes.entries()) {
+      expect(box.width).toBeGreaterThanOrEqual(48);
+      expect(box.height).toBeGreaterThanOrEqual(48);
+      expect(box.left).toBeGreaterThanOrEqual(0);
+      expect(box.right).toBeLessThanOrEqual(375);
+      if (index) expect(box.top).toBeGreaterThanOrEqual(boxes[index - 1].bottom);
+    }
+  });
+}

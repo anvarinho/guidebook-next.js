@@ -62,10 +62,13 @@ type CachedContent = { missing: true } | { missing: false; value: unknown };
 
 // Cache tags let admin saves expire exactly the content they changed:
 // "content", "content:places" and "content:places:bishkek-city" for /api/places/bishkek-city.
-function contentTags(path: string): string[] {
+function contentTags(path: string, query: string): string[] {
   const [kind, slug] = path.replace(/\/$/, '').split('/');
   const tags = ['content', `content:${kind}`];
-  if (slug && !['home', 'more', 'region'].includes(slug)) tags.push(`content:${kind}:${decodeURIComponent(slug)}`);
+  const lang = new URLSearchParams(query).get('lang') || 'en';
+  const key = slug && !['home','more','region'].includes(slug)
+    ? 'content:'+kind+':'+decodeURIComponent(slug) : 'list:'+kind;
+  tags.push(key, key+':'+lang);
   return tags;
 }
 
@@ -143,7 +146,7 @@ const requestContent = cache(async (path: string, query: string, schema: z.ZodTy
   const url = `${base.href.replace(/\/$/, '')}/api/${path}${query ? `?${query}` : ''}`;
   let cached: CachedContent;
   try {
-    cached = await fetchContentJson(url, allowMissing, profile, contentTags(path));
+    cached = await fetchContentJson(url, allowMissing, profile, contentTags(path, query));
   } catch (error) {
     const match = error instanceof Error ? /^content_api:([a-z0-9_]+):(\d{3})$/.exec(error.message) : null;
     if (!match) throw error; // Framework control flow (prerender aborts) must pass through untouched.

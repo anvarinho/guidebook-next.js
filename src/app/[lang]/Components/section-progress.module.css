@@ -6,9 +6,12 @@
   inset-inline-end: 4px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  width: 28px;
-  height: clamp(180px, 46vh, 380px);
+  gap: var(--gap);
+  --line-offset: 13px;
+  --rail-size: clamp(180px, 46vh, 380px);
+  --gap: 6px;
+  width: 48px;
+  height: min(65dvh, max(var(--rail-size), calc(var(--count) * (48px + var(--gap)) - var(--gap))));
   margin-block: auto;
   animation: railIn .45s cubic-bezier(.22, 1, .36, 1) both;
 }
@@ -17,7 +20,7 @@
 .rail button {
   position: relative;
   flex: 1 1 0;
-  min-height: 12px;
+  min-height: 48px;
   padding: 0;
   border: 0;
   background: transparent;
@@ -26,7 +29,7 @@
 .line {
   position: absolute;
   inset-block: 0;
-  left: calc(50% - 1px);
+  inset-inline-end: var(--line-offset);
   width: 2px;
   overflow: hidden;
   border-radius: 2px;
@@ -55,7 +58,7 @@
 .label {
   position: absolute;
   top: 50%;
-  inset-inline-end: calc(100% + 4px);
+  inset-inline-end: calc(var(--line-offset) * 2 + 6px);
   max-width: min(32ch, 70vw);
   overflow: hidden;
   padding: 6px 12px;
@@ -77,9 +80,14 @@
 }
 .rail[dir="rtl"] .label { transform: translate3d(-6px, -50%, 0); }
 .rail button:is(:hover, :focus-visible) .label { opacity: 1; transform: translate3d(0, -50%, 0); }
-@media (max-width: 991px) { .rail { inset-inline-end: 0; width: 24px; } }
-@media (max-width: 600px) { .rail { width: 16px; gap: 5px; height: clamp(160px, 40vh, 300px); } }
+@media (max-width: 991px) { .rail { inset-inline-end: 0; --line-offset: 11px; } }
+@media (max-width: 600px) { .rail { --line-offset: 7px; --gap: 5px; --rail-size: clamp(160px, 40vh, 300px); } }
 @media (prefers-reduced-motion: reduce) {
   .rail { animation: none; }
   .label { transition: none; }
 }
+
+/* Let long guides scroll inside the gutter without shrinking their hit areas. */
+.rail[data-overflow] { overflow-y: auto; scrollbar-width: none; }
+.rail[data-overflow] .label { position: fixed; inset-inline-end: 52px; }
+@media print { .rail { display: none; } }

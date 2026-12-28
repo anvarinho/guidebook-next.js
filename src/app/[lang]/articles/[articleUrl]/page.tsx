@@ -1,6 +1,8 @@
+import { popularSlugs } from '@/lib/popular';
+import Breadcrumbs from '@/components/Breadcrumbs';
+import { contentTrail } from '@/lib/breadcrumbs';
 import getAllArticles from '@/lib/getAllArticles'
 import { isRtlLocale } from '@/lib/localeMetadata';
-import ArrowIcon from '@/components/ArrowIcon';
 import styles from './page.module.css'
 import { Metadata } from 'next'
 import { Locale } from '@/lib/i18n.config'
@@ -13,16 +15,12 @@ import { sectionProgressLabels } from '../../Components/section-progress-labels'
 import Meta from './meta';
 import { getDictionary } from '@/lib/dictionary'
 import { notFound } from 'next/navigation'
-import shared from '../../places/page.module.css';
 import { absoluteSiteUrl, author, localizedAlternates, metaDescription, siteUrl } from '@/lib/seo';
 
-// Cache Components needs at least one prerendered param per dynamic route, so it can
-// validate the static shell, and it must do so for every locale. The newest English slug is
-// prerendered in each locale (slugs are shared across languages); all other slugs render on
-// first visit and are then kept as ISR output (data cached via cacheLife('content')).
 export async function generateStaticParams() {
-    const [first] = await getAllArticles('en');
-    return first ? [{ articleUrl: first.url }] : [];
+  const records=await getAllArticles('en');
+  const slugs=await popularSlugs('articles',records.map(record=>record.url));
+  return slugs.map(articleUrl=>({articleUrl}));
 }
 
 type Params = {
@@ -49,10 +47,7 @@ export default async function Home(props: Params) {
       <Suspense fallback={<LoadingSpinner text={page.loading}/>}>
         <header className={styles.articleHeader} data-motion="float">
           <div className={styles.headerCopy}>
-            <a href={`/${lang}/articles`} className={styles.breadcrumb}>
-              <span aria-hidden="true"><ArrowIcon direction={isRtlLocale(lang) ? 'right' : 'left'}/></span>{page.articles.name}
-            </a>
-            <p className={shared.eyebrow}>{page.articles.name}</p>
+            <Breadcrumbs items={contentTrail(lang, page, 'articles', {url:article.url, name:article.title})}/>
             <h1 data-motion="swell">{article.title}</h1>
             <p className={styles.subtitle}>{article.subtitle}</p>
             <div className={styles.articleMeta}>

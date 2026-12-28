@@ -81,6 +81,13 @@ function createDiskCacheHandler({
   log = (...args) => console.error(...args),
 } = {}) {
   const memory = new MemoryLru(memoryBytes);
+  const counters = { reads:0, hits:0, stale:0 };
+  // Only publish numeric process totals, never cache keys or cached data.
+  const report = process.env.NODE_ENV === 'production' && process.env.NEXT_PHASE !== 'phase-production-build'
+    ? setInterval(() => {
+      if (counters.reads) void writeAtomic(path.join(dir,'stats.json'), Buffer.from(JSON.stringify({...counters, at:Date.now()}))).catch(()=>{});
+    },60000) : null;
+  report?.unref();
   const pendingSets = new Map();
   const tagsFile = path.join(dir, 'tags.json');
   /** tag -> { stale?: ms, expired?: ms } */
@@ -202,6 +209,7 @@ function createDiskCacheHandler({
 
   return {
     async get(cacheKey, softTags = []) {
+      counters.reads++;
       try {
         const pending = pendingSets.get(cacheKey);
         if (pending) await pending;
@@ -212,6 +220,8 @@ function createDiskCacheHandler({
         // Next serves them and regenerates in the background.
         if (tagExpired(meta.tags, meta.timestamp) || tagExpired(softTags, meta.timestamp)) return undefined;
         const stale = tagStale(meta.tags, meta.timestamp) || tagStale(softTags, meta.timestamp);
+        counters.hits++;
+        if(stale || meta.timestamp + meta.revalidate * 1000 <= Date.now()) counters.stale++;
         const { key: _key, ...entry } = meta;
         return { ...entry, revalidate: stale ? -1 : entry.revalidate, value: streamFromBuffer(item.value) };
       } catch (error) {
@@ -269,7 +279,7 @@ function createDiskCacheHandler({
 
     // Test hooks.
     _sweep: sweep,
-    _close() { if (timer) clearInterval(timer); return tagsWrite; },
+    _close() { if (report) clearInterval(report); if (timer) clearInterval(timer); return tagsWrite; },
   };
 }
 

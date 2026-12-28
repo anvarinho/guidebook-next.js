@@ -15,6 +15,8 @@ export default function PrepareNavigation() {
 
   useEffect(() => {
     if (!router.experimental_prepare) return;
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+    if (connection?.saveData || ['2g', 'slow-2g'].includes(connection?.effectiveType ?? '')) return;
     const prepare = router.experimental_prepare.bind(router);
     let prepared: Prepared | null = null;
 

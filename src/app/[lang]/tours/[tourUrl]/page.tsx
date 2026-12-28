@@ -1,3 +1,6 @@
+import { popularSlugs } from '@/lib/popular';
+import Breadcrumbs from '@/components/Breadcrumbs';
+import { contentTrail } from '@/lib/breadcrumbs';
 import getAllTours from '@/lib/getAllTours'
 import { isRtlLocale } from '@/lib/localeMetadata';
 import ArrowIcon from '@/components/ArrowIcon';
@@ -22,13 +25,10 @@ import { sectionProgressLabels } from "../../Components/section-progress-labels"
 import { getTransferMessages } from "../../manas-airport-transfers/translations/load";
 import { absoluteSiteUrl, author, localizedAlternates, metaDescription, siteUrl } from "@/lib/seo";
 
-// Cache Components needs at least one prerendered param per dynamic route, so it can
-// validate the static shell, and it must do so for every locale. The newest English slug is
-// prerendered in each locale (slugs are shared across languages); all other slugs render on
-// first visit and are then kept as ISR output (data cached via cacheLife('content')).
 export async function generateStaticParams() {
-    const [first] = await getAllTours('en');
-    return first ? [{ tourUrl: first.url }] : [];
+  const records=await getAllTours('en');
+  const slugs=await popularSlugs('tours',records.map(record=>record.url));
+  return slugs.map(tourUrl=>({tourUrl}));
 }
 
 type Params = {
@@ -55,9 +55,7 @@ export default async function Tour(props: Params) {
       <article>
         <header className={styles.header} data-motion="float">
           <div className={styles.heading}>
-            <Link href={`/${lang}/tours`} className={styles.breadcrumb}>
-              <span aria-hidden="true"><ArrowIcon direction={isRtlLocale(lang) ? 'right' : 'left'}/></span>{page.tours.name}
-            </Link>
+            <Breadcrumbs items={contentTrail(lang, page, 'tours', {url:data.url, name:data.title})}/>
             <h1 data-motion="swell">{data.title}</h1>
           </div>
           <div className={styles.summaryCard}>
@@ -94,7 +92,7 @@ export default async function Tour(props: Params) {
               {data.days.map((day, index) => <DayView key={index} params={{ day, index, lang }}/>) }
             </div>
           </section>
-          <TourReviews key={data._id} id={data._id} path={`/${lang}/tours/${tourUrl}`} />
+          <TourReviews title={data.title} url={absoluteSiteUrl(`${lang}/tours/${data.url}`)} key={data._id} id={data._id} path={`/${lang}/tours/${tourUrl}`} />
           <section className={styles.extra} id="note" aria-labelledby="info-title" data-section>
             <div className={styles.sectionHeading} data-motion="rise">
               <h2 id="info-title">{t.addInfo}</h2><span aria-hidden="true"/>

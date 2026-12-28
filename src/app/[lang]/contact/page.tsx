@@ -1,3 +1,7 @@
+import Breadcrumbs from '@/components/Breadcrumbs';
+import JsonLd from '@/components/JsonLd';
+import { breadcrumbList, trail } from '@/lib/breadcrumbs';
+import { graph, organization, webPage } from '@/lib/structuredData';
 import { isRtlLocale, localeMetadata } from '@/lib/localeMetadata';
 import { localizedPageAlternates } from "@/lib/seo";
 import type { Metadata } from 'next'
@@ -17,8 +21,13 @@ export default async function ContactPage(props: { params: Promise<{ lang: Local
 
   const { page } = await getDictionary(lang)
   const { email, phone } = contactInfo(page)
+  const crumbs = trail(lang, page, 'contact', page.about.buttons.contact_us);
   return (
     <main className={styles.landing} dir={isRtlLocale(lang) ? 'rtl' : 'ltr'}>
+      <JsonLd data={graph(webPage(lang, crumbs, 'ContactPage', {
+        name:page.about.buttons.contact_us, description:contactCopy[lang].intro, about:organization,
+      }), breadcrumbList(crumbs))}/>
+      <Breadcrumbs items={crumbs}/>
       <h1>{page.about.buttons.contact_us}</h1>
       <p>{contactCopy[lang].intro}</p>
       <a href={`mailto:${email}`}><bdi>{email}</bdi></a>

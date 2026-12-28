@@ -4,7 +4,7 @@ import ArrowIcon, { ArrowText } from '@/components/ArrowIcon';
 import ManasImage from "./ManasImage";
 import type { ManasMessages } from "./translations";
 
-export default function ManasContent({ messages: t }: { messages: ManasMessages }) {
+export default function ManasContent({ messages: t, breadcrumbs }: { messages: ManasMessages; breadcrumbs: React.ReactNode }) {
     return <>
 
     <a className="skip" href="#main">{t.s001}</a>
@@ -29,7 +29,7 @@ export default function ManasContent({ messages: t }: { messages: ManasMessages 
   <div className="hero-layer hero-army" data-depth="0.08"><ManasImage src="/manas/hero-army.webp" width="1983" height="793" alt="" sizes="(max-width: 760px) 1250px, 1700px" fetchPriority="high"/></div>
   <div className="hero-layer hero-manas" data-depth="-0.045"><ManasImage src="/manas/hero-manas.webp" width="1983" height="793" alt="" sizes="(max-width: 760px) 1250px, 1700px" fetchPriority="high"/></div>
     </div>
-    <div className="container hero-content"><div className="eyebrow hero-kicker"><span className="little-diamond"></span>{" "}{t.s003}</div><h1 id="hero-title" lang="ky">МАНАС</h1><div className="latin-title">{t.s004}</div><p className="hero-subtitle">{t.s005}</p><p className="hero-kyrgyz" lang="ky">Кыргыз баатырынын дастаны</p><p className="hero-copy">{t.s006}<br />{t.s007}<br />{t.s008}</p><a className="primary-link" href="#origin">{t.s009}{" "}<span className="arrow" aria-hidden="true"><ArrowIcon direction="up-right"/></span></a></div>
+    <div className="container hero-content">{breadcrumbs}<div className="eyebrow hero-kicker"><span className="little-diamond"></span>{" "}{t.s003}</div><h1 id="hero-title" lang="ky">МАНАС</h1><div className="latin-title">{t.s004}</div><p className="hero-subtitle">{t.s005}</p><p className="hero-kyrgyz" lang="ky">Кыргыз баатырынын дастаны</p><p className="hero-copy">{t.s006}<br />{t.s007}<br />{t.s008}</p><a className="primary-link" href="#origin">{t.s009}{" "}<span className="arrow" aria-hidden="true"><ArrowIcon direction="up-right"/></span></a></div>
     <div className="hero-quote"><blockquote lang="ky">“Көкжал дөбөт бөрү эле”</blockquote><p>{t.s012}</p></div>
     </div>
     </section>

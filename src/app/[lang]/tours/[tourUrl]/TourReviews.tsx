@@ -1,4 +1,6 @@
 'use client';
+import { reviewSchema } from '@/lib/tourReviewSchema';
+import JsonLd from '@/components/JsonLd';
 import { useEffect, useState } from 'react';
 import { logoutTraveler, readReviews, submitReview } from './reviewActions';
 import styles from './page.module.css';
@@ -11,7 +13,7 @@ const messages = {
   error: 'Couldn’t save your review. Check your details and try again.',
 };
 
-export default function TourReviews({ id, path }: { id: string; path: string }) {
+export default function TourReviews({ id, path, url, title }: { id: string; path: string; url:string; title:string }) {
   const [page, setPage] = useState<Page | null>();
   const [status, setStatus] = useState<keyof typeof messages>();
   const [busy, setBusy] = useState(false);
@@ -33,7 +35,9 @@ export default function TourReviews({ id, path }: { id: string; path: string }) 
     } catch { setFailed(true); } finally { setBusy(false); }
   }
 
+  const schema = page && reviewSchema(url,title,page);
   return <section id="reviews" className={styles.reviews} data-section aria-labelledby="reviews-heading">
+    {schema && <JsonLd data={schema}/>}
     <div className={styles.sectionHeading}>
       <h2 id="reviews-heading">Traveler reviews</h2><span aria-hidden="true" />
       {page && page.count > 0 && <strong>★ {page.average.toFixed(1)} / 5 · {page.count}</strong>}

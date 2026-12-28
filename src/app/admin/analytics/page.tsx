@@ -1,3 +1,4 @@
+import StructuredDataCheck from "./StructuredDataCheck";
 import Link from 'next/link';
 import { LOCALES, CONTENT_KINDS, collectionQuery, type Query } from '../lib/metrics';
 import { readAnalytics } from '../lib/readAnalytics';
@@ -13,7 +14,7 @@ function Row({label,value}:{label:string;value:React.ReactNode}) {
 
 export default async function Analytics({searchParams}:{searchParams:Promise<Query>}) {
   const {lang}=collectionQuery(await searchParams,'places');
-  const {stale,stats,ops,content,accounts,reviews,pending,orders}=await readAnalytics(lang);
+  const {cache,stale,stats,ops,content,accounts,reviews,pending,orders}=await readAnalytics(lang);
   const day=stats ? stats.date+' UTC' : 'Daily report unavailable';
   const stamp=ops ? new Date(ops.at).toISOString().slice(0,16).replace('T',' ')+' UTC' : 'Collector unavailable';
   const peak=Math.max(1,...(stats?.months.map(row=>Number(row.views))??[]));
@@ -76,5 +77,16 @@ export default async function Analytics({searchParams}:{searchParams:Promise<Que
       {content.map(row=>row && row.issues.length>0?<details className="data-details" key={row.kind}><summary>{row.kind} · up to ten records with gaps</summary>
         {row.issues.map((issue,i)=><Row key={i} label={issue.fields.join(', ')} value={issue.url && !/^\.{1,2}$/.test(issue.url)?<Link prefetch={false} href={'/admin/'+row.kind+'/'+encodeURIComponent(issue.url)}>{issue.url} ↗</Link>:'Missing slug'}/>)}</details>:null)}
     </section>
+    <section className="panel">
+      <p className="eyebrow">Performance · {day}</p><h2>Page speed and cache</h2>
+      <Row label="Next.js cache hits / lookups · process totals" value={cache?.reads?`${metric(cache.hits)} / ${metric(cache.reads)} (${Math.round(100*cache.hits/cache.reads)}%)`:'—'}/>
+      <Row label="Returned entries past revalidation" value={metric(cache?.stale)}/>
+      {stats?.performance?.devices.map(row=><Row key={String(row.device)} label={({m:'Mobile',d:'Desktop',t:'Tablet'}[String(row.device)]||String(row.device))+' LCP p75 · n='+row.n} value={metric(row.p75,' ms')}/>)}
+      <h3>Slowest reported pages</h3>
+      {stats?.performance?.slow.length?stats.performance.slow.map(row=><Row key={String(row.key)} label={String(row.key)+' · n='+row.n} value={metric(row.lcp_p75,' ms')}/>):<p>Waiting for page-level LCP samples (minimum three).</p>}
+      <h3>Deployments</h3><p className="muted small">LCP p75 on the UTC day before and after deployment.</p>
+      {stats?.performance?.deployments.length?stats.performance.deployments.map(row=><Row key={String(row.ts)} label={String(row.ts)+' · '+String(row.note)} value={metric(row.before,' ms')+' → '+metric(row.after,' ms')}/>):'—'}
+    </section>
+    <StructuredDataCheck key={lang} lang={lang}/>
   </div>;
 }

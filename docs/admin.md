@@ -265,3 +265,13 @@ mongod.log.1, marking incomplete windows. CPU is summed over entries reporting
 cpuNanos. Backup age uses the newest finalized MongoDB archive mtime and does not
 verify recoverability. Uptime covers the primary frontend unit on port 3000.
 GUIDEBOOK_OPS_FILE can override the reader path for local testing.
+
+### Public site audit
+
+Run the audit from admin analytics for one language at a time. It requests public pages sequentially from the browser. Stop the scan to limit traffic. Duplicate metadata and link depth describe the scanned set. Confirm potential orphan pages against the full catalog before editing links. Performance comparisons need new measurements collected after deployment.
+
+### Traveler data
+
+The footer links to /en/trip and its localized equivalents. Saved places, recent history and itinerary data stay in the browser. Sharing creates a link containing itinerary data in its fragment. Offline access stores a plain text snapshot for that language. Save again after edits to refresh it.
+
+The map uses the public domain Natural Earth 1:50m country outline (ne_50m_admin_0_countries, Kyrgyzstan exterior). Distances are straight lines. The currency tool reads https://www.nbkr.kg/XML/daily.xml with an hourly cache.

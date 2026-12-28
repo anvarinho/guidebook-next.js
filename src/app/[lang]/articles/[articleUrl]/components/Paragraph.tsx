@@ -9,17 +9,19 @@ import { renderContentHtml } from '@/lib/contentHtml.server';
 type Props = {
     paragraph: Paragraph,
     lang: Locale,
+    index:number;
+    decorate:(html:string)=>string;
     priority: boolean
 }
 
-export default function Article({ paragraph, lang, priority}: Props) {
+export default function Article({ paragraph, lang, index, decorate, priority}: Props) {
     const baseUrl = `${process.env.NEXT_PUBLIC_URL}/`;
     const html = renderContentHtml(paragraph.text, {
-        lang,
+        lang, decorate,
         classes: { link: styles.contentLink, table: styles.contentTable, tableScroll: styles.tableScroll, markdownImage: styles.contentImage },
     });
     return (
-        <div className={styles.paragraph} data-motion-frame data-section={paragraph.title ? '' : undefined} data-section-label={paragraph.title || undefined}>
+        <div id={`paragraph-${index+1}`} className={styles.paragraph} data-motion-frame data-section={paragraph.title ? '' : undefined} data-section-label={paragraph.title || undefined}>
                 {paragraph.image && (
                     <picture className={styles.image}>
                         <Image

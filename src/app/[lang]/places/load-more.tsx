@@ -24,11 +24,11 @@ const labels: Record<Locale, { loading: string; more: string; retry: string; end
   kr: { loading: '장소를 불러오는 중…', more: '더 많은 장소 보기', retry: '불러오지 못했습니다. 다시 시도', end: '모든 장소를 둘러보셨습니다.' },
 }
 
-export function LoadMore({ lang, initialIds }: { lang: Locale; initialIds: string[] }) {
+export function LoadMore({ lang, initialIds, start, total }: { lang: Locale; initialIds: string[]; start:number; total?:number }) {
   const [places, setPlaces] = useState<(PlaceAlias & { blurDataURL?: string })[]>([])
-  const [offset, setOffset] = useState(initialIds.length)
+  const [offset, setOffset] = useState(start+initialIds.length)
   const [loading, setLoading] = useState(false)
-  const [hasMore, setHasMore] = useState(initialIds.length >= 12)
+  const [hasMore, setHasMore] = useState(initialIds.length >= 12 && (total===undefined || start+initialIds.length<total))
   const [failed, setFailed] = useState(false)
   const busy = useRef(false)
   const seen = useRef(new Set(initialIds))
@@ -57,14 +57,14 @@ export function LoadMore({ lang, initialIds }: { lang: Locale; initialIds: strin
       })
       setPlaces(previous => [...previous, ...unique])
       setOffset(previous => previous + next.length)
-      setHasMore(next.length === 12 && unique.length > 0)
+      setHasMore(next.length === 12 && unique.length > 0 && (total===undefined || offset+next.length<total))
     } catch {
       if (!request.signal.aborted) setFailed(true)
     } finally {
       busy.current = false
       if (!request.signal.aborted) setLoading(false)
     }
-  }, [hasMore, lang, offset])
+  }, [hasMore, lang, offset, total])
 
   const loadRef = useRef(load)
   useEffect(() => { loadRef.current = load }, [load])
@@ -76,7 +76,14 @@ export function LoadMore({ lang, initialIds }: { lang: Locale; initialIds: strin
   return <>
     {places.map((place, index) => <PlaceCard key={place._id} place={place} lang={lang} order={index} blurDataURL={place.blurDataURL}/>)}
     <div className={styles.listStatus} ref={ref} aria-busy={loading}>
-      {spinner !== 'hidden' ? <LoadingSpinner text={copy.loading} inline leaving={spinner === 'leaving'}/> : hasMore ? <button type="button" className={styles.loadButton} data-track="more" onClick={() => void load()}>{failed ? copy.retry : copy.more}</button> : <p role="status">{copy.end}</p>}
+      {start>0 && <a rel="prev" className={styles.loadButton} href={`/${lang}/places${start===12?'':'?page='+start/12}`}>{'‹ '+start/12}</a>}
+      {spinner !== 'hidden' ? <LoadingSpinner text={copy.loading} inline leaving={spinner === 'leaving'}/> : hasMore ?
+        <a rel="next" href={`/${lang}/places?page=${1+offset/12}`} className={styles.loadButton} data-track="more"
+          onClick={event=>{
+            if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||event.button!==0)return;
+            event.preventDefault();
+            void load();
+          }}>{failed ? copy.retry : copy.more}</a> : <p role="status">{copy.end}</p>}
     </div>
   </>
 }

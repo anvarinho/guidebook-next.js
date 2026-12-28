@@ -1,3 +1,5 @@
+import { breadcrumbList, contentTrail, type Labels } from '@/lib/breadcrumbs';
+import { tourPriceValidUntil, website, placeRefs, imageObject } from '@/lib/structuredData';
 import { Locale } from "@/lib/i18n.config";
 import { absoluteSiteUrl, metaDescription, safeJsonLd } from "@/lib/seo";
 import { formatTourDuration } from '@/lib/formatTourDuration';
@@ -5,7 +7,7 @@ import { formatTourDuration } from '@/lib/formatTourDuration';
 interface Props {
   lang: Locale;
   tour: TourInfo;
-  page: any;
+  page: Labels & { langCode:string; tours:{name:string; tourPage:{day:string;from:string}} };
 }
 
 export default function Meta({ lang, tour, page }: Props) {
@@ -27,9 +29,8 @@ export default function Meta({ lang, tour, page }: Props) {
         url,
         name: tour.title,
         description,
-        image: tour.images.slice(0, 6).map(image => absoluteSiteUrl(image)),
-        inLanguage: page.langCode,
-        ...(tour.days.length ? { duration: `P${tour.days.length}D` } : {}),
+        image: tour.images.slice(0, 6).map(imageObject),
+        mainEntityOfPage: { "@id": `${url}#webpage` },
         itinerary: {
           "@type": "ItemList",
           numberOfItems: tour.days.length,
@@ -38,12 +39,18 @@ export default function Meta({ lang, tour, page }: Props) {
             position: index + 1,
             name: `${tourPage.day} ${index + 1}`,
             description: day.activities.join("; "),
+            item: {
+              "@type": "Trip", "@id": `${url}#day${index+1}`,
+              name: `${tourPage.day} ${index+1}`,
+              itinerary: day.places.length ? placeRefs(lang,day.places) : undefined,
+            },
           })),
         },
         ...(prices.length ? {
           offers: {
             "@type": "AggregateOffer",
             url,
+            priceValidUntil: tourPriceValidUntil,
             priceCurrency: "USD",
             lowPrice: Math.min(...prices),
             highPrice: Math.max(...prices),
@@ -57,17 +64,11 @@ export default function Meta({ lang, tour, page }: Props) {
         name: tour.title,
         description,
         inLanguage: page.langCode,
+        isPartOf: website,
         mainEntity: { "@id": `${url}#trip` },
         breadcrumb: { "@id": `${url}#breadcrumb` },
       },
-      {
-        "@type": "BreadcrumbList",
-        "@id": `${url}#breadcrumb`,
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: page.tours.name, item: absoluteSiteUrl(`${lang}/tours`) },
-          { "@type": "ListItem", position: 2, name: tour.title, item: url },
-        ],
-      },
+      breadcrumbList(contentTrail(lang, page, 'tours', {url:tour.url, name:tour.title})),
     ],
   };
 

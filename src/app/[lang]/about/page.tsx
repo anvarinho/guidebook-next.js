@@ -1,5 +1,10 @@
+import { agency } from './meta';
+import Breadcrumbs from '@/components/Breadcrumbs';
+import JsonLd from '@/components/JsonLd';
+import { breadcrumbList, trail } from '@/lib/breadcrumbs';
+import { graph, organization, webPage } from '@/lib/structuredData';
 import { isRtlLocale } from '@/lib/localeMetadata';
-import { author } from "@/lib/seo";
+import { author, localizedPageAlternates } from "@/lib/seo";
 import ArrowIcon from '@/components/ArrowIcon';
 import styles from './page.module.css'
 import { Metadata } from 'next'
@@ -7,7 +12,6 @@ import { Locale } from '@/lib/i18n.config'
 import { getDictionary } from '@/lib/dictionary'
 import Team from './components/team'
 import Clients from './components/clients'
-import Meta from './meta'
 import Image from 'next/image'
 import Link from 'next/link'
 import { aboutContent } from './content'
@@ -29,12 +33,16 @@ export default async function Home(
   const { page } = await getDictionary(lang)
   const copy = aboutContent[lang]
   const destinations = ['places', 'tours', 'articles']
+  const crumbs = trail(lang, page, 'about', page.about.title);
   return (
     <article className={styles.about} dir={isRtlLocale(lang) ? 'rtl' : 'ltr'} aria-labelledby="about-title">
-      <Meta lang={lang} page={page}/>
       <div className={styles.container}>
         <header className={styles.hero}>
           <div className={styles.heroCopy}>
+            <JsonLd data={graph(agency, webPage(lang, crumbs, 'AboutPage', {
+              name:page.about.title, description:page.about.description, about:organization,
+            }), breadcrumbList(crumbs))}/>
+            <Breadcrumbs items={crumbs}/>
             <p className={styles.eyebrow}>{page.about.subtitle}</p>
             <h1 className={styles.heading} id="about-title">{page.about.title}</h1>
             <p className={styles.lead}>{copy.intro}</p>
@@ -102,7 +110,7 @@ export async function generateMetadata(
 
   const { page } = await getDictionary(lang)
   const siteUrl = (process.env.SITE_URL || 'https://central-asia.live').replace(/\/$/, '')
-  const pageUrl = `${siteUrl}/${lang}/about/`
+  const pageUrl = `${siteUrl}/${lang}/about`
   const imageUrl = `${siteUrl}/bozteri.jpg`
   return {
       metadataBase: new URL(`${siteUrl}/`),
@@ -161,19 +169,7 @@ export async function generateMetadata(
       },
       alternates: {
         canonical: pageUrl,
-        languages: {
-            "en-US": `${siteUrl}/en/about/`,
-            "fr-FR": `${siteUrl}/fr/about/`,
-            "de-DE": `${siteUrl}/de/about/`,
-            "es-ES": `${siteUrl}/es/about/`,
-            "ru-RU": `${siteUrl}/ru/about/`,
-            "it-IT": `${siteUrl}/it/about/`,
-            "ja-JP": `${siteUrl}/jp/about/`,
-            "ko-KR": `${siteUrl}/kr/about/`,
-            "ar-AE": `${siteUrl}/ae/about/`,
-            "zh-CN": `${siteUrl}/cn/about/`,
-            "x-default": `${siteUrl}/en/about/`
-        }
+        languages: localizedPageAlternates('about')
     },
     robots: {
       index: true,

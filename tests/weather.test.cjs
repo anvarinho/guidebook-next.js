@@ -55,3 +55,11 @@ test('missing or invalid backend weather hides the card without querying a provi
   assert.equal(await resolver.default('lake', 'en'), undefined);
   assert.equal(await resolver.default('lake', 'en', { temp: '' }), undefined);
 });
+
+test('complete detail conditions avoid an additional listing request', async () => {
+  let calls=0;
+  const resolver=loadModule('src/lib/getPlaceWeather.ts',{'./getPlacesWithWeather':async()=>{calls++;return []}});
+  const value={temp:'0',main:'Clear',icon:'01d',description:'clear sky'};
+  assert.equal(await resolver.default('lake','en',value),value);
+  assert.equal(calls,0);
+});

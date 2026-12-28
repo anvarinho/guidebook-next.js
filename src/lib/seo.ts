@@ -21,13 +21,20 @@ export function localizedAlternates(section: "places" | "tours" | "articles", sl
   return localizedPageAlternates(`${section}/${encodeURIComponent(slug)}`);
 }
 
-export function localizedPageAlternates(path = "") {
+export function localizedPageAlternates(path = ""): Record<string, string> {
   const suffix = path ? `/${path.replace(/^\/+|\/+$/g, "")}` : "";
   return {
     ...Object.fromEntries(Object.entries(hreflangByLocale).map(([locale, language]) => [
       language, absoluteSiteUrl(`${locale}${suffix}`),
     ])),
     "x-default": absoluteSiteUrl(`en${suffix}`),
+  };
+}
+
+export function listingAlternates(lang: Locale, section: "tours" | "articles") {
+  return {
+    canonical: absoluteSiteUrl(`${lang}/${section}`),
+    languages: localizedPageAlternates(section),
   };
 }
 

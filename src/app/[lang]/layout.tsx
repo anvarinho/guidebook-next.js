@@ -55,7 +55,7 @@ export default async function RootLayout(
         <FontPreloads lang={lang}/>
         <LocaleFonts lang={lang}/>
         <RealUserBeacon/>
-        <Meta lang={lang}/>
+        <Meta/>
       </head>
 
       <body className={exo2Locales.includes(lang) ? 'font-exo-2' : 'font-bai-jamjuree'}>

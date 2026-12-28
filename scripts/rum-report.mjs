@@ -260,7 +260,7 @@ export function buildReport(beacons, start, end, options = {}) {
     for (const v of entries) if (v.lcp !== null && v[field]) (groups.get(v[field]) ?? groups.set(v[field], []).get(v[field])).push(v.lcp);
     return Object.fromEntries([...groups].sort((a, b) => b[1].length - a[1].length).slice(0, breakdownLimit).map(([key, values]) => [key, { n: values.length, lcp_p75: percentile(values, 0.75) }]));
   };
-  stats.web_vitals_segments = { connection: segment('conn'), section: segment('section'), element: segment('lt') };
+  stats.web_vitals_segments = { connection: segment('conn'), section: segment('section'), page: segment('page'), element: segment('lt') };
   return stats;
 }
 

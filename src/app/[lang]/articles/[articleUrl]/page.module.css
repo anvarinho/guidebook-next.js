@@ -80,3 +80,16 @@
 .contentTable :is(th,td) { min-width: 9ch; padding: .8em; border: 1px solid var(--line); text-align: start; vertical-align: top; }
 .contentTable th { font-weight: 600; background: var(--panel); }
 .contentImage { display: block; width: 100%; height: auto; border-radius: 16px; margin-block: 1.5em .6em; }
+
+.contents {font-size:.9rem;margin-block:1rem;max-height:44vh;overflow:auto}
+.contents summary,.contents a {cursor:pointer;display:block;padding-block:.7rem;min-height:44px}
+.contents summary {display:list-item}
+.contents a:hover {text-decoration:underline}
+.paragraph {scroll-margin-top:6rem}
+@media (max-width:700px) {
+  .aside:has(.contents) { display:block; }
+  .aside:has(.contents) .asideInner { background:none; border:none; padding:0; }
+  .aside:has(.contents) .asideInner > :not(.contents) {display:none}
+  .articleLayout:has(.contents) {display:flex;flex-direction:column;gap:0}
+  .aside:has(.contents) {order:-1;width:100%}
+}

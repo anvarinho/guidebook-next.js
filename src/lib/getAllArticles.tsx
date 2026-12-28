@@ -24,5 +24,5 @@ export default function getAllArticles(lang: string) {
 
 export async function sitemapArticles() {
   const articles = await readAllArticles(params => getSitemapContent('articles', articlesSchema, params));
-  return articles.map(article => ({ placeUrl: article.url, lastModified: article.createdAt }));
+  return articles.map(article => ({ placeUrl: article.url, lastModified: article.createdAt, images:[article.image,...article.paragraphs.map(p=>p.image)].filter((image):image is string=>!!image).slice(0,6) }));
 }

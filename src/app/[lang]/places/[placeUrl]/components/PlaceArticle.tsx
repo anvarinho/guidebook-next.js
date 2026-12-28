@@ -1,10 +1,14 @@
+import { directory } from '@/lib/directory';
+import { nearby, contextualLinks } from '@/lib/destinations';
+import Breadcrumbs from '@/components/Breadcrumbs';
+import { contentTrail } from '@/lib/breadcrumbs';
 import { isRtlLocale } from '@/lib/localeMetadata';
 import getBase64 from '@/lib/getLocalBase64';
 import { galleryPhotos } from '@/lib/galleryPhotos';
 import ArrowIcon from '@/components/ArrowIcon';
 import styles from '../page.module.css';
 import { Suspense } from 'react';
-import { getPlacesByURLs, getPlacesByRegion } from '@/lib/getAllPlaces';
+import { getPlacesByURLs } from '@/lib/getAllPlaces';
 import YouTubeFacade from './YouTubeFacade';
 import type { Locale } from '@/lib/i18n.config';
 import { getDictionary } from '@/lib/dictionary';
@@ -25,28 +29,14 @@ export default async function PlaceArticle({ promise, lang }: {
 }) {
   const { page } = await getDictionary(lang);
   const place = await promise;
-  const [regionResults, sightResults] = await Promise.all([
-    getPlacesByRegion(lang, place.region, place.url),
-    place.sights?.length ? getPlacesByURLs(lang, place.sights) : Promise.resolve([]),
-  ]);
-  const places = regionResults ?? [];
-  const sights: PlaceAlias[] = sightResults ?? [];
   const created = place.created ? new Date(place.created) : null;
   const createdDate = created && !Number.isNaN(created.getTime()) ? created : null;
-  const transferGuide = destinationGuides.find(guide => guide.slug === place.url);
-  const transferMessages = transferGuide ? await getTransferMessages(lang) : null;
   const coordinates = `${place.location.latitude},${place.location.longitude}`;
   const mapsApiKey = process.env.GOOGLE_MAPS_API_KEY;
 
   return (
     <article data-place-page className={styles.main} dir={isRtlLocale(lang) ? 'rtl' : 'ltr'}>
-      <div className={styles.breadcrumbMotion}>
-        <nav className={styles.breadcrumb} aria-label={page.sights.name}>
-          <Link href={`/${lang}/places`}><span aria-hidden="true"><ArrowIcon direction="left"/></span> {page.sights.name}</Link>
-          <span aria-hidden="true">/</span>
-          <span>{place.region}</span>
-        </nav>
-      </div>
+      <Breadcrumbs items={contentTrail(lang, page, 'places', {url:place.url, name:place.name, region:place.region})}/>
       <header className={styles.articleHeader} data-motion="float">
         <div>
         <h1 data-motion="swell">{place.title}</h1>
@@ -64,13 +54,10 @@ export default async function PlaceArticle({ promise, lang }: {
 
       <div className={styles.articleLayout} data-motion="takeover">
         <div className={styles.articleBody} id="place-article-body" data-section data-section-label={place.name}>
-          <PlaceDescription text={place.description} highlights={page.sights.highlights} name={place.name} lang={lang}/>
-          {transferGuide && transferMessages && <p className={styles.airportTransferLink} data-motion="rise">
-            <Link href={`/${lang}/manas-airport-transfers?destination=${transferGuide.city}&vehicle=all&sort=featured#providers`}>
-              {transferMessages.s217.replace('{destination}', transferMessages[transferGuide.labelKey])}
-              <span aria-hidden="true"><ArrowIcon direction="up-right"/></span>
-            </Link>
-          </p>}
+          <Suspense fallback={<PlaceDescription text={place.description} highlights={page.sights.highlights} name={place.name} lang={lang}/>}>
+            <LinkedDescription place={place} lang={lang}/>
+          </Suspense>
+          <Suspense fallback={null}><TransferLink place={place} lang={lang}/></Suspense>
           {place.videoID && <div className={styles.video} data-motion="rise">
             <YouTubeFacade videoId={place.videoID} title={place.name}/>
           </div>}
@@ -114,7 +101,38 @@ export default async function PlaceArticle({ promise, lang }: {
         </aside>
       </div>
 
-      {sights.length > 0 && <section className={styles.related} aria-labelledby="local-sights-title" data-section>
+      <Suspense fallback={null}><LocalSights place={place} lang={lang}/></Suspense>
+      <Suspense fallback={null}><RegionalSights place={place} lang={lang}/></Suspense>
+      <SectionProgress copy={sectionProgressLabels(lang)} dir={isRtlLocale(lang) ? 'rtl' : 'ltr'}/>
+    </article>
+  );
+}
+
+type SectionProps = {place:Place;lang:Locale};
+
+async function LinkedDescription({place,lang}:SectionProps) {
+  const {page}=await getDictionary(lang);
+  const destinations=await directory(lang).catch(()=>[]);
+  return <PlaceDescription text={place.description} highlights={page.sights.highlights} name={place.name} lang={lang}
+    decorate={contextualLinks(destinations,lang,[place.url])}/>;
+}
+
+async function TransferLink({place,lang}:SectionProps) {
+  const transferGuide = destinationGuides.find(guide => guide.slug === place.url);
+  const transferMessages = transferGuide ? await getTransferMessages(lang) : null;
+  return transferGuide && transferMessages && <p className={styles.airportTransferLink} data-motion="rise">
+            <Link href={`/${lang}/manas-airport-transfers?destination=${transferGuide.city}&vehicle=all&sort=featured#providers`}>
+              {transferMessages.s217.replace('{destination}', transferMessages[transferGuide.labelKey])}
+              <span aria-hidden="true"><ArrowIcon direction="up-right"/></span>
+            </Link>
+          </p>;
+}
+
+async function LocalSights({place,lang}:SectionProps) {
+  if(!place.sights.length) return null;
+  const {page}=await getDictionary(lang);
+  const sights=await getPlacesByURLs(lang,place.sights).catch(()=>[]);
+  return sights.length > 0 && <section className={styles.related} aria-labelledby="local-sights-title" data-section>
         <div className={styles.relatedHeading} data-motion="rise"><h2 id="local-sights-title">{place.name}: {page.sights.sights}</h2></div>
         <div className={styles.relatedGrid}>
           {sights.map((sight, index) => <div className={styles.relatedItem} key={sight._id}>
@@ -122,14 +140,16 @@ export default async function PlaceArticle({ promise, lang }: {
             {sight.description && <div data-motion="rise"><p className={styles.relatedSummary}>{sight.description}</p></div>}
           </div>)}
         </div>
-      </section>}
-      {places.length > 0 && <section className={styles.related} aria-labelledby="region-sights-title" data-section>
+      </section>;
+}
+
+async function RegionalSights({place,lang}:SectionProps) {
+  const {page}=await getDictionary(lang);
+  const places=nearby(place,await directory(lang).catch(()=>[]));
+  return places.length > 0 && <section className={styles.related} aria-labelledby="region-sights-title" data-section>
         <div className={styles.relatedHeading} data-motion="rise"><h2 id="region-sights-title">{place.region}: {page.sights.sights}</h2></div>
         <div className={styles.relatedGrid}>
           {places.map((sight, index) => <PlaceCard blurDataURL={getBase64(sight.images[0])} key={sight.url} place={sight} lang={lang} detailPage order={index}/>)}
         </div>
-      </section>}
-      <SectionProgress copy={sectionProgressLabels(lang)} dir={isRtlLocale(lang) ? 'rtl' : 'ltr'}/>
-    </article>
-  );
+      </section>;
 }

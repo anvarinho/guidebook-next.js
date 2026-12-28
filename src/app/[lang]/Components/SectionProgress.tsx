@@ -89,6 +89,27 @@ export default function SectionProgress({ copy, dir }: { copy: SectionProgressCo
     };
   }, [pathname]);
 
+  useEffect(() => {
+    const element = rail.current;
+    if (!element) return;
+    const resize = new ResizeObserver(() => {
+      element.toggleAttribute('data-overflow', element.scrollHeight > element.clientHeight + 1);
+    });
+    resize.observe(element);
+    return () => resize.disconnect();
+  }, [sections]);
+
+  useEffect(() => {
+    const element = rail.current;
+    const current = element?.children[active] as HTMLElement | undefined;
+    if (element && current && !element.contains(document.activeElement)) {
+      const top = current.offsetTop;
+      if (top < element.scrollTop) element.scrollTop = top;
+      else if (top + current.offsetHeight > element.scrollTop + element.clientHeight)
+        element.scrollTop = top + current.offsetHeight - element.clientHeight;
+    }
+  }, [active, sections]);
+
   if (sections.length < 2) return null;
 
   const go = (section: Section) => {
@@ -98,7 +119,7 @@ export default function SectionProgress({ copy, dir }: { copy: SectionProgressCo
   };
 
   return (
-    <nav ref={rail} className={styles.rail} aria-label={copy.sections} dir={dir}>
+    <nav ref={rail} style={{'--count': sections.length} as CSSProperties} className={styles.rail} aria-label={copy.sections} dir={dir}>
       {sections.map((section, index) => (
         <button type="button" key={index} onClick={() => go(section)}
           style={{ flexGrow: section.length, '--from': `${section.from}px`, '--to': `${section.to}px` } as CSSProperties}

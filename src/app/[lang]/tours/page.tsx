@@ -1,6 +1,6 @@
 import { isRtlLocale } from '@/lib/localeMetadata';
 import ArrowIcon from '@/components/ArrowIcon';
-import { siteUrl, absoluteSiteUrl, author, localizedPageAlternates } from "@/lib/seo";
+import { siteUrl, author, listingAlternates } from "@/lib/seo";
 import React, { Suspense } from "react";
 import styles from './page.module.css'
 import { Metadata } from 'next'
@@ -9,7 +9,10 @@ import { getDictionary } from '@/lib/dictionary'
 import getAllTours from '@/lib/getAllTours'
 import TourListItem from './components/TourListItem'
 import LoadingSpinner from '../Components/LoadingSpinner'
-import Meta from "./meta";
+import Breadcrumbs from '@/components/Breadcrumbs';
+import JsonLd from '@/components/JsonLd';
+import { contentTrail } from '@/lib/breadcrumbs';
+import { collectionGraph } from '@/lib/structuredData';
 import shared from '../places/page.module.css';
 import Link from 'next/link';
 import { aboutContent } from '../about/content';
@@ -27,12 +30,13 @@ export default async function Tours(
 
   const [{ page }, toursData] = await Promise.all([getDictionary(lang), getAllTours(lang)]);
 
+  const crumbs = contentTrail(lang, page, 'tours');
   return (
     <div className={`${shared.main} ${shared.listingPage}`} dir={isRtlLocale(lang) ? 'rtl' : 'ltr'}>
-      <Meta lang={lang} tours={toursData} page={page} />
+      <JsonLd data={collectionGraph(lang, 'tours', crumbs, page.tours, toursData)}/>
       <header className={shared.pageIntro}>
         <div className={shared.introTitle}>
-          <p className={shared.eyebrow}>{page.tours.name}</p>
+          <Breadcrumbs items={crumbs}/>
           <h1>{page.tours.title}</h1>
         </div>
         <div className={shared.introAside}>
@@ -84,6 +88,7 @@ export async function generateMetadata(
     lang
   } = params;
 
+  const alternates = listingAlternates(lang, "tours")
   const { page } = await getDictionary(lang)
   const description = page.tours.description.substring(0, 159)
   return {
@@ -97,7 +102,7 @@ export async function generateMetadata(
       openGraph: {
         title: page.tours.title,
         description: description,
-        url: `${siteUrl}/${lang}/tours/`,
+        url: alternates.canonical,
         siteName: 'GuideBook of Kyrgyzstan',
         images: {
             url: `${siteUrl}/uploads/kel-suu1.jpg`,
@@ -135,13 +140,10 @@ export async function generateMetadata(
           app_name: "GuideBook of Kyrgyzstan"
         },
         web: {
-          url: `${siteUrl}/${lang}/tours`,
+          url: alternates.canonical,
           should_fallback: true,
         }
       },
-      alternates: {
-        canonical: `${siteUrl}/${lang}/tours/`,
-        languages: localizedPageAlternates("tours")
-    },
+      alternates,
   }
 }

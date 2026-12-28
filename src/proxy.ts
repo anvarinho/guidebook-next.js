@@ -7,6 +7,17 @@ export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl
   const firstSegment = pathname.split('/')[1]
 
+  if (pathname===`/${firstSegment}/places` && request.nextUrl.searchParams.has('page') && i18n.locales.some(l=>l===firstSegment)) {
+    const numbers=request.nextUrl.searchParams.getAll('page');
+    const number=numbers[0];
+    if(numbers.length!==1 || !/^[1-9]\d{0,2}$/.test(number))return new NextResponse('Not found',{status:404});
+    const url=request.nextUrl.clone();
+    url.searchParams.delete('page');
+    if(number==='1') return NextResponse.redirect(url,308);
+    url.pathname=`/${firstSegment}/destination-pages/${number}`;
+    return NextResponse.rewrite(url);
+  }
+
   if (pathname === '/') {
     const preference = request.cookies.get('lang')?.value
     const locale = i18n.locales.find(value => value === preference) || i18n.defaultLocale

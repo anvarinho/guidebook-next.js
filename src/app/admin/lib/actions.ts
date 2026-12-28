@@ -98,13 +98,17 @@ export async function saveContent(_state: ActionResult, formData: FormData): Pro
   } catch { return { ok:false,message:'Unable to save. Reload and try again. Nonlocalized fields can only be edited in English.' }; }
   // Expire the cached API responses ('use cache' entries tagged in contentApi.ts) so the
   // next request reads the saved content; then the rendered pages, as before.
-  updateTag(`content:${kind}`);
+  // English edits can affect any locale via translation fallback.
+  const suffix=locale==='en'?'':':'+locale;
+  updateTag(`content:${kind}:${url}${suffix}`);
+  updateTag(`list:${kind}${suffix}`);
   revalidatePath(`/admin/${kind}/${url}`);
   revalidatePath(`/admin/${kind}`);
-  for (const language of i18n.locales) {
+  for (const language of locale==='en'?i18n.locales:[locale]) {
     revalidatePath(`/${language}/${kind}/${url}`);
     revalidatePath(`/${language}/${kind}/${url}/opengraph-image`);
     revalidatePath(`/${language}/${kind}`);
+    if(kind==='places') revalidatePath(`/${language}/regions`);
   }
   return { ok:true,message:'Content saved. Changes may take a moment to appear on the website.' };
 }

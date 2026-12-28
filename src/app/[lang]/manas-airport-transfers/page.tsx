@@ -1,10 +1,11 @@
+import Breadcrumbs from '@/components/Breadcrumbs';
 import type { Metadata, Viewport } from "next";
 import type { Locale } from "@/lib/i18n.config";
 import Transfers from "./Transfers";
 import { TransferI18n } from "./TransferI18n";
 import { getTransferMessages } from "./translations/load";
 import { transferLanguages } from "./translations";
-import { getTransferStructuredData, transferAlternates, transferUrl } from "./seo";
+import { transferTrail, getTransferStructuredData, transferAlternates, transferUrl } from "./seo";
 
 const image = { url: "/manas-airport-transfers/airport-pickup.webp", width: 1280, height: 853, alt: "AI-generated illustration of an airport pickup" };
 type PageProps = { params: Promise<{ lang: Locale }> };
@@ -34,6 +35,6 @@ export default async function TransfersPage(props: PageProps) {
   const jsonLd = JSON.stringify(getTransferStructuredData(params.lang, messages)).replace(/</g, "\\u003c");
   return <TransferI18n messages={messages}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
-    <Transfers lang={params.lang} />
+    <Transfers lang={params.lang} breadcrumbs={<Breadcrumbs items={transferTrail(params.lang,messages)} label={messages.s91}/>} />
   </TransferI18n>;
 }
