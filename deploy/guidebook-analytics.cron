@@ -1,0 +1,1 @@
+*/10 * * * * root /usr/bin/flock -n /run/guidebook-analytics.lock /usr/bin/python3 -I /usr/local/sbin/guidebook-analytics.py

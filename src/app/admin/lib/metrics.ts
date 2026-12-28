@@ -44,9 +44,12 @@ export function textCompleteExpr(kind: ContentKind, locale='en'): Document {
   if(kind==='articles') checks.push({$gt:[{$size:safeArray('$paragraphs')},0]},{$allElementsTrue:[{$map:{input:safeArray('$paragraphs'),as:'paragraph',in:nonblank(localizedExpr('$$paragraph.text',locale))}}]});
   return {$and:checks};
 }
-export function readyExpr(kind: ContentKind): Document {
-  return {$and:[textCompleteExpr(kind),{$anyElementTrue:[{$map:{input:{$concatArrays:[safeArray('$images'),['$image'],safeArray('$paragraphs.image')]},as:'image',in:nonblank('$$image')}}]}]};
+export function imageExpr(): Document {
+  return {$anyElementTrue:[{$map:{input:{$concatArrays:[safeArray('$images'),['$image'],safeArray('$paragraphs.image')]},as:'image',in:nonblank('$$image')}}]};
 }
 export function nonnegativeInteger(value: unknown): number {
   return typeof value==='number' && Number.isSafeInteger(value) && value>=0 ? value : 0;
+}
+export function readyExpr(kind: ContentKind): Document {
+  return {$and:[textCompleteExpr(kind), imageExpr()]};
 }

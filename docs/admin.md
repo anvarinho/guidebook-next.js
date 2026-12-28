@@ -232,3 +232,36 @@ unsupported records, privacy, empty periods, sorting/filter drilldowns, retained
 pagination, sanitized previews, preserved failed-save input and unsaved warnings.
 Public-page regressions continue to run. Screenshots are written under
 `test-results/` (ignored by Git). See performance.md for workload measurements.
+
+## Analytics
+
+Open /admin/analytics with a staff session. The language selector checks stored text,
+image paths and metadata sources before fallback, with at most 10,000 active records
+per collection. Larger collections and failed reads display unavailable. The existing
+overview retains the all-language matrix. The analytics page does not fetch image URLs.
+
+Daily metrics use the existing traffic-stats SQLite database (see operations.md).
+Top pages are limited by the daily report. Contact action rate divides unique contact
+actors by view visitors for that UTC day. Beacon loss or a session crossing midnight
+can separate these populations. Form events are client acknowledgements, not inbox
+counts. The contact writer retains insert-only access. Orders have no confirmation
+field. Neither confirmed bookings nor saved places have a reliable source yet.
+The admin database account needs read access to orders, users and tour_reviews
+in addition to the content collections for current totals.
+
+To enable the optional server snapshot on the existing production host, first ensure
+/var/lib/guidebook-stats exists, is root-owned and is traversable but not writable by
+guidebook-web. Install from a reviewed checkout as root.
+
+    install -o root -g root -m 0755 deploy/guidebook-analytics.py /usr/local/sbin/guidebook-analytics.py
+    /usr/bin/python3 -I /usr/local/sbin/guidebook-analytics.py
+    sudo -u guidebook-web cat /var/lib/guidebook-stats/ops.json
+    install -o root -g root -m 0644 deploy/guidebook-analytics.cron /etc/cron.d/guidebook-analytics
+
+The job runs every ten minutes. Snapshots older than 30 minutes show a stale label.
+Only aggregate numbers are published. The web process needs no additional journal,
+backup or log access. MongoDB counts use the last 32 MiB each of mongod.log and
+mongod.log.1, marking incomplete windows. CPU is summed over entries reporting
+cpuNanos. Backup age uses the newest finalized MongoDB archive mtime and does not
+verify recoverability. Uptime covers the primary frontend unit on port 3000.
+GUIDEBOOK_OPS_FILE can override the reader path for local testing.

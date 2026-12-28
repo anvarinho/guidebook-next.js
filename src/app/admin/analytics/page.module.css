@@ -1,0 +1,7 @@
+.grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:18px}
+.grid section {min-width:0}
+.row,.bar {display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid #80808030;font-size:.9rem;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.row strong {text-align:right}
+.bar {align-items:center}
+.bar div {flex:1}
+.grid p:last-child,.grid a {margin-top:16px}
