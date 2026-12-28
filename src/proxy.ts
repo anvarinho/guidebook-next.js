@@ -15,6 +15,7 @@ export function proxy(request: NextRequest) {
     url.searchParams.delete('page');
     if(number==='1') return NextResponse.redirect(url,308);
     url.pathname=`/${firstSegment}/destination-pages/${number}`;
+    if (url.hostname === 'localhost' || url.hostname === '127.0.0.1') url.protocol = 'http:';
     return NextResponse.rewrite(url);
   }
 
