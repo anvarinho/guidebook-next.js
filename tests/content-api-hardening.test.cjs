@@ -47,7 +47,7 @@ function loadApi(rawFetch, env = {}) {
 module.exports = { loadApi, cacheRecorder };
 
 // These exercise the real public loaders rather than a schema or fetch mock alone.
-test('content API uses only the configured server origin and caches with the content profile', async () => {
+test('content API uses only the configured server origin and caches with the catalog profile', async () => {
   let request;
   const load = loadApi(async (url, options) => {
     request = { url, options };
@@ -55,7 +55,7 @@ test('content API uses only the configured server origin and caches with the con
   });
   await load('src/lib/getAllPlaces.tsx').default('ru');
   assert.equal(request.url, 'https://api.example.test/api/places?lang=ru');
-  assert.equal(request.options.cache.profile, 'content');
+  assert.equal(request.options.cache.profile, 'catalog');
   assert.deepEqual(request.options.cache.tags, ['content', 'content:places', 'list:places', 'list:places:ru']);
   assert.ok(request.options.signal);
 });

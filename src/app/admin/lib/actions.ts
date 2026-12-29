@@ -1,5 +1,6 @@
 "use server";
 
+import { expireReports } from './reportCache';
 import { revalidatePath, updateTag } from 'next/cache';
 import bcrypt from 'bcrypt';
 import { z } from 'zod';
@@ -51,6 +52,7 @@ export async function saveUser(_state: ActionResult, formData: FormData): Promis
       if (!result.acknowledged) throw new Error('Unavailable');
     }
   } catch { return { ok:false, message:'Unable to save. Check for duplicate email or username, or try again later.' }; }
+  expireReports();
   revalidatePath('/admin/users');
   revalidatePath('/admin');
   if (id) revalidatePath(`/admin/users/${id}`);
@@ -99,6 +101,7 @@ export async function saveContent(_state: ActionResult, formData: FormData): Pro
   // Expire the cached API responses ('use cache' entries tagged in contentApi.ts) so the
   // next request reads the saved content; then the rendered pages, as before.
   // English edits can affect any locale via translation fallback.
+  expireReports();
   const suffix=locale==='en'?'':':'+locale;
   updateTag(`content:${kind}:${url}${suffix}`);
   updateTag(`list:${kind}${suffix}`);

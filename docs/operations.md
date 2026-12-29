@@ -376,3 +376,20 @@ Run node --test tests/early-hints.test.cjs and check a fresh URL with curl
 using HTTP/2 or HTTP/3, Sec-Fetch-Mode navigate and Sec-Fetch-Dest document.
 Expect 103 followed by 200 on a miss and only 200 on a hit. To disable the
 hook, remove its drop-in, run systemctl daemon-reload and restart the frontend.
+
+### Reducing MongoDB work
+
+Authenticated dashboard reads share the overview and per-language audits for
+up to 60 seconds in the frontend process. Authorization still runs before
+each read. Successful user and content saves clear reports. A failed report
+is retried on the next call. Place and article lists use a five-minute
+revalidation interval and the existing edit tags. Individual detail reads
+and tour pricing retain their previous profiles.
+
+The public Nginx location holds a cold cache fill for up to 12 seconds before
+permitting another upstream request for that key. Keep API responses marked
+no-store and authentication bypasses intact. Replace only the existing
+warm-cache.conf frontend drop-in with guidebook-warm-on-restart.conf when
+the popular timer is installed and enabled. That timer waits until the
+frontend is available for normal warmups. Full sitemap warming stays nightly
+instead of generating hundreds of backend calls on each process restart.

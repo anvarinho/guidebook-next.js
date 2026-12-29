@@ -79,6 +79,7 @@ function contentTags(path: string, query: string): string[] {
 async function fetchContentJson(url: string, allowMissing: boolean, profile: ContentProfile, tags: string[]): Promise<CachedContent> {
   'use cache';
   if (profile === 'sitemap') cacheLife('sitemap');
+  else if (tags.includes('list:places') || tags.includes('list:articles')) cacheLife('catalog');
   else cacheLife('content');
   cacheTag(...tags);
   const configuredTimeout = Number(process.env.CONTENT_API_TIMEOUT_MS || 10000);

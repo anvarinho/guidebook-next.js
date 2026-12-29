@@ -1,4 +1,5 @@
 import 'server-only';
+import { report } from './reportCache';
 import { readFile } from 'node:fs/promises';
 import { requireAdmin } from '@/lib/auth';
 import { connectToDatabase } from './mongodb';
@@ -33,7 +34,7 @@ export async function readAnalytics(lang:string) {
     db.collection(collection).countDocuments(filter,{maxTimeMS:4000})).catch(()=>null);
   const [stats,ops,content,accounts,reviews,pending,orders,cache] = await Promise.all([
     traffic().catch(()=>null),snapshot(process.env.GUIDEBOOK_OPS_FILE || '/var/lib/guidebook-stats/ops.json').catch(()=>null),
-    Promise.all(CONTENT_KINDS.map(kind=>mongo.then(db=>audit(db,kind,lang)).catch(()=>null))),
+    Promise.all(CONTENT_KINDS.map(kind=>report('audit:'+kind+':'+lang,()=>mongo.then(db=>audit(db,kind,lang))).catch(()=>null))),
     count('users',{role:'user',isAdmin:{$ne:true}}),count('tour_reviews'),
     count('tour_reviews',{status:'pending'}),count('orders'),
     snapshot((process.env.GUIDEBOOK_USE_CACHE_DIR || '.next-build/cache/use-cache')+'/stats.json').catch(()=>null)

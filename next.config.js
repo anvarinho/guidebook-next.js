@@ -43,6 +43,8 @@ const nextConfig = {
     // Public content pages: refresh after two minutes to reduce background API bursts. `expire` keeps
     // serving stale pages (and refreshing in the background) instead of blocking on the API.
     content: { stale: 60, revalidate: 120, expire: 31536000 },
+    // Shared listings retain the same edit invalidation tags as detail pages.
+    catalog: { stale: 60, revalidate: 300, expire: 31536000 },
     // Sitemaps and OG cards: hourly, as before.
     sitemap: { stale: 300, revalidate: 3600, expire: 31536000 },
   },

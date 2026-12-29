@@ -13,6 +13,7 @@ function load(file, mocks = {}, env = {}) {
     if (Object.hasOwn(mocks, name)) return mocks[name];
     if (name === 'server-only') return {};
     if (name === './metrics') return require('../src/app/admin/lib/metrics.ts');
+    if (name === './reportCache') return require('../src/app/admin/lib/reportCache.ts');
     if (name === './loginLimit') return { consumeLoginLimit: async () => true };
     return require(name);
   }, process: { env }, Buffer, Date, URL, console: { log() { throw Error('Unexpected logging'); }, error() { throw Error('Unexpected logging'); } } }, { filename });
@@ -319,7 +320,7 @@ test('server logout awaits persisted revocation before clearing all cookie chunk
     '@/app/admin/lib/sessions': { revokeAdminSession: async value => { assert.equal(value, token); await Promise.resolve(); if (fail) throw Error('revocation failed'); events.push('revoked'); } },
   });
   await api.signOut();
-  assert.deepEqual(events, ['revoked', 'test-session.0', 'test-session.1', 'token', '/login']);
+  assert.deepEqual(events, ['revoked', 'test-session.0', 'test-session.1', 'token', '/admin/login']);
   events.length = 0; fail = true;
   await assert.rejects(api.signOut(), /revocation failed/);
   assert.deepEqual(events, []);

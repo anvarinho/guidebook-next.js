@@ -1,4 +1,5 @@
 import 'server-only';
+import { report } from './reportCache';
 import { requireAdmin } from '@/lib/auth';
 import { notFound } from 'next/navigation';
 import { ObjectId, type Document, type Filter, type Sort, type WithId } from 'mongodb';
@@ -72,7 +73,7 @@ export async function readOverview() {
   await requireAdmin();
   const db = await connectToDatabase();
   const { queryOverview } = await import('./overview');
-  return queryOverview(db);
+  return report('overview', () => queryOverview(db));
 }
 
 export async function readTraffic() {
