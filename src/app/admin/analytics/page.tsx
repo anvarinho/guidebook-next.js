@@ -17,6 +17,9 @@ export default async function Analytics({searchParams}:{searchParams:Promise<Que
   const {cache,stale,stats,ops,content,accounts,reviews,pending,orders}=await readAnalytics(lang);
   const day=stats ? stats.date+' UTC' : 'Daily report unavailable';
   const stamp=ops ? new Date(ops.at).toISOString().slice(0,16).replace('T',' ')+' UTC' : 'Collector unavailable';
+  const lookups = (ops?.hits ?? 0)+(ops?.misses ?? 0)+(ops?.staleEdge ?? 0);
+  const share = (n:number|undefined,total:number|undefined) =>
+    total && n!==undefined ? metric(n)+' · '+(100*n/total).toFixed(1)+'%' : '—';
   const peak=Math.max(1,...(stats?.months.map(row=>Number(row.views))??[]));
   return <div className="overview">
     <header className="overview-heading"><div><p className="eyebrow">GuideBook / Operations</p><h1>Analytics</h1></div>
@@ -76,6 +79,23 @@ export default async function Analytics({searchParams}:{searchParams:Promise<Que
         <tbody>{content.map((row,i)=><tr key={CONTENT_KINDS[i]}><th>{CONTENT_KINDS[i]}</th>{row?<><td>{row.total-row.missing[0]} / {row.total}</td>{row.missing.slice(1).map((n,j)=><td key={j}>{n}</td>)}</>:<td colSpan={5}>Unavailable</td>}</tr>)}</tbody></table></div>
       {content.map(row=>row && row.issues.length>0?<details className="data-details" key={row.kind}><summary>{row.kind} · up to ten records with gaps</summary>
         {row.issues.map((issue,i)=><Row key={i} label={issue.fields.join(', ')} value={issue.url && !/^\.{1,2}$/.test(issue.url)?<Link prefetch={false} href={'/admin/'+row.kind+'/'+encodeURIComponent(issue.url)}>{issue.url} ↗</Link>:'Missing slug'}/>)}</details>:null)}
+    </section>
+    <section className="panel">
+      <p className="eyebrow">Network · {stamp}</p><h2>Nginx delivery</h2>
+      <p className="muted small">{stale?'Collector stale. ':''}Up to one hour from the latest 16 MiB of the active log, including crawlers.</p>
+      <Row label="Logged requests" value={metric(ops?.requests)}/>
+      {[1,2,3].map(v=><Row key={v} label={'HTTP/'+v+(v===1?'.1 and earlier':'')} value={share(ops?.['h'+v],ops?.requests)}/>)}
+      <Row label="Fresh hits and revalidations" value={share(ops?.hits,lookups)}/>
+      <Row label="Misses and expired entries" value={share(ops?.misses,lookups)}/>
+      <Row label="Stale and updating" value={share(ops?.staleEdge,lookups)}/>
+      <Row label="Direct static responses" value={metric(ops?.static)}/>
+      <Row label="Dynamic Brotli ratio · median" value={metric(ops?.br50,'×')}/>
+      <Row label={'Visitor TTFB · p50 / p75 / p95 · n='+metric(ops?.ttfbN)}
+        value={[50,75,95].map(p=>metric(ops?.['ttfb'+p],' ms')).join(' / ')}/>
+      <Row label="Upstream response · p95" value={metric(ops?.origin95,' ms')}/>
+      <Row label="Image optimizer upstream · p95 / max" value={metric(ops?.image95,' ms')+' / '+metric(ops?.image100,' ms')}/>
+      <Row label="MiB sent · documents / images / assets / other"
+        value={['html','image','asset','other'].map(key=>metric(ops?.[key+'Bytes'],'',1048576)).join(' / ')}/>
     </section>
     <section className="panel">
       <p className="eyebrow">Performance · {day}</p><h2>Page speed and cache</h2>

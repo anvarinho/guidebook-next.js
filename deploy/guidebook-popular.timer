@@ -1,0 +1,8 @@
+[Unit]
+Description=Reassess popular GuideBook pages each minute
+[Timer]
+OnActiveSec=10s
+OnUnitActiveSec=60s
+AccuracySec=3s
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,20 @@
+[Unit]
+Description=Refresh popular public GuideBook pages and responsive hero images
+After=nginx.service
+[Service]
+Type=oneshot
+DynamicUser=yes
+StateDirectory=guidebook-popular
+StateDirectoryMode=0700
+StandardInput=file:/var/log/nginx/access.log
+StandardOutput=journal
+ExecStart=/usr/bin/python3 -I /usr/local/bin/guidebook-popular.py
+TimeoutStartSec=55
+Nice=15
+MemoryMax=128M
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+IPAddressDeny=any
+IPAddressAllow=localhost

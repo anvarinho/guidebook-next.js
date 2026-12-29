@@ -285,3 +285,94 @@ tail -n 40 /var/log/guidebook-health/directory-sizes.jsonl
 systemctl list-timers 'guidebook-*'
 systemctl status guidebook-mongodb-backup.service
 ```
+
+### Edge delivery and network dashboard
+
+Install the image status map from `deploy/nginx-image-cache.conf` in the Nginx
+http context before using the updated image location. Apply changes to the
+live public proxy snippet selectively. It has additional site-specific rules.
+Include `deploy/nginx-assets.conf` in the canonical HTTPS server. It needs the
+existing security header snippet, Brotli static module and image rate zone.
+Use `nginx -t` before a graceful reload. Check plain, Brotli and gzip chunks
+against the original files and check a missing image returns no-store.
+
+The optional `deploy/nginx-quic.conf` listener requires UDP 443. Include once
+in the canonical HTTPS server. Keep TCP HTTP/2. Advertise HTTP/3 on eligible public pages to the 1% trial only. Verify with `curl --http3-only` externally.
+To disable, restore the previous site configuration, test, reload and then
+withdraw only the associated UDP rule.
+
+Install guidebook-assets.cjs under /usr/local/lib. Create /var/cache/guidebook-assets owned by guidebook-web with
+mode 0755. Run the Node script as guidebook-web from the built project before
+switching traffic. Keep earlier hashed chunks available for cached pages.
+The guidebook-edge cron file catches later builds. Install guidebook-popular.py
+under /usr/local/bin with its systemd service and timer. This replaces the
+old two-minute cron job. The service reads the last 12 MiB of the current log
+through stdin, ranks up to six hours of browser document traffic and refreshes
+up to four pages and four image candidates per minute. During bulk warming it
+requests at most one page and skips images. Four or more visits qualify a page
+for a local origin refresh at the published TTL (minimum 120 seconds). Pages
+with two or three visits use an ordinary cache request no more than once every
+five minutes. No private route, query string or cookie is replayed.
+
+Install nginx-delivery.conf as conf.d/zz-guidebook-delivery.conf. In the
+shared HTTPS security headers use `add_header Alt-Svc $gb_alt_svc always;`.
+The trial uses a stable 1% IP split with a five-minute advertisement. Review
+h3_trial, proto, response codes and RUM before increasing it. Set the split
+to zero by removing the 1% line and retaining the default 0, then validate
+and reload to clear advertisements. Early Hints requires an actual 103 from
+the origin. A final Link header alone will not trigger it.
+
+The public page and optimized image cache disk limits are 8g and 6g.
+Include nginx-upload-files.conf inside /uploads/. Install the updated
+guidebook-warm-cache.sh for the nightly run. Keep both cache keys and
+authentication bypasses intact. The original host configuration and restore
+script are in /root/gb-edge-20261229-0703. Review before running restore as
+it replaces the affected configuration files and reverts the warming jobs.
+
+The Nginx JSON log must include cache, edge and br. The ten-minute analytics
+job reads at most the last 16 MiB of the active log and filters to the last
+hour. Counts include crawlers. TTFB is from browser beacons. Origin times
+include upstream transfer and the optimizer metric includes upstream work
+beyond encoding. Brotli ratio measures dynamic compression only. Static
+responses and bypasses are excluded from the proxy cache hit denominator.
+No request paths, client addresses or query strings enter the snapshot.
+
+### Nginx stable runtime (29 December 2026)
+
+The nginx systemd unit uses guidebook-version.conf to run the signed nginx.org
+Ubuntu resolute 1.30.9 package binary extracted under /opt/guidebook-nginx/1.30.9.
+The nginx command in /usr/local/sbin points there. Ubuntu's /usr/sbin/nginx
+1.28.3 remains available for rollback. Check the actual process with
+`readlink /proc/$(cat /run/nginx.pid)/exe`. Both binaries use /etc/nginx/nginx.conf.
+Relative module paths resolve under /etc/nginx for upstream and /usr/share/nginx
+for Ubuntu. Stream is built into upstream. Keep the Ubuntu stream load directive
+disabled while upstream is active.
+
+Ubuntu unattended upgrades do not patch the active binary. Monitor upstream
+security releases. For every update verify signed repository metadata and use
+the matching nginx source and binary packages. Rebuild the Ubuntu Brotli filter,
+Brotli static and GeoIP2 modules with --with-compat and make modules. Check
+both configuration tests and an isolated TLS listener before restarting.
+Verify HTTP/2, direct HTTP/3, Brotli, cache hits, authentication and systemd
+reload. Recheck module symlinks after Ubuntu package changes.
+
+The root-only snapshot /root/gb-nginx-pre-1309 contains the original
+configuration, active.sha256 and rollback.sh. Review it against current paths
+before use. The script restores the distro runtime and stream module and
+restarts Nginx. It does not overwrite later site edits.
+
+### Next.js font Early Hints
+
+Install deploy/guidebook-early-hints.conf as the early-hints.conf drop-in for
+guidebook-frontend@3000. Preserve any other NODE_OPTIONS when combining
+overrides. The Node preload scripts/early-hints.cjs uses the HTTP request
+start diagnostics channel. Ship it with src/lib/preloadFonts.cjs and
+src/lib/preloadFonts.json before restarting the service. Both the server and
+the React font preloads use the same locale list. Limit hints to anonymous
+public navigations and fixed same-origin fonts. Keep final response preloads
+for cached pages and clients without informational response support.
+
+Run node --test tests/early-hints.test.cjs and check a fresh URL with curl
+using HTTP/2 or HTTP/3, Sec-Fetch-Mode navigate and Sec-Fetch-Dest document.
+Expect 103 followed by 200 on a miss and only 200 on a hit. To disable the
+hook, remove its drop-in, run systemctl daemon-reload and restart the frontend.

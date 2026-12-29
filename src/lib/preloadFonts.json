@@ -1,0 +1,8 @@
+{
+  "latin": ["en","it","fr","de","es"],
+  "cyrillic": ["ru","uk","be","sr","bg","mk"],
+  "extended": ["kz","kg","tg","mn"],
+  "latinFonts": ["46fe284ea6b208dc-s.p.woff2","62f8ef394edf20f4-s.p.woff2"],
+  "cyrillicFonts": ["e967e3e11e121e1e-s.p.woff2","cd5bec9268da5b8d-s.woff2"],
+  "extendedFonts": ["15e555873b2c38f2-s.woff2"]
+}

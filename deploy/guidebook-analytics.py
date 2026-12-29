@@ -87,10 +87,73 @@ def uptime(unit):
     return (time.monotonic() - int(fields['ActiveEnterTimestampMonotonic']) / 1e6) / 3600
 
 
+def network(path, now):
+    """Bound memory and I/O. Only numeric aggregates leave the collector."""
+    counts = dict(h1=0, h2=0, h3=0, hits=0, misses=0, staleEdge=0, static=0,
+                  htmlBytes=0, imageBytes=0, assetBytes=0, otherBytes=0, requests=0)
+    samples = {'ttfb': [], 'origin': [], 'image': [], 'br': []}
+    with path.open('rb') as stream:
+        stream.seek(max(0, os.fstat(stream.fileno()).st_size - 16 * 1024**2))
+        if stream.tell():
+            stream.readline()
+        for line in stream:
+            try:
+                r = json.loads(line)
+                stamp = datetime.datetime.fromisoformat(r['timestamp']).timestamp()
+                if not now - 3600 <= stamp <= now or r.get('host') != 'central-asia.live':
+                    continue
+                counts['requests'] += 1
+                proto = r.get('proto', '')
+                for n in (1, 2, 3):
+                    if proto.startswith('HTTP/'+str(n)+'.'):
+                        counts['h'+str(n)] += 1
+                cache = r.get('cache')
+                if cache in ('HIT', 'REVALIDATED'):
+                    counts['hits'] += 1
+                elif cache in ('MISS', 'EXPIRED'):
+                    counts['misses'] += 1
+                elif cache in ('STALE', 'UPDATING'):
+                    counts['staleEdge'] += 1
+                uri = r['uri']
+                category = 'other'
+                if uri.startswith('/_next/static/') or uri.startswith('/fonts/'):
+                    category = 'asset'
+                elif uri == '/_next/image' or uri.startswith('/uploads/'):
+                    category = 'image'
+                elif r.get('fetch_dest') == 'document':
+                    category = 'html'
+                counts[category+'Bytes'] += int(r['bytes'])
+                if r.get('edge') == 'STATIC':
+                    counts['static'] += 1
+                if uri == '/rum' and str(r.get('ttfb', '')).isdigit():
+                    samples['ttfb'].append(int(r['ttfb']))
+                if str(r.get('br', '')).replace('.', '', 1).isdigit():
+                    samples['br'].append(float(r['br']))
+                if r.get('upstream_time') not in (None, '', '-'):
+                    ms = 1000*float(r['upstream_time'].split(', ')[-1])
+                    if math.isfinite(ms) and ms >= 0:
+                        samples['origin'].append(ms)
+                        if uri == '/_next/image':
+                            samples['image'].append(ms)
+            except (ValueError, TypeError, KeyError, AttributeError, OverflowError):
+                continue
+    for key, values in samples.items():
+        values.sort()
+        counts[key+'N'] = len(values)
+        if values:
+            for p in (50, 75, 95, 100):
+                counts[key+str(p)] = values[math.ceil(p*len(values)/100)-1]
+    return counts
+
+
 def main():
     now = time.time()
     disk = shutil.disk_usage('/')
     data = dict(at=int(now*1000), disk=100*disk.used/disk.total)
+    try:
+        data.update(network(Path('/var/log/nginx/access.log'), now))
+    except OSError:
+        pass
     units = dict(nginx='nginx', mongod='mongod', backend='guidebook-rust-api',
                  frontend='guidebook-frontend@3000')
     for key, unit in units.items():
